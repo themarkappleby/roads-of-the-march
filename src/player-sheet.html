@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roads of the March — Player Sheet (1412)</title>
+<style>
+  @page { size: 11in 8.5in; margin: 0; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root {
+    --ink: #201811;
+    --ink-soft: #4e3f30;
+    --ink-muted: #705f4d;
+    --border: #4a3624;
+    --border-gold: #a68032;
+    --border-light: #cbb9a0;
+    --parchment: #f7efde;
+    --parchment-deep: #eadbc0;
+    --parchment-hdr1: #f2e5cb;
+    --parchment-hdr2: #e3d0ad;
+    --crimson: #8b231a;
+    --crimson-bg: #faece9;
+    --forest: #265233;
+    --forest-bg: #ebf4ec;
+    --cobalt: #1f4568;
+    --cobalt-bg: #ebf1f8;
+    --gold: #875e0f;
+    --gold-bg: #faf2dc;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, Georgia, serif;
+    --sans: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  html, body {
+    width: 1056px;
+    height: 816px;
+    overflow: hidden;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 11px;
+    line-height: 1.22;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Inset cleanly inside universal 0.25in US home-printer safe zone */
+  .sheet {
+    width: 1056px;
+    height: 816px;
+    padding: 18px 22px 17px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 5.5px;
+    background: radial-gradient(ellipse at 50% 45%, #fffdf8 0%, #faf4e6 68%, #f1e6cf 100%);
+    position: relative;
+    transform: scale(0.942);
+    transform-origin: center center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  /* ====== LOW-INK / B&W PRINT MODE ====== */
+  body.low-ink {
+    --ink: #111111;
+    --ink-soft: #333333;
+    --ink-muted: #555555;
+    --border: #1a1a1a;
+    --border-gold: #666666;
+    --border-light: #999999;
+    --parchment: #f5f5f5;
+    --parchment-deep: #ececec;
+    --parchment-hdr1: #f4f4f4;
+    --parchment-hdr2: #e8e8e8;
+    --crimson: #111111;
+    --crimson-bg: #f4f4f4;
+    --forest: #111111;
+    --forest-bg: #f7f7f7;
+    --cobalt: #111111;
+    --cobalt-bg: #f7f7f7;
+    --gold: #222222;
+    --gold-bg: #f5f5f5;
+  }
+  body.low-ink .sheet,
+  body.low-ink .title-card,
+  body.low-ink .map-stage,
+  body.low-ink .panel,
+  body.low-ink .day-pill,
+  body.low-ink .origin-bar {
+    background: #ffffff !important;
+  }
+  body.low-ink .panel-head,
+  body.low-ink .map-legend-head,
+  body.low-ink .town-strip {
+    background: #f2f2f2 !important;
+  }
+  body.low-ink .step-badge {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1.3px solid #111111;
+  }
+  body.low-ink .crest-img,
+  body.low-ink .art-spot {
+    filter: grayscale(100%) contrast(1.25) brightness(1.06);
+  }
+  body.low-ink .corner-orn path { fill: #f2f2f2; stroke: #222222; }
+  body.low-ink .corner-orn circle { fill: #ffffff; }
+
+  .page-frame {
+    position: absolute;
+    inset: 10px 12px;
+    border: 1.8px solid var(--border);
+    border-radius: 5px;
+    pointer-events: none;
+    z-index: 20;
+  }
+  .page-frame::after {
+    content: "";
+    position: absolute;
+    inset: 2.5px;
+    border: 0.85px solid var(--border-gold);
+    border-radius: 3px;
+  }
+  .corner-orn {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    z-index: 25;
+    pointer-events: none;
+  }
+  .corner-orn.tl { top: 8px; left: 10px; }
+  .corner-orn.tr { top: 8px; right: 10px; transform: scaleX(-1); }
+  .corner-orn.bl { bottom: 8px; left: 10px; transform: scaleY(-1); }
+  .corner-orn.br { bottom: 8px; right: 10px; transform: scale(-1, -1); }
+
+  /* ====== COMMON ====== */
+  .panel {
+    border: 1.45px solid var(--border);
+    border-radius: 4.5px;
+    background: rgba(255, 253, 248, 0.97);
+    box-shadow: 0 1px 0 rgba(74, 54, 36, 0.14);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .panel-head {
+    background: linear-gradient(180deg, var(--parchment-hdr1) 0%, var(--parchment-hdr2) 100%);
+    border-bottom: 1.2px solid var(--border);
+    padding: 2.5px 8.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.42px;
+    text-transform: uppercase;
+    color: var(--ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .panel-head .hd-title { display: inline-flex; align-items: center; gap: 4.5px; }
+  .panel-head .hd-diamond { color: var(--crimson); font-size: 7.5px; }
+  .panel-head .sub {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .ico, .ico.sm, .ico.xs { width: 12px; height: 12px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+  .die-svg { width: 15px; height: 15px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+  .pip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14.2px;
+    height: 14.2px;
+    border: 1.3px dashed #5a4938;
+    border-radius: 50%;
+    background: #ffffff;
+    font-size: 7.2px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .pip.gained {
+    border: 1.65px solid var(--ink);
+    color: var(--ink);
+  }
+  .pip.micro {
+    width: 12.2px;
+    height: 12.2px;
+    border: 1.1px dashed #5a4938;
+    font-size: 6.6px;
+  }
+  .mini-pip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 10.5px;
+    height: 10.5px;
+    border-radius: 50%;
+    background: #ffffff;
+    font-size: 7.5px;
+    font-weight: 800;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .mini-pip.dash { border: 1.15px dashed #5a4938; }
+  .mini-pip.solid { border: 1.35px solid var(--ink); }
+
+  .box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border: 1.3px dashed #5a4938;
+    border-radius: 50%;
+    background: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .glory {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    height: 16px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #fdf6e3 0%, #f4e2b8 100%);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .cost-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4.5px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--gold-bg);
+    border: 0.9px solid rgba(135, 94, 15, 0.4);
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  /* ====== TOP BAR (94px) & ORIGIN STRIP (24px) ====== */
+  .top-bar {
+    height: 94px;
+    display: grid;
+    grid-template-columns: 248px 362px 384px;
+    gap: 9px;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .origin-bar {
+    height: 24px;
+    border: 1.35px solid var(--border);
+    border-radius: 4px;
+    background: rgba(255, 253, 248, 0.97);
+    padding: 0 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 2;
+    flex-shrink: 0;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .origin-lbl {
+    font-family: var(--serif);
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--crimson);
+    white-space: nowrap;
+  }
+  .origin-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .origin-opt .orig-box {
+    width: 13px;
+    height: 13px;
+    border: 1.3px dashed #5a4938;
+    border-radius: 50%;
+    background: #ffffff;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .origin-opt .orig-town { color: var(--cobalt); font-weight: 800; }
+  .origin-opt .orig-perk {
+    color: var(--ink-soft);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .mini-grow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 13.5px;
+    height: 13.5px;
+    border: 1.15px dashed #5a4938;
+    border-radius: 50%;
+    background: #ffffff;
+    font-family: var(--serif);
+    font-size: 7.8px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .title-card {
+    border: 1.8px solid var(--border);
+    border-radius: 4.5px;
+    background: linear-gradient(180deg, #faf2e0 0%, #fffdf8 55%, #f4ead4 100%);
+    padding: 3px 9px 5px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .title-card::after {
+    content: "";
+    position: absolute;
+    inset: 2.5px;
+    border: 0.8px solid var(--border-gold);
+    border-radius: 2.5px;
+    pointer-events: none;
+  }
+  .crest-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: contrast(1.12);
+  }
+  .game-kicker {
+    font-family: var(--serif);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .game-title {
+    font-family: var(--serif);
+    font-size: 16.8px;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    color: var(--ink);
+    line-height: 1.04;
+    white-space: nowrap;
+  }
+  .icon-start {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    border-top: 0.8px solid var(--border-light);
+    padding-top: 2px;
+    font-size: 8.6px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  /* 5-DAY TRACK */
+  .days-body {
+    padding: 4px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+  }
+  .days-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4.5px; }
+  .day-pill {
+    border: 1.1px solid var(--border-light);
+    border-radius: 3.5px;
+    background: #fcfaf4;
+    padding: 2px 2.5px 3px 2.5px;
+    text-align: center;
+  }
+  .day-pill.d5 { border-color: var(--crimson); background: var(--crimson-bg); }
+  .day-name {
+    font-family: var(--serif);
+    font-size: 8.8px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .day-pill.d5 .day-name { color: var(--crimson); }
+  .mne-row { display: flex; justify-content: center; gap: 3px; }
+  .mne {
+    width: 16.5px;
+    height: 16.5px;
+    border: 1.25px dashed #5a4938;
+    border-radius: 50%;
+    background: #ffffff;
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .night-icons {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background: var(--parchment);
+    border: 0.85px solid var(--border-light);
+    border-radius: 3px;
+    padding: 2.5px 5px;
+    font-size: 8.8px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ni-grp { display: inline-flex; align-items: center; gap: 2.5px; }
+  .ni-sep { color: var(--border-light); }
+
+  /* 2D6 + FATE TURN GUIDE */
+  .turn-body {
+    padding: 4px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    font-size: 9.2px;
+    font-weight: 700;
+  }
+  .turn-step { display: flex; align-items: center; gap: 5.5px; }
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 17px;
+    border-radius: 3px;
+    font-family: var(--serif);
+    font-size: 8.2px;
+    font-weight: 800;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+  .sb-move { background: var(--forest); }
+  .sb-grow { background: var(--cobalt); }
+  .sb-fate { background: var(--crimson); }
+  .die-pair { display: inline-flex; align-items: center; gap: 1.5px; }
+  .step-items { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 4px; }
+  .step-chunk { display: inline-flex; align-items: center; gap: 2.5px; white-space: nowrap; }
+
+  /* ====== MAIN AREA (652px) ====== */
+  .main-area {
+    height: 652px;
+    display: grid;
+    grid-template-columns: 674px 329px;
+    gap: 9px;
+    z-index: 2;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .map-panel { height: 652px; }
+  .map-stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 48%, #fbf6ea 0%, #f4ead6 75%, #eadcc1 100%);
+    display: flex;
+    flex-direction: column;
+  }
+  .hex-wrap { flex: 1; min-height: 0; position: relative; z-index: 2; overflow: hidden; }
+  .hex-svg { width: 100%; height: 100%; display: block; }
+
+  /* STRUCTURED 4x2 MAP SYMBOL LEGEND */
+  .map-legend {
+    position: relative;
+    z-index: 3;
+    margin: 0 8px 5px 8px;
+    background: rgba(255, 253, 248, 0.97);
+    border: 1.2px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .map-legend-head {
+    background: linear-gradient(180deg, var(--parchment-hdr1) 0%, var(--parchment-hdr2) 100%);
+    border-bottom: 1px solid var(--border-light);
+    padding: 1.5px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--serif);
+    font-size: 8.8px;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .map-legend-head span.note {
+    font-family: var(--sans);
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 0.96fr 0.98fr 1.18fr 0.88fr;
+    gap: 3.5px 7px;
+    padding: 3.5px 7px;
+  }
+  .town-strip {
+    background: var(--parchment);
+    border-top: 0.9px solid var(--border-light);
+    padding: 2.5px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    font-size: 7.7px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ts-grp { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+  .ts-sep { color: var(--border-light); }
+  .leg-card {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  .leg-badge {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: 1.2px solid var(--ink);
+    background: #fffdf8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .leg-badge.solid-red { background: var(--crimson); border-color: var(--ink); color: #fffdf8; }
+  .leg-badge.sq { border-radius: 4px; }
+  .leg-txt {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+  .leg-title {
+    font-family: var(--serif);
+    font-size: 8.4px;
+    font-weight: 800;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5px;
+    white-space: nowrap;
+  }
+  .leg-rule {
+    font-size: 7.7px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  /* RIGHT SIDEBAR (652px total) */
+  .sidebar {
+    height: 652px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+  }
+  .sb-body {
+    padding: 3.5px 8.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .row-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+  .lbl-ico { display: inline-flex; align-items: center; gap: 3.5px; white-space: nowrap; }
+  .pip-row { display: flex; align-items: center; gap: 1.8px; }
+  .coin-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px 1.5px; justify-items: center; }
+
+  /* 3x6 GROW GRID */
+  .grow-grid {
+    display: grid;
+    grid-template-columns: 72px repeat(3, 1fr) 5px repeat(3, 1fr) 32px;
+    align-items: center;
+    gap: 3px 3px;
+  }
+  .d-row-lbl {
+    font-family: var(--serif);
+    font-size: 9.6px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 3.5px;
+    white-space: nowrap;
+  }
+  .d-box {
+    width: 19px;
+    height: 19px;
+    margin: 0 auto;
+    border: 1.3px dashed #5a4938;
+    border-radius: 50%;
+    background: #ffffff;
+    font-family: var(--serif);
+    font-size: 9.6px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .d-split {
+    width: 1.5px;
+    height: 100%;
+    background: var(--border-gold);
+    margin: 0 auto;
+    border-radius: 1px;
+  }
+  .d-row-rew {
+    font-size: 7.8px;
+    font-weight: 800;
+    color: var(--crimson);
+    text-align: right;
+    line-height: 1.05;
+  }
+  .d-col-rew {
+    border: 1px solid var(--border-gold);
+    border-radius: 3px;
+    background: var(--gold-bg);
+    padding: 1px 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 7.8px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.0;
+    min-height: 21px;
+  }
+  .d-col-rew > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5px;
+    white-space: nowrap;
+  }
+  .d-col-hdr {
+    font-size: 7.5px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    line-height: 1.08;
+  }
+
+  .gear-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 1px 0;
+    border-bottom: 0.75px dotted var(--border-light);
+    font-size: 9.4px;
+    font-weight: 700;
+  }
+  .gear-row:last-child { border-bottom: none; }
+  .gear-left { display: flex; align-items: center; gap: 5px; flex: 1; }
+  .gear-eff {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    background: var(--parchment);
+    padding: 0.5px 4.5px;
+    border-radius: 3px;
+  }
+
+  /* 5 DEEDS RACE TRACKER (SCYTHE / DUNE IMPERIUM STYLE) */
+  .deeds-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 1.5px;
+    position: relative;
+    z-index: 2;
+  }
+  .deed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 1px 0;
+    border-bottom: 0.7px dotted var(--border-light);
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .deed-row:last-child { border-bottom: none; }
+  .deed-left { display: inline-flex; align-items: center; gap: 4.5px; }
+  .deed-star {
+    width: 16px;
+    height: 16px;
+    border: 1.35px dashed var(--crimson);
+    border-radius: 50%;
+    background: #fffdf8;
+    color: var(--crimson);
+    font-size: 9px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .deed-name {
+    font-family: var(--serif);
+    font-size: 9.2px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .deed-req {
+    font-size: 8.3px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5px;
+    white-space: nowrap;
+  }
+  .mini-chk {
+    width: 10.5px;
+    height: 10.5px;
+    border: 1.15px dashed #5a4938;
+    border-radius: 50%;
+    background: #ffffff;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .art-spot { mix-blend-mode: multiply; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<!-- Unified Crisp Medieval SVG Icon Library -->
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="d1" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#201811" stroke-width="1.6"/><circle cx="10" cy="10" r="2.1" fill="#201811"/></symbol>
+    <symbol id="d2" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#201811" stroke-width="1.6"/><circle cx="6.2" cy="6.2" r="1.9" fill="#201811"/><circle cx="13.8" cy="13.8" r="1.9" fill="#201811"/></symbol>
+    <symbol id="d3" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#201811" stroke-width="1.6"/><circle cx="6" cy="6" r="1.8" fill="#201811"/><circle cx="10" cy="10" r="1.8" fill="#201811"/><circle cx="14" cy="14" r="1.8" fill="#201811"/></symbol>
+    <symbol id="d4" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#201811" stroke-width="1.6"/><circle cx="6.2" cy="6.2" r="1.8" fill="#201811"/><circle cx="13.8" cy="6.2" r="1.8" fill="#201811"/><circle cx="6.2" cy="13.8" r="1.8" fill="#201811"/><circle cx="13.8" cy="13.8" r="1.8" fill="#201811"/></symbol>
+    <symbol id="d5" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#201811" stroke-width="1.6"/><circle cx="5.8" cy="5.8" r="1.7" fill="#201811"/><circle cx="14.2" cy="5.8" r="1.7" fill="#201811"/><circle cx="10" cy="10" r="1.7" fill="#201811"/><circle cx="5.8" cy="14.2" r="1.7" fill="#201811"/><circle cx="14.2" cy="14.2" r="1.7" fill="#201811"/></symbol>
+    <symbol id="d6" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#201811" stroke-width="1.6"/><circle cx="6" cy="5.5" r="1.6" fill="#201811"/><circle cx="14" cy="5.5" r="1.6" fill="#201811"/><circle cx="6" cy="10" r="1.6" fill="#201811"/><circle cx="14" cy="10" r="1.6" fill="#201811"/><circle cx="6" cy="14.5" r="1.6" fill="#201811"/><circle cx="14" cy="14.5" r="1.6" fill="#201811"/></symbol>
+
+    <symbol id="i-sword" viewBox="0 0 18 18"><path d="M3 15L14.5 3.5M12 3.5H14.5V6M4.5 10L8 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 18 18"><path d="M3 15L15 3M12 3H15V6M4 11L7 14M15 15L3 3M6 3H3V6M14 11L11 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 18 18"><path d="M3.5 4L9 2L14.5 4V9C14.5 12.6 11.8 14.8 9 16C6.2 14.8 3.5 12.6 3.5 9V4Z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M9 2.5V15.5M4 8.5H14" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 18 18"><path d="M2.5 13.5L4 5.5L9 9.5L14 5.5L15.5 13.5H2.5Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="9" cy="4.2" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-craft" viewBox="0 0 18 18"><path d="M3.4 14.6L10.4 7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.6 4.4L10.2 2.4L15.6 7.8L13.2 10.2Z" stroke="currentColor" stroke-width="1.45" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 18 18"><path d="M3.5 14.5C4.5 6.5 9 3.5 14.5 3.5C14.5 9 11.5 13.5 3.5 14.5ZM3.5 14.5L10.5 7.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-food" viewBox="0 0 18 18"><path d="M2.5 11.5C2.5 7.5 5.2 5 9 5C12.8 5 15.5 7.5 15.5 11.5C15.5 13.3 14.3 14.3 12.5 14.3H5.5C3.7 14.3 2.5 13.3 2.5 11.5Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.22"/><path d="M6.2 6.8L7.4 9.5M9 6.2L10.2 9.5M11.8 6.8L12.8 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-dried" viewBox="0 0 18 18"><rect x="2.5" y="5.8" width="13" height="8.4" rx="3.2" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.2"/><path d="M6.8 5.8V14.2M11.2 5.8V14.2M6.8 5.8C6.8 3.6 9 3.6 9 5.8C9 3.6 11.2 3.6 11.2 5.8" stroke="currentColor" stroke-width="1.35" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 18 18"><path d="M4.5 3.2C6 4.4 12 4.4 13.5 3.2L15 5.5C13.6 7.5 13.6 10.5 15 12.5L13.5 14.8C11.8 13.8 6.2 13.8 4.5 14.8L3 12.5C4.4 10.5 4.4 7.5 3 5.5Z" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/><path d="M9 5.5V12.5" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 1.5"/></symbol>
+    <symbol id="i-relic" viewBox="0 0 18 18"><polygon points="9,2.2 14.5,6.5 12.5,14.8 5.5,14.8 3.5,6.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/><path d="M3.5 6.5H14.5M9 2.2L6.8 6.5L9 14.8L11.2 6.5Z" stroke="currentColor" stroke-width="1" fill="none"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 18 18"><path d="M7 2.5H11M8 2.5V6.5L4 13C3.5 14 4.2 15.5 5.5 15.5H12.5C13.8 15.5 14.5 14 14 13L10 6.5V2.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.16" stroke-linejoin="round"/><path d="M5.5 11.5H12.5" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-mud" viewBox="0 0 18 18"><path d="M9 2.5C9 2.5 4 8.2 4 11.5C4 14.2 6.2 16 9 16C11.8 16 14 14.2 14 11.5C14 8.2 9 2.5 9 2.5Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.24"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 18 18"><path d="M9 15.2C9 15.2 2.8 11 2.8 6.8C2.8 4.6 4.5 3.2 6.4 3.2C7.6 3.2 8.5 3.9 9 4.9C9.5 3.9 10.4 3.2 11.6 3.2C13.5 3.2 15.2 4.6 15.2 6.8C15.2 11 9 15.2 9 15.2Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.22"/></symbol>
+    <symbol id="i-sin" viewBox="0 0 18 18"><circle cx="9" cy="8" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="7.2" cy="7.5" r="1" fill="currentColor"/><circle cx="10.8" cy="7.5" r="1" fill="currentColor"/><path d="M7 13V15.5M9 13V15.5M11 13V15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.16"/><circle cx="9" cy="9" r="4" stroke="currentColor" stroke-width="0.9" fill="none"/><text x="9" y="11.5" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" font-weight="bold" fill="currentColor">g</text></symbol>
+    <symbol id="i-horse" viewBox="0 0 18 18"><path d="M4.5 15V11.5C4.5 9.2 5.6 7.6 7.3 6.3L6.8 3.2L9.3 4.6C10.8 4.4 12.4 5.2 13.3 6.5L14.6 9.3L12.6 10.3L11 9.1C10.4 10.6 10.7 12.7 12.6 15H4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-tunic" viewBox="0 0 18 18"><path d="M6.2 3.2L3.2 5.5L5 8.2L6.2 7.4V14.5H11.8V7.4L13 8.2L14.8 5.5L11.8 3.2L9 5L6.2 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-hex" viewBox="0 0 18 18"><polygon points="9,2 15.2,5.5 15.2,12.5 9,16 2.8,12.5 2.8,5.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.14"/></symbol>
+    <symbol id="i-castle" viewBox="0 0 18 18"><path d="M3 15V5H6V7.5H8V5H10V7.5H12V5H15V15H3Z" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tent" viewBox="0 0 18 18"><path d="M2.5 14.5L9 3.5L15.5 14.5H2.5ZM9 9.5L7 14.5H11L9 9.5Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 18 18"><path d="M13 11.8C12 12.3 10.9 12.6 9.6 12.6C6.4 12.6 4.1 10.1 4.1 7C4.1 5.3 4.8 3.8 6 2.7C3.8 3.5 2.3 5.6 2.3 8.1C2.3 11.8 5.3 14.8 9 14.8C11.3 14.8 13.4 13.6 14.5 11.7C14 11.8 13.5 11.8 13 11.8Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.22"/></symbol>
+    <symbol id="i-chest" viewBox="0 0 18 18"><rect x="2.5" y="6" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 9.5H15.5M9 8V11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 6C5 4 7 3.2 9 3.2C11 3.2 13 4 13.5 6" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+    <symbol id="i-deer" viewBox="0 0 18 18"><path d="M9 15.5L6.5 10.5L7.5 8.2H10.5L11.5 10.5L9 15.5Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.2" stroke-linejoin="round"/><path d="M7.5 8.2L5 5.2L3 3.5M5 5.2L5.5 2.5M6.3 6.8L3.2 6.5M10.5 8.2L13 5.2L15 3.5M13 5.2L12.5 2.5M11.7 6.8L14.8 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 18 18"><path d="M4.5 15.5V3L14.5 6.2L4.5 9.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 18 18"><path d="M5 3.5H13.5C14.6 3.5 15.2 4.3 15.2 5.2C15.2 6.1 14.6 6.8 13.5 6.8H13V13.2C13 14.3 12.2 15 11.2 15H4.2C3.3 15 2.8 14.3 2.8 13.4C2.8 12.5 3.4 11.8 4.4 11.8H5V3.5Z" stroke="currentColor" stroke-width="1.45" fill="currentColor" fill-opacity="0.16" stroke-linejoin="round"/><path d="M7.2 7.2H11M7.2 10H10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></symbol>
+    <symbol id="i-fate" viewBox="0 0 18 18"><rect x="1.8" y="1.8" width="14.4" height="14.4" rx="2.8" stroke="currentColor" stroke-width="1.55" fill="currentColor" fill-opacity="0.14"/><path d="M9 4.2L10.3 7.7L13.8 9L10.3 10.3L9 13.8L7.7 10.3L4.2 9L7.7 7.7Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="sheet">
+
+  <!-- Illuminated Frame & Corner Ornaments -->
+  <div class="page-frame"></div>
+  <svg class="corner-orn tl" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#8b231a" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+  <svg class="corner-orn tr" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#8b231a" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+  <svg class="corner-orn bl" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#8b231a" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+  <svg class="corner-orn br" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#8b231a" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <div class="top-bar">
+    <div class="title-card">
+      <img class="crest-img" src="assets/frontier-crest.jpg" alt="Frontier Crest">
+      <div class="game-kicker">The Frontier Barony · 1412</div>
+      <div class="game-title">ROADS OF THE MARCH</div>
+      <div class="icon-start">
+        <span class="ni-grp">Start:</span>
+        <span class="ni-grp"><svg class="ico xs" style="color:var(--gold);"><use href="#i-food"/></svg>1</span>
+        <span class="ni-grp"><svg class="ico xs" style="color:var(--gold);"><use href="#i-coin"/></svg>1</span>
+        <span class="ni-grp"><svg class="ico xs" style="color:var(--crimson);"><use href="#i-flask"/></svg>2</span>
+        <span class="ni-grp">+ Origin</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="hd-title"><span class="hd-diamond">◆</span> 5 Days</span>
+        <span class="sub"><span class="mini-pip dash"></span>→<span class="mini-pip solid"></span> Gain / Mark · <span class="mini-pip solid">X</span> Spend</span>
+      </div>
+      <div class="days-body">
+        <div class="days-row">
+          <div class="day-pill"><div class="day-name">DAY 1</div><div class="mne-row"><span class="mne">M</span><span class="mne">N</span><span class="mne">E</span></div></div>
+          <div class="day-pill"><div class="day-name">DAY 2</div><div class="mne-row"><span class="mne">M</span><span class="mne">N</span><span class="mne">E</span></div></div>
+          <div class="day-pill"><div class="day-name">DAY 3</div><div class="mne-row"><span class="mne">M</span><span class="mne">N</span><span class="mne">E</span></div></div>
+          <div class="day-pill"><div class="day-name">DAY 4</div><div class="mne-row"><span class="mne">M</span><span class="mne">N</span><span class="mne">E</span></div></div>
+          <div class="day-pill d5"><div class="day-name">DAY 5</div><div class="mne-row"><span class="mne">M</span><span class="mne">N</span><span class="mne">E</span></div></div>
+        </div>
+        <div class="night-icons">
+          <span class="ni-grp" style="color:var(--crimson);"><svg class="ico sm"><use href="#i-moon"/></svg></span>
+          <span class="ni-grp">−1<svg class="ico sm" style="color:var(--gold);"><use href="#i-food"/></svg>/<svg class="ico sm" style="color:var(--ink-soft);"><use href="#i-dried"/></svg> or +1<svg class="ico sm" style="color:var(--crimson);"><use href="#i-heart"/></svg></span>
+          <span class="ni-sep">|</span>
+          <span class="ni-grp"><svg class="ico sm" style="color:var(--gold);"><use href="#i-food"/></svg>→X</span>
+          <span class="ni-sep">|</span>
+          <span class="ni-grp"><svg class="ico sm" style="color:var(--cobalt);"><use href="#i-castle"/></svg>1<svg class="ico xs" style="color:var(--gold);"><use href="#i-coin"/></svg>→−1<svg class="ico sm" style="color:var(--crimson);"><use href="#i-heart"/></svg></span>
+          <span class="ni-sep">|</span>
+          <span class="ni-grp"><svg class="ico sm" style="color:var(--forest);"><use href="#i-tent"/></svg>→+1<svg class="ico sm" style="color:var(--ink-soft);"><use href="#i-mud"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="hd-title"><span class="hd-diamond">◆</span> Turn · 2d6 then <svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg></span>
+        <span class="sub"><svg class="ico xs" style="color:var(--crimson);"><use href="#i-flask"/></svg> = ±1 Die (not d66)</span>
+      </div>
+      <div class="turn-body">
+        <div class="turn-step">
+          <span class="step-badge sb-move">1 · MOVE</span>
+          <div class="step-items">
+            <span class="step-chunk"><span class="die-pair"><svg class="die-svg"><use href="#d1"/></svg><svg class="die-svg"><use href="#d2"/></svg></span>1<svg class="ico sm" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
+            <span class="step-chunk"><span class="die-pair"><svg class="die-svg"><use href="#d3"/></svg><svg class="die-svg"><use href="#d4"/></svg></span>2<svg class="ico sm" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
+            <span class="step-chunk"><span class="die-pair"><svg class="die-svg"><use href="#d5"/></svg><svg class="die-svg"><use href="#d6"/></svg></span>3<svg class="ico sm" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
+          </div>
+        </div>
+        <div class="turn-step">
+          <span class="step-badge sb-grow">1 · GROW</span>
+          <div class="step-items" style="justify-content:flex-start; gap:7px;">
+            <span class="step-chunk">Mark matching <b>#</b> in Grow</span>
+            <span style="color:var(--border-light);">|</span>
+            <span class="step-chunk">Full # → +1<svg class="ico sm" style="color:var(--crimson);"><use href="#i-flask"/></svg></span>
+          </div>
+        </div>
+        <div class="turn-step">
+          <span class="step-badge sb-fate" style="gap:3px;">2 · <svg class="ico" style="color:currentColor;"><use href="#i-fate"/></svg></span>
+          <div class="step-items">
+            <span class="step-chunk">Roll 3rd <svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg> → <svg class="ico sm" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
+            <span style="color:var(--border-light);">|</span>
+            <span class="step-chunk">Empty <svg class="ico sm" style="color:var(--forest);"><use href="#i-hex"/></svg> <svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg><b>4–6</b> → <b>d66</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STARTING ORIGIN SELECTOR ==================== -->
+  <div class="origin-bar">
+    <span class="origin-lbl">◆ Origin (Pick 1):</span>
+    <span class="origin-opt"><span class="orig-box"></span><b>Smith</b> (<span class="orig-town">Aldenford</span>) <span class="orig-perk"><svg class="ico sm" style="color:var(--crimson);"><use href="#i-swords"/></svg><span class="mini-grow">1</span> · +1<svg class="ico sm" style="color:var(--ink-soft);"><use href="#i-dried"/></svg></span></span>
+    <span class="origin-opt"><span class="orig-box"></span><b>Clerk</b> (<span class="orig-town">Greystone</span>) <span class="orig-perk"><svg class="ico sm" style="color:var(--cobalt);"><use href="#i-crown"/></svg><span class="mini-grow">1</span> · +1<svg class="ico sm" style="color:var(--gold);"><use href="#i-coin"/></svg></span></span>
+    <span class="origin-opt"><span class="orig-box"></span><b>Forester</b> (<span class="orig-town">Oakhaven</span>) <span class="orig-perk"><svg class="ico sm" style="color:var(--forest);"><use href="#i-craft"/></svg><span class="mini-grow">1</span> · +2<svg class="ico sm" style="color:var(--gold);"><use href="#i-coin"/></svg></span></span>
+    <span class="origin-opt"><span class="orig-box"></span><b>Herbalist</b> (<span class="orig-town">Abbeyvale</span>) <span class="orig-perk">Any<span class="mini-grow">1</span> · +3<svg class="ico sm" style="color:var(--forest);"><use href="#i-leaf"/></svg></span></span>
+  </div>
+
+  <!-- ==================== MAIN AREA ==================== -->
+  <div class="main-area">
+
+    <!-- LEFT: UNIFORM HAND-DRAWN FANTASY HEX MAP -->
+    <div class="panel map-panel">
+      <div class="panel-head">
+        <span class="hd-title"><span class="hd-diamond">◆</span> River Tarn Valley</span>
+        <span class="sub">Wayfarer: <span style="display:inline-block;width:118px;border-bottom:1px solid var(--ink-soft);margin:0 6px -2px 2px;"></span> · Bridges Cross River · Empty <svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg>4–6 = d66</span>
+      </div>
+      <div class="map-stage">
+        <div class="hex-wrap">
+          <svg id="march-map" class="hex-svg" viewBox="0 0 672 556" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="map-legend">
+          <div class="map-legend-head">
+            <span style="display:inline-flex;align-items:center;gap:3px;">◆ Map Symbol Legend (Resolve with <svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg>)</span>
+            <span class="note">Cross off site hexes once resolved · Towns &amp; Stables reusable</span>
+          </div>
+          <div class="legend-grid">
+            <div class="leg-card">
+              <span class="leg-badge" style="border-color:var(--forest);"><svg class="ico sm" style="color:var(--forest);"><use href="#i-deer"/></svg></span>
+              <div class="leg-txt">
+                <span class="leg-title" style="color:var(--forest);">Hunt (<svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg> − <svg class="ico xs" style="color:var(--forest);"><use href="#i-craft"/></svg> ≤ 2)</span>
+                <span class="leg-rule">2<svg class="ico xs" style="color:var(--gold);"><use href="#i-food"/></svg>+<svg class="ico xs" style="color:var(--ink-soft);"><use href="#i-hide"/></svg> · Else 1<svg class="ico xs" style="color:var(--gold);"><use href="#i-food"/></svg></span>
+              </div>
+            </div>
+            <div class="leg-card">
+              <span class="leg-badge" style="border-color:var(--forest);"><svg class="ico sm" style="color:var(--forest);"><use href="#i-leaf"/></svg></span>
+              <div class="leg-txt">
+                <span class="leg-title" style="color:var(--forest);">Herbs (<svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg> − <svg class="ico xs" style="color:var(--forest);"><use href="#i-craft"/></svg> ≤ 2)</span>
+                <span class="leg-rule">3<svg class="ico xs" style="color:var(--forest);"><use href="#i-leaf"/></svg> · Else 1<svg class="ico xs" style="color:var(--forest);"><use href="#i-leaf"/></svg></span>
+              </div>
+            </div>
+            <div class="leg-card">
+              <span class="leg-badge" style="border-color:var(--gold);"><svg class="ico sm" style="color:var(--gold);"><use href="#i-chest"/></svg></span>
+              <div class="leg-txt">
+                <span class="leg-title" style="color:var(--gold);">Chest (<svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg> + <svg class="ico xs" style="color:var(--forest);"><use href="#i-craft"/></svg> ≥ 5)</span>
+                <span class="leg-rule"><svg class="ico xs" style="color:var(--gold);"><use href="#i-relic"/></svg>+2<svg class="ico xs" style="color:var(--gold);"><use href="#i-coin"/></svg> · Else <svg class="ico xs" style="color:var(--gold);"><use href="#i-relic"/></svg>+<svg class="ico xs" style="color:var(--crimson);"><use href="#i-sin"/></svg></span>
+              </div>
+            </div>
+            <div class="leg-card">
+              <span class="leg-badge" style="border-color:#6e5239;background:#f7f1e3;"><svg class="ico sm" style="color:#6e5239;"><use href="#i-mud"/></svg></span>
+              <div class="leg-txt">
+                <span class="leg-title" style="color:#6e5239;">Mud Marsh</span>
+                <span class="leg-rule">Enter: +1<svg class="ico xs" style="color:#6e5239;"><use href="#i-mud"/></svg> · <svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg>4–6: d66</span>
+              </div>
+            </div>
+
+            <div class="leg-card">
+              <span class="leg-badge" style="border-color:var(--crimson);"><svg class="ico sm" style="color:var(--crimson);"><use href="#i-swords"/></svg></span>
+              <div class="leg-txt">
+                <span class="leg-title" style="color:var(--crimson);">Camp (<svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg> + <svg class="ico xs" style="color:var(--crimson);"><use href="#i-swords"/></svg>/<svg class="ico xs" style="color:var(--cobalt);"><use href="#i-crown"/></svg> ≥ #)</span>
+                <span class="leg-rule">Win: Loot · Fail: +1<svg class="ico xs" style="color:var(--crimson);"><use href="#i-heart"/></svg></span>
+              </div>
+            </div>
+            <div class="leg-card">
+              <span class="leg-badge sq" style="border-color:var(--crimson);background:#fff8f5;"><svg class="ico sm" style="color:var(--crimson);"><use href="#i-swords"/></svg></span>
+              <div class="leg-txt">
+                <span class="leg-title" style="color:var(--crimson);">Blackthorn Keep (7+)</span>
+                <span class="leg-rule"><svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg>+<svg class="ico xs" style="color:var(--crimson);"><use href="#i-swords"/></svg>/<svg class="ico xs" style="color:var(--forest);"><use href="#i-craft"/></svg> ≥ 7 · Fail: +1<svg class="ico xs" style="color:var(--crimson);"><use href="#i-heart"/></svg></span>
+              </div>
+            </div>
+            <div class="leg-card">
+              <span class="leg-badge sq" style="border-color:var(--cobalt);"><svg class="ico sm" style="color:var(--cobalt);"><use href="#i-castle"/></svg></span>
+              <div class="leg-txt">
+                <span class="leg-title" style="color:var(--cobalt);">Town / Stables (<svg class="ico xs" style="color:var(--forest);"><use href="#i-horse"/></svg>)</span>
+                <span class="leg-rule">Trade · <svg class="ico xs" style="color:var(--cobalt);"><use href="#i-scroll"/></svg>d66 (<svg class="ico xs" style="color:var(--forest);"><use href="#i-horse"/></svg>: No Bath/<svg class="ico xs" style="color:var(--cobalt);"><use href="#i-scroll"/></svg>)</span>
+              </div>
+            </div>
+            <div class="leg-card">
+              <span class="leg-badge sq" style="border-color:var(--ink-soft);"><svg class="ico sm" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
+              <div class="leg-txt">
+                <span class="leg-title">Empty <svg class="ico xs" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
+                <span class="leg-rule"><svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg>4–6 → Roll d66 Event</span>
+              </div>
+            </div>
+          </div>
+          <div class="town-strip">
+            <span class="ts-grp" style="color:var(--cobalt);font-weight:800;"><svg class="ico" style="color:var(--cobalt);"><use href="#i-castle"/></svg>Haggle: <svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg>+<svg class="ico" style="color:var(--cobalt);"><use href="#i-crown"/></svg>5+→−1<svg class="ico" style="color:var(--gold);"><use href="#i-coin"/></svg>(min 1g)</span>
+            <span class="ts-sep">|</span>
+            <span class="ts-grp">Bath: 1<svg class="ico" style="color:var(--gold);"><use href="#i-coin"/></svg>→−All<svg class="ico" style="color:#6e5239;"><use href="#i-mud"/></svg>−1<svg class="ico" style="color:var(--crimson);"><use href="#i-heart"/></svg></span>
+            <span class="ts-sep">|</span>
+            <span class="ts-grp" style="color:var(--crimson);">Steal Gear (≤3<svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg>): <svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg>+<svg class="ico" style="color:var(--forest);"><use href="#i-craft"/></svg>5+→+<svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg> (Fail:+<svg class="ico" style="color:var(--crimson);"><use href="#i-heart"/></svg><svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg>)</span>
+            <span class="ts-sep">|</span>
+            <span class="ts-grp">Abbey: 1<svg class="ico" style="color:var(--gold);"><use href="#i-coin"/></svg><svg class="ico" style="color:var(--crimson);"><use href="#i-flask"/></svg>·2<svg class="ico" style="color:var(--gold);"><use href="#i-coin"/></svg>→−<svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- 1. SUPPLIES & TRADE GOODS (192px) -->
+      <div class="panel" style="height:192px; flex-shrink:0;">
+        <div class="panel-head">
+          <span class="hd-title"><span class="hd-diamond">◆</span> Supplies</span>
+          <span class="sub">Sell: <svg class="ico xs" style="color:var(--forest);"><use href="#i-leaf"/></svg>1g · <svg class="ico xs" style="color:var(--ink-soft);"><use href="#i-hide"/></svg>3g · <svg class="ico xs" style="color:var(--gold);"><use href="#i-relic"/></svg>5g</span>
+        </div>
+        <div class="sb-body" style="gap:1.8px; padding:2.5px 8px;">
+          <div class="row-flex" style="margin-bottom:-2px;">
+            <span class="lbl-ico" style="color:var(--gold);"><svg class="ico sm"><use href="#i-coin"/></svg> Groats</span>
+            <img class="art-spot" src="assets/purse-dice.jpg" style="height:16px;width:auto;margin:-2px 0;" alt="">
+          </div>
+          <div class="coin-grid">
+            <span class="pip gained"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">5</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">10</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">15</span><span class="pip"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">20</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">25</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">30</span><span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip">35</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">40</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">45</span><span class="pip"></span><span class="pip"></span><span class="pip">48</span>
+          </div>
+          <div class="row-flex" style="border-top:0.75px dotted var(--border-light);padding-top:1.5px;">
+            <span class="lbl-ico"><svg class="ico sm" style="color:var(--gold);"><use href="#i-food"/></svg> Fresh <span style="font-size:7.6px;color:var(--crimson);display:inline-flex;align-items:center;gap:1px;">(<svg class="ico xs" style="color:var(--crimson);"><use href="#i-moon"/></svg>→X · 2→<svg class="ico xs" style="color:var(--ink-soft);"><use href="#i-dried"/></svg>)</span></span>
+            <div class="pip-row"><span class="pip gained"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+          </div>
+          <div class="row-flex">
+            <span class="lbl-ico"><svg class="ico sm" style="color:var(--ink-soft);"><use href="#i-dried"/></svg> Dried <span style="font-size:7.6px;color:var(--gold);">(1g)</span></span>
+            <div class="pip-row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+            <span class="lbl-ico" style="margin-left:3px;"><svg class="ico sm" style="color:var(--ink-soft);"><use href="#i-hide"/></svg> Hides <span style="font-size:7.6px;color:var(--gold);">(3g)</span></span>
+            <div class="pip-row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+          </div>
+          <div class="row-flex" style="border-top:0.75px dotted var(--border-light);padding-top:1.5px;">
+            <span class="lbl-ico" style="color:var(--forest);"><svg class="ico sm"><use href="#i-leaf"/></svg> Herbs <span style="font-size:7.6px;color:var(--gold);display:inline-flex;align-items:center;gap:1px;">(1g·2→<svg class="ico xs" style="color:var(--crimson);"><use href="#i-flask"/></svg>)</span></span>
+            <div class="pip-row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">5</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">10</span><span class="pip"></span><span class="pip"></span></div>
+          </div>
+          <div class="row-flex">
+            <span class="lbl-ico" style="color:var(--gold);"><svg class="ico sm"><use href="#i-relic"/></svg> Relics <span style="font-size:7.6px;">(5g)</span></span>
+            <div class="pip-row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+          </div>
+          <div class="row-flex" style="border-top:0.75px dotted var(--border-light);padding-top:1.5px;">
+            <span class="lbl-ico" style="color:var(--crimson);"><svg class="ico sm"><use href="#i-flask"/></svg> Tonic <span style="font-size:7.1px;color:var(--ink-soft);">(±1·2g/1g*)</span></span>
+            <div class="pip-row"><span class="pip gained"></span><span class="pip gained"></span><span class="pip"></span><span class="pip"></span><span class="pip">5</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">10</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">14</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. STATUS (84px) -->
+      <div class="panel" style="height:84px; flex-shrink:0;">
+        <div class="panel-head">
+          <span class="hd-title"><span class="hd-diamond">◆</span> Status</span>
+          <span class="sub">Max 4 Active · <span class="mini-pip dash"></span>→<span class="mini-pip solid"></span> / <span class="mini-pip solid">X</span></span>
+        </div>
+        <div class="sb-body" style="gap:1.5px; padding:3px 8px;">
+          <div class="row-flex">
+            <span class="lbl-ico"><svg class="ico sm" style="color:var(--ink-soft);"><use href="#i-mud"/></svg> Mud <span style="font-size:7.8px;color:var(--cobalt);display:inline-flex;align-items:center;gap:1px;">(−1<svg class="ico xs" style="color:var(--cobalt);"><use href="#i-crown"/></svg>)</span></span>
+            <div class="pip-row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">5</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">10</span></div>
+          </div>
+          <div class="row-flex">
+            <span class="lbl-ico"><svg class="ico sm" style="color:var(--crimson);"><use href="#i-heart"/></svg> Wounds <span style="font-size:7.4px;color:var(--crimson);display:inline-flex;align-items:center;gap:1px;">(4→−2<svg class="ico xs" style="color:var(--gold);"><use href="#i-coin"/></svg>−2<svg class="ico xs" style="color:var(--crimson);"><use href="#i-heart"/></svg>·Home)</span></span>
+            <div class="pip-row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">4</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">8</span></div>
+          </div>
+          <div class="row-flex">
+            <span class="lbl-ico"><svg class="ico sm" style="color:var(--crimson);"><use href="#i-sin"/></svg> Sin <span style="font-size:7.6px;color:var(--crimson);display:inline-flex;align-items:center;gap:1px;">(−1<svg class="ico xs" style="color:var(--cobalt);"><use href="#i-crown"/></svg>·No Win)</span></span>
+            <div class="pip-row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">4</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip">8</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 3x6 GROW GRID (130px) -->
+      <div class="panel" style="height:130px; flex-shrink:0;">
+        <div class="panel-head">
+          <span class="hd-title"><span class="hd-diamond">◆</span> Grow</span>
+          <span class="sub">Half Row: +1 · Full Col: Perm. Bonus</span>
+        </div>
+        <div class="sb-body" style="padding:3.5px 8px; justify-content:center;">
+          <div class="grow-grid">
+            <div class="d-row-lbl" style="color:var(--crimson);"><svg class="ico sm"><use href="#i-swords"/></svg> COMBAT</div>
+            <div class="d-box">1</div><div class="d-box">2</div><div class="d-box">3</div>
+            <div class="d-split"></div>
+            <div class="d-box">4</div><div class="d-box">5</div><div class="d-box">6</div>
+            <div class="d-row-rew">+1/+2</div>
+
+            <div class="d-row-lbl" style="color:var(--cobalt);"><svg class="ico sm"><use href="#i-crown"/></svg> SPEECH</div>
+            <div class="d-box">1</div><div class="d-box">2</div><div class="d-box">3</div>
+            <div class="d-split"></div>
+            <div class="d-box">4</div><div class="d-box">5</div><div class="d-box">6</div>
+            <div class="d-row-rew">+1/+2</div>
+
+            <div class="d-row-lbl" style="color:var(--forest);"><svg class="ico sm"><use href="#i-craft"/></svg> CRAFT</div>
+            <div class="d-box">1</div><div class="d-box">2</div><div class="d-box">3</div>
+            <div class="d-split"></div>
+            <div class="d-box">4</div><div class="d-box">5</div><div class="d-box">6</div>
+            <div class="d-row-rew">+1/+2</div>
+
+            <div class="d-col-hdr">↓ Full Col</div>
+            <div class="d-col-rew"><span style="color:var(--crimson);">+1<svg class="ico xs"><use href="#i-swords"/></svg></span></div>
+            <div class="d-col-rew"><span style="color:var(--cobalt);">+1<svg class="ico xs"><use href="#i-crown"/></svg></span></div>
+            <div class="d-col-rew"><span style="color:var(--forest);">+1<svg class="ico xs"><use href="#i-craft"/></svg></span></div>
+            <div></div>
+            <div class="d-col-rew"><span style="color:var(--crimson);">+2<svg class="ico xs"><use href="#i-flask"/></svg></span></div>
+            <div class="d-col-rew"><span style="color:var(--gold);font-size:6.2px;line-height:0.95;">Sell</span><span style="color:var(--gold);display:inline-flex;align-items:center;">+1<svg class="ico xs"><use href="#i-coin"/></svg></span></div>
+            <div class="d-col-rew"><span style="color:var(--forest);">+1<svg class="ico xs"><use href="#i-hex"/></svg></span></div>
+            <div class="d-col-hdr" style="text-align:right;">Bonus</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. GEAR (97px) -->
+      <div class="panel" style="height:97px; flex-shrink:0;">
+        <div class="panel-head">
+          <span class="hd-title"><span class="hd-diamond">◆</span> Gear</span>
+          <span class="sub">Steal(≤3<svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg>): <svg class="ico" style="color:var(--crimson);"><use href="#i-fate"/></svg>+<svg class="ico" style="color:var(--forest);"><use href="#i-craft"/></svg>5+→+<svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg></span>
+        </div>
+        <div class="sb-body" style="gap:0; padding:1.5px 8px;">
+          <div class="gear-row">
+            <div class="gear-left"><div class="box" style="width:14.5px;height:14.5px;"></div><svg class="ico sm" style="color:var(--crimson);"><use href="#i-sword"/></svg><span>Sword <span style="font-size:8px;color:var(--cobalt);">(Aldenford)</span></span></div>
+            <span class="gear-eff">+1<svg class="ico xs" style="color:var(--crimson);"><use href="#i-swords"/></svg></span>
+            <span class="cost-pill">4g</span>
+          </div>
+          <div class="gear-row">
+            <div class="gear-left"><div class="box" style="width:14.5px;height:14.5px;"></div><svg class="ico sm" style="color:var(--cobalt);"><use href="#i-shield"/></svg><span>Armor <span style="font-size:8px;color:var(--cobalt);">(Greystone)</span></span></div>
+            <span class="pip-row" style="gap:1.5px;" title="Cross off Day when Armor blocks 1 Wound"><span class="pip micro">1</span><span class="pip micro">2</span><span class="pip micro">3</span><span class="pip micro">4</span><span class="pip micro">5</span></span>
+            <span class="gear-eff">−1<svg class="ico xs" style="color:var(--crimson);"><use href="#i-heart"/></svg></span>
+            <span class="cost-pill">4g</span>
+          </div>
+          <div class="gear-row">
+            <div class="gear-left"><div class="box" style="width:14.5px;height:14.5px;"></div><svg class="ico sm" style="color:var(--cobalt);"><use href="#i-tunic"/></svg><span>Tunic <span style="font-size:8px;color:var(--cobalt);">(Oakhaven)</span></span></div>
+            <span class="gear-eff">0<svg class="ico xs" style="color:var(--ink-soft);"><use href="#i-mud"/></svg>→+1<svg class="ico xs" style="color:var(--cobalt);"><use href="#i-crown"/></svg></span>
+            <span class="cost-pill">4g</span>
+          </div>
+          <div class="gear-row">
+            <div class="gear-left"><div class="box" style="width:14.5px;height:14.5px;"></div><svg class="ico sm" style="color:var(--gold);"><use href="#i-horse"/></svg><span>Courser <span style="font-size:8px;color:var(--forest);">(Briarfield)</span></span></div>
+            <span class="gear-eff">+1<svg class="ico xs" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
+            <span class="cost-pill">4g</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. DEEDS — RACE TO 3 OF 5 TO WIN! (129px) -->
+      <div class="panel" style="flex:1;">
+        <div class="panel-head">
+          <span class="hd-title"><span class="hd-diamond">◆</span> Deeds · 3 of 5</span>
+          <span class="sub">1st:+1<svg class="ico xs" style="color:var(--crimson);"><use href="#i-flask"/></svg> · 0<svg class="ico xs" style="color:var(--crimson);"><use href="#i-sin"/></svg> Win</span>
+        </div>
+        <div class="sb-body" style="position:relative; padding:3px 8px;">
+          <img class="art-spot" src="assets/battle-vignette.jpg" style="position:absolute;right:4px;bottom:2px;height:44px;opacity:0.12;" alt="">
+          <div class="deeds-list">
+            <div class="deed-row">
+              <span class="deed-left"><span class="deed-star">★</span><span class="deed-name">Conqueror</span></span>
+              <span class="deed-req">Keep <span class="mini-chk"></span> + 2<svg class="ico xs" style="color:var(--crimson);"><use href="#i-swords"/></svg><span class="mini-chk"></span><span class="mini-chk"></span></span>
+            </div>
+            <div class="deed-row">
+              <span class="deed-left"><span class="deed-star">★</span><span class="deed-name">Charter</span></span>
+              <span class="deed-req">1<svg class="ico xs" style="color:var(--cobalt);"><use href="#i-scroll"/></svg> #<span style="display:inline-block;width:22px;border-bottom:1px solid var(--ink-soft);margin:0 2px -1px 1px;"></span>→<svg class="ico xs" style="color:var(--cobalt);"><use href="#i-castle"/></svg> <span class="mini-chk"></span></span>
+            </div>
+            <div class="deed-row">
+              <span class="deed-left"><span class="deed-star">★</span><span class="deed-name">Master</span></span>
+              <span class="deed-req">2 Rows / 4 Cols</span>
+            </div>
+            <div class="deed-row">
+              <span class="deed-left"><span class="deed-star">★</span><span class="deed-name">Armory</span></span>
+              <span class="deed-req"><svg class="ico sm" style="color:var(--crimson);"><use href="#i-sword"/></svg><svg class="ico sm" style="color:var(--cobalt);"><use href="#i-shield"/></svg><svg class="ico sm" style="color:var(--cobalt);"><use href="#i-tunic"/></svg><svg class="ico sm" style="color:var(--gold);"><use href="#i-horse"/></svg></span>
+            </div>
+            <div class="deed-row">
+              <span class="deed-left"><span class="deed-star">★</span><span class="deed-name">Wilds</span></span>
+              <span class="deed-req">2<svg class="ico xs" style="color:var(--forest);"><use href="#i-deer"/></svg><span class="mini-chk"></span><span class="mini-chk"></span> 2<svg class="ico xs" style="color:var(--forest);"><use href="#i-leaf"/></svg><span class="mini-chk"></span><span class="mini-chk"></span> 2<svg class="ico xs" style="color:var(--gold);"><use href="#i-chest"/></svg><span class="mini-chk"></span><span class="mini-chk"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================================
+     UNIFIED HAND-DRAWN PEN-AND-INK FANTASY MAP RENDERER (RIVER TARN · 1412)
+     Consistent graphic design across ALL hexes:
+       • Upper arch: 3/4 hand-drawn fantasy cartography terrain art
+       • Standardized Emblem Medallion (r=9.5px, 12.5px SVG icon)
+       • Standardized Data Banner (54px wide, uniform 8.2px / 7.5px type scale)
+       • Clean open interiors for pen trails & empty-hex Fate 3–4 Road Events
+     ========================================================================= -->
+<script>
+(function() {
+  const svg = document.getElementById("march-map");
+  const NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function addIcon(id, cx, cy, size, color, parent) {
+    return el("use", {
+      href: "#" + id,
+      x: (cx - size / 2).toFixed(1),
+      y: (cy - size / 2).toFixed(1),
+      width: size,
+      height: size,
+      style: `color:${color};`
+    }, parent);
+  }
+
+  let rngState = 1412;
+  function rand() {
+    rngState = (rngState * 1664525 + 1013904223) >>> 0;
+    return rngState / 4294967296;
+  }
+  function jit(amt = 0.85) { return (rand() - 0.5) * 2 * amt; }
+
+  function inkLine(g, x1, y1, x2, y2, sw = 0.8, col = "#3f2f20", op = 0.9) {
+    const mx = (x1 + x2) / 2 + jit(0.8);
+    const my = (y1 + y2) / 2 + jit(0.8);
+    return el("path", {
+      d: `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`,
+      fill: "none", stroke: col, "stroke-width": sw, "stroke-linecap": "round", opacity: op
+    }, g);
+  }
+
+  const R = 38;
+  const W = Math.sqrt(3) * R;
+  const stepY = 1.5 * R;
+  const startX = 72;
+  const startY = 48;
+
+  function hexCenter(c, r) {
+    return { x: startX + c * W + (r % 2 === 1 ? W / 2 : 0), y: startY + r * stepY };
+  }
+  function hexVertex(c, r, idx) {
+    const { x, y } = hexCenter(c, r);
+    const a = (Math.PI / 180) * (60 * idx - 90);
+    return { x: x + R * Math.cos(a), y: y + R * Math.sin(a) };
+  }
+  function hexPoints(cx, cy, rad) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 180) * (60 * i - 90);
+      pts.push(`${(cx + rad * Math.cos(a)).toFixed(1)},${(cy + rad * Math.sin(a)).toFixed(1)}`);
+    }
+    return pts.join(" ");
+  }
+  function sketchHexPath(cx, cy, rad) {
+    const verts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 180) * (60 * i - 90);
+      verts.push({ x: cx + rad * Math.cos(a), y: cy + rad * Math.sin(a) });
+    }
+    let d = `M${verts[0].x.toFixed(1)},${verts[0].y.toFixed(1)}`;
+    for (let i = 0; i < 6; i++) {
+      const a = verts[i], b = verts[(i + 1) % 6];
+      const mx = (a.x + b.x) / 2 + jit(0.5);
+      const my = (a.y + b.y) / 2 + jit(0.5);
+      d += ` Q${mx.toFixed(1)},${my.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
+    }
+    return d + " Z";
+  }
+
+  const INK = "#3b2c1e";
+  const INK_SOFT = "#5e4a35";
+
+  // ====== HAND-DRAWN CARTOGRAPHY MINIATURES ======
+  function sketchHill(g, x, y, rx, ry, wash = "#ece4cd") {
+    const xL = x - rx, xR = x + rx, topY = y - ry;
+    el("path", { d: `M${xL.toFixed(1)},${y.toFixed(1)} C${(x - rx * 0.55).toFixed(1)},${(topY - ry * 0.25).toFixed(1)} ${(x + rx * 0.45).toFixed(1)},${(topY - ry * 0.15).toFixed(1)} ${xR.toFixed(1)},${y.toFixed(1)} Z`, fill: wash, opacity: 0.7 }, g);
+    el("path", { d: `M${xL.toFixed(1)},${y.toFixed(1)} C${(x - rx * 0.5).toFixed(1)},${(topY - ry * 0.22).toFixed(1)} ${(x + rx * 0.45).toFixed(1)},${(topY - ry * 0.18).toFixed(1)} ${xR.toFixed(1)},${(y + jit(0.5)).toFixed(1)}`, fill: "none", stroke: INK_SOFT, "stroke-width": 0.85, "stroke-linecap": "round" }, g);
+    for (let t = 0.18; t <= 0.82; t += 0.24) {
+      const hx = x + rx * t * 0.8;
+      const hy = topY + ry * (t * t * 0.75) + 1;
+      inkLine(g, hx, hy, hx + 2, Math.min(y - 0.5, hy + 3.5), 0.5, INK_SOFT, 0.7);
+    }
+  }
+
+  function sketchPine(g, x, y, s = 1, wash = "#9cb58e") {
+    inkLine(g, x - 2 * s, y + 1 * s, x + 5 * s, y + 1.4 * s, 0.65, "#8a7a62", 0.5);
+    el("path", { d: `M${x},${y - 14.5 * s} L${x - 5.2 * s},${y - 2.5 * s} Q${x},${y - 1 * s} ${x + 5.2 * s},${y - 2.5 * s} Z`, fill: wash, opacity: 0.55 }, g);
+    inkLine(g, x, y - 3.5 * s, x, y + 1.4 * s, 1.0 * s, INK, 0.9);
+    const d = `M${(x + jit(0.3)).toFixed(1)},${(y - 15 * s).toFixed(1)} L${(x - 2.5 * s).toFixed(1)},${(y - 10.5 * s).toFixed(1)} L${(x - 1 * s).toFixed(1)},${(y - 10.2 * s).toFixed(1)} L${(x - 4.2 * s).toFixed(1)},${(y - 6.2 * s).toFixed(1)} L${(x - 1.8 * s).toFixed(1)},${(y - 6 * s).toFixed(1)} L${(x - 5.4 * s).toFixed(1)},${(y - 2.4 * s).toFixed(1)} Q${x.toFixed(1)},${(y - 1.2 * s).toFixed(1)} ${(x + 5.2 * s).toFixed(1)},${(y - 2.4 * s).toFixed(1)} L${(x + 2 * s).toFixed(1)},${(y - 5.8 * s).toFixed(1)} L${(x + 4.1 * s).toFixed(1)},${(y - 6.3 * s).toFixed(1)} L${(x + 1.2 * s).toFixed(1)},${(y - 10.1 * s).toFixed(1)} L${(x + 2.6 * s).toFixed(1)},${(y - 10.6 * s).toFixed(1)} Z`;
+    el("path", { d, fill: "none", stroke: INK, "stroke-width": 0.72, "stroke-linejoin": "round" }, g);
+  }
+
+  function sketchOak(g, x, y, s = 1, wash = "#b3c79b") {
+    inkLine(g, x - 1.5 * s, y + 1.2 * s, x + 5 * s, y + 1.3 * s, 0.65, "#8a7a62", 0.5);
+    const r = 4.6 * s;
+    const d = `M${(x - r * 0.9).toFixed(1)},${(y - 4.2 * s).toFixed(1)} C${(x - r * 1.45).toFixed(1)},${(y - 7.2 * s).toFixed(1)} ${(x - r * 0.7).toFixed(1)},${(y - 11.2 * s).toFixed(1)} ${(x - r * 0.1).toFixed(1)},${(y - 10.6 * s).toFixed(1)} C${(x + r * 0.45).toFixed(1)},${(y - 12.6 * s).toFixed(1)} ${(x + r * 1.35).toFixed(1)},${(y - 9.5 * s).toFixed(1)} ${(x + r * 1.05).toFixed(1)},${(y - 6.5 * s).toFixed(1)} C${(x + r * 1.35).toFixed(1)},${(y - 4.2 * s).toFixed(1)} ${(x + r * 0.5).toFixed(1)},${(y - 2.6 * s).toFixed(1)} ${(x - r * 0.9).toFixed(1)},${(y - 4.2 * s).toFixed(1)} Z`;
+    el("path", { d, fill: wash, "fill-opacity": 0.6, stroke: INK, "stroke-width": 0.72, "stroke-linejoin": "round" }, g);
+    el("path", { d: `M${(x - 1 * s).toFixed(1)},${(y + 1.2 * s).toFixed(1)} Q${(x - 0.5 * s).toFixed(1)},${(y - 1.5 * s).toFixed(1)} ${(x - 0.6 * s).toFixed(1)},${(y - 3.8 * s).toFixed(1)} M${(x + 1 * s).toFixed(1)},${(y + 1.2 * s).toFixed(1)} Q${(x + 0.5 * s).toFixed(1)},${(y - 1.5 * s).toFixed(1)} ${(x + 0.6 * s).toFixed(1)},${(y - 3.8 * s).toFixed(1)}`, fill: "none", stroke: INK, "stroke-width": 0.8, "stroke-linecap": "round" }, g);
+  }
+
+  function sketchGrass(g, x, y) {
+    el("path", { d: `M${(x - 3).toFixed(1)},${y.toFixed(1)} L${(x - 4).toFixed(1)},${(y - 2.8).toFixed(1)} M${x.toFixed(1)},${y.toFixed(1)} L${(x + 0.3).toFixed(1)},${(y - 3.5).toFixed(1)} M${(x + 3).toFixed(1)},${y.toFixed(1)} L${(x + 4.2).toFixed(1)},${(y - 2.6).toFixed(1)}`, fill: "none", stroke: "#7a7c58", "stroke-width": 0.7, "stroke-linecap": "round", opacity: 0.72 }, g);
+  }
+
+  function sketchHouse(g, x, y, w = 10, h = 7, roofWash = "#d68c74") {
+    inkLine(g, x - w * 0.65, y + 0.7, x + w * 0.65, y + 0.7, 0.65, INK_SOFT, 0.5);
+    el("path", { d: `M${x - w * 0.5},${y} V${y - h} L${x + w * 0.16},${y - h} V${y} Z`, fill: "#f7f0e2", stroke: INK, "stroke-width": 0.72, "stroke-linejoin": "round" }, g);
+    el("path", { d: `M${x + w * 0.16},${y - h} L${x + w * 0.52},${y - h - 1.5} V${y - 1.4} L${x + w * 0.16},${y} Z`, fill: "#dfd2ba", stroke: INK, "stroke-width": 0.72, "stroke-linejoin": "round" }, g);
+    el("path", { d: `M${x - w * 0.56},${y - h + 0.3} L${x - w * 0.16},${y - h - 5} L${x + w * 0.24},${y - h + 0.3} Z`, fill: roofWash, stroke: INK, "stroke-width": 0.72, "stroke-linejoin": "round" }, g);
+    el("path", { d: `M${x - w * 0.16},${y - h - 5} L${x + w * 0.25},${y - h - 6} L${x + w * 0.56},${y - h - 1.3} L${x + w * 0.24},${y - h + 0.3} Z`, fill: "#b86b56", "fill-opacity": 0.85, stroke: INK, "stroke-width": 0.72, "stroke-linejoin": "round" }, g);
+  }
+
+  function sketchTower(g, x, y, w = 8.5, h = 14, spireWash = null) {
+    inkLine(g, x - w * 0.6, y + 0.7, x + w * 0.62, y + 0.7, 0.65, INK_SOFT, 0.5);
+    el("path", { d: `M${x - w * 0.5},${y} L${x - w * 0.46},${y - h} L${x + w * 0.18},${y - h} L${x + w * 0.2},${y} Z`, fill: "#f2eadb", stroke: INK, "stroke-width": 0.75, "stroke-linejoin": "round" }, g);
+    el("path", { d: `M${x + w * 0.18},${y - h} L${x + w * 0.5},${y - h - 1.4} L${x + w * 0.48},${y - 1.2} L${x + w * 0.2},${y} Z`, fill: "#d5c8b2", stroke: INK, "stroke-width": 0.75, "stroke-linejoin": "round" }, g);
+    if (spireWash) {
+      el("path", { d: `M${x - w * 0.56},${y - h + 0.3} L${x + jit(0.3)},${y - h - 8} L${x + w * 0.58},${y - h - 0.9} Z`, fill: spireWash, stroke: INK, "stroke-width": 0.75, "stroke-linejoin": "round" }, g);
+    } else {
+      el("path", { d: `M${x - w * 0.52},${y - h} V${y - h - 2.4} H${x - w * 0.18} V${y - h - 0.7} H${x + w * 0.12} V${y - h - 2.4} H${x + w * 0.52} V${y - h - 0.9}`, fill: "#f2eadb", stroke: INK, "stroke-width": 0.72, "stroke-linejoin": "round" }, g);
+    }
+    inkLine(g, x - 1.1, y - h * 0.6, x - 1.1, y - h * 0.38, 0.9, INK, 0.85);
+  }
+
+  function sketchTent(g, x, y, s = 1, wash = "#e0a590") {
+    inkLine(g, x - 5.5 * s, y + 0.7 * s, x + 6 * s, y + 0.7 * s, 0.6, INK_SOFT, 0.5);
+    el("path", { d: `M${x - 5.2 * s},${y} Q${x - 2.4 * s},${y - 4.2 * s} ${x},${y - 9.5 * s} Q${x + 2.4 * s},${y - 4.2 * s} ${x + 5.2 * s},${y} Z`, fill: wash, "fill-opacity": 0.8, stroke: INK, "stroke-width": 0.74, "stroke-linejoin": "round" }, g);
+    el("path", { d: `M${x - 1.5 * s},${y} L${x},${y - 4.5 * s} L${x + 1.5 * s},${y} Z`, fill: "#3b231b" }, g);
+  }
+
+  function sketchMarsh(g, cx, cy) {
+    el("path", { d: `M${cx - 21},${cy - 10} C${cx - 17},${cy - 16} ${cx - 4},${cy - 16} ${cx + 2},${cy - 11} C${cx + 4},${cy - 7} ${cx - 10},${cy - 5} ${cx - 21},${cy - 10} Z`, fill: "#cfe0df", "fill-opacity": 0.75, stroke: "#6c8686", "stroke-width": 0.7 }, g);
+    el("path", { d: `M${cx + 1},${cy + 12} C${cx + 7},${cy + 8} ${cx + 19},${cy + 9} ${cx + 22},${cy + 14} C${cx + 18},${cy + 18} ${cx + 4},${cy + 17} ${cx + 1},${cy + 12} Z`, fill: "#cfe0df", "fill-opacity": 0.72, stroke: "#6c8686", "stroke-width": 0.7 }, g);
+    inkLine(g, cx - 15, cy - 11, cx - 5, cy - 11, 0.5, "#597575", 0.7);
+    inkLine(g, cx + 6, cy + 12.5, cx + 16, cy + 12.5, 0.5, "#597575", 0.7);
+    for (const [dx, dy] of [[-19, -9], [15, -13], [19, 10], [-16, 15]]) {
+      el("path", { d: `M${cx + dx},${cy + dy} Q${cx + dx - 2.3},${cy + dy - 4} ${cx + dx - 1.6},${cy + dy - 7.5} M${cx + dx},${cy + dy} Q${cx + dx + 2},${cy + dy - 3.5} ${cx + dx + 2.4},${cy + dy - 6.2}`, fill: "none", stroke: INK_SOFT, "stroke-width": 0.72, "stroke-linecap": "round" }, g);
+    }
+  }
+
+  function sketchHerbGlade(g, cx, cy) {
+    sketchHill(g, cx, cy - 13, 22, 8, "#e3ebd4");
+    for (const [dx, dy] of [[-18, -8], [18, -8], [-16, 14], [16, 14]]) {
+      el("path", { d: `M${cx + dx},${cy + dy} Q${cx + dx - 4},${cy + dy - 3.8} ${cx + dx - 2},${cy + dy - 7} M${cx + dx},${cy + dy} Q${cx + dx + 4},${cy + dy - 3.8} ${cx + dx + 2},${cy + dy - 7}`, fill: "none", stroke: "#4c6e46", "stroke-width": 0.8, "stroke-linecap": "round" }, g);
+      el("circle", { cx: cx + dx - 2, cy: cy + dy - 7.2, r: 1.4, fill: "#dfa035" }, g);
+      el("circle", { cx: cx + dx + 2.1, cy: cy + dy - 6.8, r: 1.25, fill: "#b06c96" }, g);
+    }
+  }
+
+  // ====== UNIFORM ICON-FIRST HEX GRAPHIC SYSTEM ======
+  // 1) Pure Icon Medallion (Hunting, Herbs, Chests, Mud) — ZERO text!
+  function drawIconMedallion(cx, cy, iconId, accent, fillBg = "#fffdf8") {
+    el("circle", { cx, cy: cy + 4, r: 12.2, fill: fillBg, opacity: 0.94, stroke: accent, "stroke-width": 1.25 }, badgeLayer);
+    addIcon(iconId, cx, cy + 4, 15.5, accent, badgeLayer);
+  }
+
+  // 2) Bandit Camp: SAME uniform circular icon medallion + compact number/loot pill below!
+  function drawCampBadge(cx, cy, strNum, lootMode) {
+    el("circle", { cx, cy: cy - 3, r: 12.0, fill: "#fffdf8", opacity: 0.95, stroke: "#8b231a", "stroke-width": 1.25 }, badgeLayer);
+    addIcon("i-swords", cx, cy - 3, 15.0, "#8b231a", badgeLayer);
+    el("rect", { x: cx - 24, y: cy + 10.5, width: 48, height: 14, rx: 3.5, fill: "#fffdf8", opacity: 0.95, stroke: "#8b231a", "stroke-width": 0.95 }, badgeLayer);
+    if (lootMode === "relic2g") {
+      const tg = el("text", { x: cx - 12.2, y: cy + 20.3, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 7.5, fill: "#201811" }, badgeLayer);
+      tg.textContent = `${strNum}+ ·`;
+      addIcon("i-relic", cx + 3.2, cy + 17.5, 12.2, "#875e0f", badgeLayer);
+      const tg2 = el("text", { x: cx + 16.0, y: cy + 20.3, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 7.4, fill: "#875e0f" }, badgeLayer);
+      tg2.textContent = "2g";
+    } else if (lootMode === "relic") {
+      const tg = el("text", { x: cx - 7.5, y: cy + 20.3, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 7.8, fill: "#201811" }, badgeLayer);
+      tg.textContent = `${strNum}+ ·`;
+      addIcon("i-relic", cx + 10.5, cy + 17.5, 12.2, "#875e0f", badgeLayer);
+    } else {
+      const tg = el("text", { x: cx, y: cy + 20.3, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 7.8, fill: "#201811" }, badgeLayer);
+      tg.textContent = `${strNum}+ · 2g`;
+    }
+  }
+
+  // 3) Named Settlement Banner (Towns, Stronghold, Stables — uniform 12px-equivalent icons!)
+  function drawSettlementBanner(cx, cy, opts) {
+    const { accent, fillBg = "#fffdf8", title, icon, icon2, reqTxt, shopIcon, shopColor, extraIcon } = opts;
+    const h = extraIcon ? 34.5 : 24;
+    const w = extraIcon ? 64 : (title.length >= 10 ? 60 : 58);
+    const topY = extraIcon ? cy - 5.5 : cy - 2.5;
+    el("rect", { x: cx - w / 2, y: topY, width: w, height: h, rx: 3.5, fill: fillBg, opacity: 0.95, stroke: accent, "stroke-width": 1.0 }, badgeLayer);
+    const t1 = el("text", {
+      x: cx, y: topY + 8.6,
+      "text-anchor": "middle",
+      "font-family": "Iowan Old Style, Georgia, serif",
+      "font-weight": "800",
+      "font-size": title.length >= 10 ? 6.5 : 7.6,
+      fill: accent
+    }, badgeLayer);
+    t1.textContent = title;
+
+    if (icon && icon2) {
+      addIcon(icon, cx - 19.5, topY + 16.8, 12.2, "#8b231a", badgeLayer);
+      addIcon(icon2, cx - 6.5, topY + 16.8, 12.2, "#265233", badgeLayer);
+      const t2 = el("text", { x: cx + 13.0, y: topY + 19.6, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 8.0, fill: "#201811" }, badgeLayer);
+      t2.textContent = reqTxt;
+    } else if (icon && shopIcon) {
+      // Town showing Quest target + its signature Gear icon (e.g. [crown] 5+ | [sword])
+      addIcon(icon, cx - 19.5, topY + 16.6, 12.2, accent, badgeLayer);
+      const t2 = el("text", { x: cx - 5.5, y: topY + 19.6, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 7.8, fill: "#201811" }, badgeLayer);
+      t2.textContent = reqTxt;
+      el("line", { x1: cx + 5.0, y1: topY + 11.4, x2: cx + 5.0, y2: topY + 21.8, stroke: "#cbb9a0", "stroke-width": 0.85 }, badgeLayer);
+      addIcon(shopIcon, cx + 16.8, topY + 16.6, 12.2, shopColor || accent, badgeLayer);
+    } else if (icon) {
+      addIcon(icon, cx - 10.5, topY + 16.6, 12.2, accent, badgeLayer);
+      const t2 = el("text", { x: cx + 8.0, y: topY + 19.6, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 8.0, fill: "#201811" }, badgeLayer);
+      t2.textContent = reqTxt;
+    } else {
+      const t2 = el("text", { x: cx, y: topY + 19.2, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 7.8, fill: "#201811" }, badgeLayer);
+      t2.textContent = reqTxt;
+    }
+
+    if (extraIcon) {
+      // Abbeyvale: 1g Tonic + 2g -> -Sin (uniform 12px-equivalent icons!)
+      addIcon("i-flask", cx - 24.5, topY + 27.6, 12.2, "#8b231a", badgeLayer);
+      const t3a = el("text", { x: cx - 13.0, y: topY + 30.3, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 7.0, fill: "#8b231a" }, badgeLayer);
+      t3a.textContent = "1g";
+      el("line", { x1: cx - 6.5, y1: topY + 22.8, x2: cx - 6.5, y2: topY + 32.8, stroke: "#cbb9a0", "stroke-width": 0.75 }, badgeLayer);
+      const t3b = el("text", { x: cx + 6.5, y: topY + 30.3, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 6.8, fill: "#5d2f58" }, badgeLayer);
+      t3b.textContent = "2g→−";
+      addIcon("i-sin", cx + 23.8, topY + 27.6, 12.2, "#8b231a", badgeLayer);
+    }
+  }
+
+  // ====== RIVER TARN VALLEY HEX DEFINITIONS ======
+  const specials = {
+    "1,1": { type: "keep", title: "BLACKTHORN", reqTxt: "7+" },
+    "4,1": { type: "town", townKind: "greystone", title: "GREYSTONE", reqTxt: "d66", shopIcon: "i-shield", shopColor: "#1f4568" },
+    "7,1": { type: "town", townKind: "oakhaven", title: "OAKHAVEN", reqTxt: "d66", shopIcon: "i-tunic", shopColor: "#1f4568" },
+    "1,4": { type: "town", townKind: "abbeyvale", title: "ABBEYVALE", reqTxt: "d66", extraSin: true },
+    "7,5": { type: "stables", title: "BRIARFIELD", reqTxt: "4g" },
+    "4,7": { type: "town", townKind: "aldenford", title: "ALDENFORD", reqTxt: "d66", shopIcon: "i-sword", shopColor: "#8b231a" },
+
+    "5,5": { type: "camp", str: 4, loot: "2g" },
+    "2,6": { type: "camp", str: 4, loot: "2g" },
+    "3,3": { type: "camp", str: 5, loot: "relic" },
+    "6,3": { type: "camp", str: 5, loot: "relic" },
+    "7,8": { type: "camp", str: 5, loot: "relic" },
+    "5,0": { type: "camp", str: 6, loot: "relic2g" },
+    "0,6": { type: "camp", str: 6, loot: "relic2g" },
+
+    "6,2": { type: "deer" }, "7,4": { type: "deer" }, "5,6": { type: "deer" },
+    "3,5": { type: "deer" }, "3,0": { type: "deer" }, "1,8": { type: "deer" },
+
+    "0,4": { type: "herb" }, "2,4": { type: "herb" }, "5,2": { type: "herb" },
+    "6,6": { type: "herb" }, "2,7": { type: "herb" }, "5,8": { type: "herb" },
+
+    "6,0": { type: "chest" }, "0,3": { type: "chest" }, "7,6": { type: "chest" },
+    "4,4": { type: "chest" }, "5,1": { type: "chest" }, "3,8": { type: "chest" },
+
+    "1,2": { type: "mud" }, "3,1": { type: "mud" }, "3,2": { type: "mud" },
+    "2,3": { type: "mud" }, "4,3": { type: "mud" }, "5,4": { type: "mud" },
+    "6,4": { type: "mud" }, "1,5": { type: "mud" }, "3,6": { type: "mud" },
+    "5,7": { type: "mud" }, "1,7": { type: "mud" }
+  };
+
+  const defs = el("defs", {}, svg);
+  const bgDecorLayer = el("g", {}, svg);
+  const tileLayer = el("g", {}, svg);
+  const roadLayer = el("g", {}, svg);
+  const borderLayer = el("g", {}, svg);
+  const riverLayer = el("g", {}, svg);
+  const bridgeLayer = el("g", {}, svg);
+  const landmarkLayer = el("g", {}, svg);
+  const badgeLayer = el("g", {}, svg);
+
+  // Low-ink palette hook (supports both Full-Color Parchment & Low-Ink B&W PDF export!)
+  if (window.__LOW_INK__) document.body.classList.add("low-ink");
+  const LOW_INK = document.body.classList.contains("low-ink");
+
+  // Compass Rose & subtle rhumb lines
+  const compassX = 48, compassY = 514;
+  for (let a = 0; a < 360; a += 30) {
+    const rad = (a * Math.PI) / 180;
+    el("line", { x1: compassX, y1: compassY, x2: (compassX + Math.cos(rad) * 140).toFixed(1), y2: (compassY + Math.sin(rad) * 140).toFixed(1), stroke: "#c7b597", "stroke-width": 0.45, opacity: 0.42 }, bgDecorLayer);
+  }
+  const compass = el("g", { transform: `translate(${compassX}, ${compassY})` }, bgDecorLayer);
+  el("circle", { cx: 0, cy: 0, r: 19, fill: "#faf3e3", stroke: INK_SOFT, "stroke-width": 1.0 }, compass);
+  el("circle", { cx: 0, cy: 0, r: 15.5, fill: "none", stroke: "#a68032", "stroke-width": 0.6, "stroke-dasharray": "2 2" }, compass);
+  el("polygon", { points: "-9,-9 -1.5,-3 0,0 -3,-1.5", fill: "#b09670" }, compass);
+  el("polygon", { points: "9,-9 3,-1.5 0,0 1.5,-3", fill: "#b09670" }, compass);
+  el("polygon", { points: "9,9 1.5,3 0,0 3,1.5", fill: "#b09670" }, compass);
+  el("polygon", { points: "-9,9 -3,1.5 0,0 -1.5,3", fill: "#b09670" }, compass);
+  el("polygon", { points: "0,-17 3.2,-3.2 0,0", fill: "#8b231a", stroke: INK, "stroke-width": 0.5 }, compass);
+  el("polygon", { points: "0,-17 -3.2,-3.2 0,0", fill: "#f7efde", stroke: INK, "stroke-width": 0.5 }, compass);
+  el("polygon", { points: "0,17 3.2,3.2 0,0", fill: INK_SOFT, stroke: INK, "stroke-width": 0.5 }, compass);
+  el("polygon", { points: "0,17 -3.2,3.2 0,0", fill: "#f7efde", stroke: INK, "stroke-width": 0.5 }, compass);
+  el("polygon", { points: "17,0 3.2,3.2 0,0", fill: INK_SOFT, stroke: INK, "stroke-width": 0.5 }, compass);
+  el("polygon", { points: "17,0 3.2,-3.2 0,0", fill: "#f7efde", stroke: INK, "stroke-width": 0.5 }, compass);
+  el("polygon", { points: "-17,0 -3.2,-3.2 0,0", fill: INK_SOFT, stroke: INK, "stroke-width": 0.5 }, compass);
+  el("polygon", { points: "-17,0 -3.2,3.2 0,0", fill: "#f7efde", stroke: INK, "stroke-width": 0.5 }, compass);
+  const cn = el("text", { x: 0, y: -22, "text-anchor": "middle", "font-family": "Iowan Old Style, Georgia, serif", "font-size": 10, "font-weight": "800", fill: "#8b231a" }, compass);
+  cn.textContent = "N";
+
+  // ====== RENDER ALL UNIFIED HEX TILES ======
+  for (let r = 0; r < 9; r++) {
+    const cols = r % 2 === 0 ? 9 : 8;
+    for (let c = 0; c < cols; c++) {
+      if ((r === 0 && (c === 0 || c === 8)) || (r === 8 && (c === 0 || c === 8))) continue;
+      const { x: cx, y: cy } = hexCenter(c, r);
+      const sp = specials[`${c},${r}`];
+      const seed = (c * 17 + r * 31) % 11;
+
+      const clipId = `hc-${c}-${r}`;
+      const cp = el("clipPath", { id: clipId }, defs);
+      el("polygon", { points: hexPoints(cx, cy, R - 0.5) }, cp);
+
+      let fill = "#f7f3e4";
+      let stroke = "#8a755c";
+      let sw = 0.95;
+
+      if (!sp) {
+        fill = seed % 3 === 0 ? "#f4f2e1" : (seed % 3 === 1 ? "#f8f4e4" : "#f1f2e0");
+      } else if (sp.type === "mud") {
+        fill = "#ede4d0"; stroke = "#8a755c";
+      } else if (sp.type === "town" || sp.type === "start") {
+        fill = "#edf1f5"; stroke = "#1f4568"; sw = 1.55;
+      } else if (sp.type === "keep") {
+        fill = "#f4e6dc"; stroke = "#8b231a"; sw = 1.65;
+      } else if (sp.type === "camp") {
+        fill = "#f7ebe3"; stroke = "#8b231a"; sw = 1.3;
+      } else if (sp.type === "deer" || sp.type === "herb" || sp.type === "stables") {
+        fill = "#eef3e4"; stroke = "#265233"; sw = 1.2;
+      } else if (sp.type === "chest") {
+        fill = "#f6eedb"; stroke = "#875e0f"; sw = 1.25;
+      }
+
+      if (LOW_INK) {
+        fill = "#ffffff";
+        stroke = sp && (sp.type === "town" || sp.type === "keep" || sp.type === "stables") ? "#111111" : "#666666";
+      }
+
+      const tg = el("g", { "clip-path": `url(#${clipId})` }, tileLayer);
+      el("polygon", { points: hexPoints(cx, cy, R), fill }, tg);
+      if (!LOW_INK) {
+        el("polygon", { points: hexPoints(cx, cy, R - 1.5), fill: "none", stroke: "#c4b293", "stroke-width": 2.2, opacity: 0.25 }, tg);
+      }
+
+      if (!sp) {
+        // Open countryside hex (triggers d66 Road Event on Fate 3–4!)
+        if (seed % 4 === 0) {
+          sketchHill(tg, cx - 10, cy - 12, 16, 8.5, "#eae4cc");
+          sketchOak(tg, cx + 16, cy - 12, 0.72);
+          sketchGrass(tg, cx - 14, cy + 17);
+        } else if (seed % 4 === 1) {
+          sketchPine(tg, cx - 17, cy - 9, 0.82, "#a5ba96");
+          sketchPine(tg, cx - 10, cy - 16, 0.72, "#b1c4a3");
+          sketchOak(tg, cx + 16, cy + 16, 0.76);
+        } else if (seed % 4 === 2) {
+          inkLine(tg, cx - 19, cy - 14, cx + 18, cy - 16, 0.65, "#b5a474", 0.65);
+          inkLine(tg, cx - 16, cy - 10, cx + 19, cy - 12, 0.65, "#b5a474", 0.65);
+          sketchHill(tg, cx + 12, cy + 20, 14, 6, "#ebe4ca");
+          sketchGrass(tg, cx - 15, cy + 15);
+        } else {
+          sketchOak(tg, cx - 15, cy - 11, 0.75);
+          sketchOak(tg, cx + 15, cy - 10, 0.70);
+          sketchGrass(tg, cx, cy + 19);
+        }
+
+      } else if (sp.type === "mud") {
+        sketchMarsh(tg, cx, cy);
+        drawIconMedallion(cx, cy - 3, "i-mud", "#6e5239", "#f7f1e3");
+
+      } else if (sp.type === "deer") {
+        sketchPine(tg, cx - 19, cy - 6, 0.88);
+        sketchPine(tg, cx - 11, cy - 16, 0.80);
+        sketchPine(tg, cx + 11, cy - 16, 0.80);
+        sketchPine(tg, cx + 19, cy - 6, 0.88);
+        drawIconMedallion(cx, cy, "i-deer", "#265233");
+
+      } else if (sp.type === "herb") {
+        sketchHerbGlade(tg, cx, cy);
+        drawIconMedallion(cx, cy, "i-leaf", "#265233");
+
+      } else if (sp.type === "chest") {
+        sketchHill(tg, cx, cy - 12, 21, 9, "#eae0c5");
+        el("path", { d: `M${cx - 17},${cy - 11} L${cx - 16.5},${cy - 22} L${cx - 10.5},${cy - 21} L${cx - 10},${cy - 17} L${cx - 6},${cy - 18} L${cx - 5.5},${cy - 11} Z`, fill: "#e2d8c5", stroke: INK, "stroke-width": 0.72, "stroke-linejoin": "round" }, tg);
+        el("path", { d: `M${cx + 8},${cy - 11} L${cx + 8.5},${cy - 20} L${cx + 15.5},${cy - 18.5} L${cx + 15},${cy - 11} Z`, fill: "#d8ccb6", stroke: INK, "stroke-width": 0.72, "stroke-linejoin": "round" }, tg);
+        drawIconMedallion(cx, cy, "i-chest", "#875e0f");
+
+      } else if (sp.type === "camp") {
+        sketchPine(tg, cx - 19, cy - 8, 0.82, "#8ea383");
+        sketchPine(tg, cx + 19, cy - 8, 0.82, "#8ea383");
+        sketchTent(tg, cx - 15, cy - 7, 0.82, "#e2ad98");
+        sketchTent(tg, cx + 15, cy - 7, 0.82, "#d89b84");
+        drawCampBadge(cx, cy, sp.str, sp.loot);
+
+      } else if (sp.type === "town") {
+        // Soft hill base clipped inside hex; grand medieval city silhouette overflows upper hex edge on landmarkLayer!
+        sketchHill(tg, cx, cy - 4, 29, 13, "#e8dec6");
+        const lg = el("g", {}, landmarkLayer);
+        if (sp.townKind === "aldenford") {
+          // Walled river market town: twin tall crimson-spired gate towers, curtain wall & timber gables breaking upper hex!
+          sketchTower(lg, cx - 19, cy - 6, 10.5, 22, "#c46c54");
+          sketchTower(lg, cx + 19, cy - 6, 10.5, 22, "#c46c54");
+          el("rect", { x: cx - 15, y: cy - 16, width: 30, height: 9, fill: "#efe7d7", stroke: INK, "stroke-width": 0.85 }, lg);
+          sketchTower(lg, cx, cy - 10, 9.5, 21, "#a84f3b");
+          sketchHouse(lg, cx - 8, cy - 5, 11.5, 8, "#d4816a");
+          sketchHouse(lg, cx + 8, cy - 5, 11, 7.5, "#bd654e");
+        } else if (sp.townKind === "greystone") {
+          // Towering stone hilltop fortress: soaring cobalt-spired central keep & flanking crenelated bastions!
+          sketchTower(lg, cx - 18, cy - 6, 10.5, 20, null);
+          sketchTower(lg, cx + 18, cy - 6, 10.5, 20, null);
+          el("rect", { x: cx - 14, y: cy - 16, width: 28, height: 9, fill: "#e6dfd0", stroke: INK, "stroke-width": 0.85 }, lg);
+          sketchTower(lg, cx, cy - 7, 13, 22, "#4d6f8f");
+          // Tiny fluttering pennant atop central spire (clears the Bandit Camp pill above-right!)
+          el("path", { d: `M${cx},${cy - 37} V${cy - 41.5} L${cx + 6.5},${cy - 40} L${cx},${cy - 38.5}`, fill: "#1f4568", stroke: INK, "stroke-width": 0.5 }, lg);
+        } else if (sp.townKind === "abbeyvale") {
+          // Grand Gothic abbey: soaring twin plum-spired bell towers, vaulted nave & rose window rising past upper edge!
+          sketchTower(lg, cx - 13, cy - 6, 10, 26, "#7b5676");
+          sketchTower(lg, cx + 13, cy - 6, 10, 26, "#7b5676");
+          el("polygon", { points: `${cx - 11},${cy - 6} ${cx - 11},${cy - 22} ${cx},${cy - 29.5} ${cx + 11},${cy - 22} ${cx + 11},${cy - 6}`, fill: "#f4eee2", stroke: INK, "stroke-width": 0.85, "stroke-linejoin": "round" }, lg);
+          el("circle", { cx, cy: cy - 17.5, r: 3.3, fill: "#8c6988", stroke: INK, "stroke-width": 0.6 }, lg);
+          inkLine(lg, cx, cy - 29.5, cx, cy - 35, 1.0, INK);
+          inkLine(lg, cx - 2.3, cy - 32.8, cx + 2.3, cy - 32.8, 0.9, INK);
+        } else if (sp.townKind === "oakhaven") {
+          // Bustling timber town: tall golden bell steeple, wide guildhall & flanking oaks!
+          sketchOak(lg, cx - 22, cy - 6, 0.95);
+          sketchTower(lg, cx - 9, cy - 6, 10, 25, "#b8904a");
+          sketchHouse(lg, cx + 8, cy - 5, 15, 10, "#cfa561");
+          sketchHouse(lg, cx + 18, cy - 4, 10.5, 7, "#b58942");
+        }
+        drawSettlementBanner(cx, cy, {
+          accent: "#1f4568", title: sp.title, icon: "i-scroll", reqTxt: sp.reqTxt,
+          shopIcon: sp.shopIcon, shopColor: sp.shopColor, extraIcon: sp.extraSin
+        });
+
+      } else if (sp.type === "keep") {
+        // Oversized Blackthorn Keep: tall timber watchtower, jagged palisade & war tents rising above the hex!
+        sketchPine(tg, cx - 22, cy - 9, 0.9, "#6b7d65");
+        sketchPine(tg, cx + 22, cy - 9, 0.9, "#6b7d65");
+        const lg = el("g", {}, landmarkLayer);
+        sketchTower(lg, cx, cy - 9, 12, 23, "#8b231a");
+        el("path", { d: `M${cx},${cy - 40} V${cy - 45} L${cx + 7},${cy - 43.2} L${cx},${cy - 41.5}`, fill: "#8b231a", stroke: INK, "stroke-width": 0.55 }, lg);
+        sketchTent(lg, cx - 15, cy - 6, 1.1, "#cf6c58");
+        sketchTent(lg, cx + 15, cy - 6, 1.1, "#bd5744");
+        for (let sx = -23; sx <= 23; sx += 4.2) {
+          inkLine(lg, cx + sx, cy - 6, cx + sx + jit(0.5), cy - 14.5 + jit(0.8), 1.5, "#4a3320");
+        }
+        drawSettlementBanner(cx, cy, {
+          accent: "#8b231a", fillBg: "#fff8f5", title: sp.title, icon: "i-swords", icon2: "i-craft", reqTxt: sp.reqTxt
+        });
+
+      } else if (sp.type === "stables") {
+        // Oversized Briarfield Stables: grand timber barn & wide split-rail paddock cresting slightly over hex edge!
+        const lg = el("g", {}, landmarkLayer);
+        sketchHouse(lg, cx - 9, cy - 6, 17, 11.5, "#a67d54");
+        inkLine(lg, cx + 2, cy - 8, cx + 25, cy - 8.4, 1.0, INK);
+        inkLine(lg, cx + 2, cy - 12.2, cx + 25, cy - 12.6, 1.0, INK);
+        inkLine(lg, cx + 5, cy - 6, cx + 5, cy - 14.8, 1.05, INK);
+        inkLine(lg, cx + 14, cy - 6, cx + 14, cy - 14.8, 1.05, INK);
+        inkLine(lg, cx + 23, cy - 6, cx + 23, cy - 14.8, 1.05, INK);
+        drawSettlementBanner(cx, cy, {
+          accent: "#265233", title: sp.title, icon: "i-horse", reqTxt: sp.reqTxt
+        });
+      }
+
+      el("path", { d: sketchHexPath(cx, cy, R - 0.5), fill: "none", stroke, "stroke-width": sw, "stroke-linejoin": "round" }, borderLayer);
+    }
+  }
+
+  // Helper: Quadratic-midpoint smoothing for hex-edge river (passes cleanly through every edge midpoint & bridge while melting sharp 120° hex corners into natural sinuous bends!)
+  function smoothRiverPath(points) {
+    if (points.length < 2) return "";
+    const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    let d = `M${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
+    const m0 = mid(points[0], points[1]);
+    d += ` L${m0.x.toFixed(1)},${m0.y.toFixed(1)}`;
+    for (let i = 1; i < points.length - 1; i++) {
+      const m = mid(points[i], points[i + 1]);
+      d += ` Q${points[i].x.toFixed(1)},${points[i].y.toFixed(1)} ${m.x.toFixed(1)},${m.y.toFixed(1)}`;
+    }
+    const last = points[points.length - 1];
+    d += ` L${last.x.toFixed(1)},${last.y.toFixed(1)}`;
+    return d;
+  }
+
+  // ====== HAND-INKED ORGANIC RIVER TARN ======
+  const chainSpec = [
+    [0, 4, 4], [0, 4, 3], [0, 4, 2],
+    [1, 4, 3], [1, 4, 2],
+    [1, 5, 1], [1, 5, 2],
+    [2, 6, 1], [2, 6, 2],
+    [3, 6, 3], [3, 6, 2],
+    [4, 7, 5], [4, 7, 0], [4, 7, 1],
+    [5, 6, 2], [6, 6, 3], [6, 6, 2],
+    [7, 6, 3], [7, 6, 2]
+  ];
+  const pts = [{ x: 16, y: hexVertex(0, 4, 4).y - 6 }];
+  for (const [c, r, vi] of chainSpec) {
+    const p = hexVertex(c, r, vi);
+    const prev = pts[pts.length - 1];
+    if (Math.hypot(p.x - prev.x, p.y - prev.y) > 2) pts.push(p);
+  }
+  const lastP = pts[pts.length - 1];
+  pts.push({ x: 656, y: lastP.y + 18 });
+
+  const riverD = smoothRiverPath(pts);
+  el("path", { d: riverD, fill: "none", stroke: LOW_INK ? "#444444" : "#5c7585", "stroke-width": 10.2, "stroke-linejoin": "round", "stroke-linecap": "round" }, riverLayer);
+  el("path", { d: riverD, fill: "none", stroke: LOW_INK ? "#e8e8e8" : "#b3cedb", "stroke-width": 8.0, "stroke-linejoin": "round", "stroke-linecap": "round" }, riverLayer);
+  el("path", { d: riverD, fill: "none", stroke: LOW_INK ? "#777777" : "#eef6fa", "stroke-width": 1.35, "stroke-dasharray": "6 5", "stroke-linecap": "round", "stroke-linejoin": "round" }, riverLayer);
+
+  function drawBridgeOnEdge(c, r, vA, vB) {
+    const a = hexVertex(c, r, vA);
+    const b = hexVertex(c, r, vB);
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+    const g = el("g", { transform: `translate(${mx.toFixed(1)}, ${my.toFixed(1)}) rotate(${ang.toFixed(1)})` }, bridgeLayer);
+    el("rect", { x: -10, y: -8, width: 20, height: 18, rx: 3, fill: "#2e4654", opacity: 0.28 }, g);
+    el("path", { d: "M-8.5,-10 Q0,-11.5 8.5,-10 L8.5,10 Q0,11.5 -8.5,10 Z", fill: "#ead5b0", stroke: INK, "stroke-width": 1.4, "stroke-linejoin": "round" }, g);
+    for (let py = -6; py <= 6; py += 3.5) inkLine(g, -8.5, py, 8.5, py, 0.75, INK_SOFT, 0.85);
+    inkLine(g, -8.5, -10.5, -8.5, 10.5, 2.0, INK);
+    inkLine(g, 8.5, -10.5, 8.5, 10.5, 2.0, INK);
+  }
+  drawBridgeOnEdge(0, 4, 3, 2);
+  drawBridgeOnEdge(3, 7, 0, 1);
+  drawBridgeOnEdge(6, 6, 3, 2);
+
+  if (LOW_INK) {
+    // Strip watercolor tints across entire map (including bridges & landmarks) for crisp B&W low-ink printing
+    svg.querySelectorAll("path, polygon, circle, ellipse, rect").forEach(n => {
+      const f = n.getAttribute("fill");
+      if (f && f !== "none" && f !== "#ffffff" && f !== "#e8e8e8") {
+        n.setAttribute("fill", (f === "#fffdf8" || f === "#fff8f5" || f === "#f7f1e3") ? "#ffffff" : "#f0f0f0");
+      }
+      const st = n.getAttribute("stroke");
+      if (st && st !== "none" && st !== "#e8e8e8" && st !== "#777777") {
+        n.setAttribute("stroke", (st === "#cbb9a0" || st === "#888888") ? "#888888" : "#222222");
+      }
+    });
+    svg.querySelectorAll("text").forEach(t => t.setAttribute("fill", "#111111"));
+    svg.querySelectorAll("use").forEach(u => u.setAttribute("style", "color:#111111;"));
+  }
+})();
+</script>
+</body>
+</html>

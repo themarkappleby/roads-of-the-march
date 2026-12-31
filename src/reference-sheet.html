@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roads of the March — Shared d66 Reference Sheet (Events &amp; Quests)</title>
+<style>
+  @page { size: 11in 8.5in; margin: 0; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root {
+    --ink: #201811;
+    --ink-soft: #433526;
+    --ink-muted: #6e5d4b;
+    --border: #4a3624;
+    --border-gold: #a68032;
+    --border-light: #cbb9a0;
+    --parchment: #f7efde;
+    --parchment-deep: #eadbc0;
+    --parchment-hdr1: #f2e5cb;
+    --parchment-hdr2: #e3d0ad;
+    --crimson: #8b231a;
+    --crimson-bg: #faece9;
+    --forest: #265233;
+    --cobalt: #1f4568;
+    --cobalt-bg: #eaf0f6;
+    --gold: #875e0f;
+    --gold-bg: #faf2dc;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, Georgia, serif;
+    --sans: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  body {
+    width: 1056px;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 9.2px;
+    line-height: 1.18;
+  }
+  .print-page {
+    width: 1056px;
+    height: 816px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .print-page:last-child { page-break-after: auto; }
+
+  /* Inset cleanly inside universal 0.25in US home-printer safe zone */
+  .sheet {
+    width: 1056px;
+    height: 816px;
+    padding: 16px 20px 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: radial-gradient(ellipse at 50% 45%, #fffdf8 0%, #faf4e6 68%, #f1e6cf 100%);
+    position: relative;
+    transform: scale(0.942);
+    transform-origin: center center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .page-frame {
+    position: absolute;
+    inset: 9px 11px;
+    border: 1.7px solid var(--border);
+    border-radius: 5px;
+    pointer-events: none;
+    z-index: 20;
+  }
+  .page-frame::after {
+    content: "";
+    position: absolute;
+    inset: 2.5px;
+    border: 0.8px solid var(--border-gold);
+    border-radius: 3px;
+  }
+  .corner-orn {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    z-index: 25;
+    pointer-events: none;
+  }
+  .corner-orn.tl { top: 7px; left: 9px; }
+  .corner-orn.tr { top: 7px; right: 9px; transform: scaleX(-1); }
+  .corner-orn.bl { bottom: 7px; left: 9px; transform: scaleY(-1); }
+  .corner-orn.br { bottom: 7px; right: 9px; transform: scale(-1, -1); }
+
+  /* HEADER BANNER (48px) */
+  .header {
+    height: 48px;
+    border: 1.5px solid var(--border);
+    border-radius: 4.5px;
+    background: linear-gradient(180deg, #faf2e0 0%, #fffdf8 60%, #f3e8d2 100%);
+    padding: 3px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border: 0.7px solid var(--border-gold);
+    border-radius: 2.5px;
+    pointer-events: none;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 9px; }
+  .crest { height: 36px; width: auto; mix-blend-mode: multiply; filter: contrast(1.1); }
+  .kicker {
+    font-family: var(--serif);
+    font-size: 7.8px;
+    font-weight: 800;
+    letter-spacing: 0.95px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    white-space: nowrap;
+  }
+  .kicker.quest { color: var(--cobalt); }
+  .title {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    color: var(--ink);
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .how-box {
+    background: var(--parchment);
+    border: 1px solid var(--border-light);
+    border-left: 3.5px solid var(--crimson);
+    border-radius: 3.5px;
+    padding: 3.5px 9px;
+    font-size: 8.9px;
+    line-height: 1.24;
+    max-width: 555px;
+  }
+  .how-box.quest { border-left-color: var(--cobalt); }
+  .how-box b { color: var(--crimson); }
+  .how-box.quest b { color: var(--cobalt); }
+
+  /* 3-COLUMN x 2-ROW GROUP GRID (ALL 36 ENTRIES ON 1 PAGE) */
+  .grid-6 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 6px 7px;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .group {
+    border: 1.25px solid var(--border);
+    border-radius: 4px;
+    background: rgba(255, 253, 248, 0.97);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+  }
+  .grp-head {
+    background: linear-gradient(180deg, var(--parchment-hdr1) 0%, var(--parchment-hdr2) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 9.6px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .grp-head .rng {
+    font-family: var(--sans);
+    font-size: 8.8px;
+    font-weight: 800;
+    color: var(--crimson);
+  }
+  .grp-head.quest .rng { color: var(--cobalt); }
+
+  .ev-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2px 6px;
+  }
+  .ev {
+    display: flex;
+    align-items: center;
+    gap: 5.5px;
+    padding: 2.2px 0;
+    border-bottom: 0.75px dotted var(--border-light);
+    flex: 1;
+  }
+  .ev:last-child { border-bottom: none; }
+
+  .ev-art-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex-shrink: 0;
+    width: 30px;
+  }
+  .roll {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 13.5px;
+    border: 1.1px solid var(--crimson);
+    border-radius: 2.5px;
+    background: var(--crimson-bg);
+    font-family: var(--serif);
+    font-size: 8.7px;
+    font-weight: 800;
+    color: var(--crimson);
+    line-height: 1;
+  }
+  .roll.quest {
+    border-color: var(--cobalt);
+    background: var(--cobalt-bg);
+    color: var(--cobalt);
+  }
+  .art-frame {
+    width: 28px;
+    height: 28px;
+    border: 0.9px solid #9d8768;
+    border-radius: 3px;
+    background: radial-gradient(circle at 50% 42%, #fffdf8 0%, #f3e7ce 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .art-frame svg { width: 25px; height: 25px; display: block; }
+
+  .ev-body { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .ev-head-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .ev-title {
+    font-family: var(--serif);
+    font-size: 9.8px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.08;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .q-rew {
+    font-family: var(--sans);
+    font-size: 8.2px;
+    font-weight: 800;
+    color: var(--gold);
+    background: var(--gold-bg);
+    border: 0.75px solid rgba(135, 94, 15, 0.35);
+    border-radius: 3px;
+    padding: 0 4px;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ev-desc {
+    font-size: 8.8px;
+    line-height: 1.19;
+    color: var(--ink-soft);
+  }
+  .ev-desc b { color: var(--ink); }
+  .choice {
+    display: inline-block;
+    font-weight: 800;
+    color: var(--crimson);
+    margin-right: 1px;
+  }
+  .q-tag {
+    font-weight: 800;
+    color: var(--cobalt);
+  }
+
+  /* LOW-INK / B&W PRINT MODE */
+  body.low-ink {
+    --ink: #111111;
+    --ink-soft: #2b2b2b;
+    --ink-muted: #555555;
+    --border: #1a1a1a;
+    --border-gold: #666666;
+    --border-light: #999999;
+    --parchment: #f5f5f5;
+    --parchment-deep: #ececec;
+    --parchment-hdr1: #f2f2f2;
+    --parchment-hdr2: #e8e8e8;
+    --crimson: #111111;
+    --crimson-bg: #f4f4f4;
+    --cobalt: #111111;
+    --cobalt-bg: #f4f4f4;
+    --gold: #111111;
+    --gold-bg: #f4f4f4;
+  }
+  body.low-ink .sheet,
+  body.low-ink .header,
+  body.low-ink .group,
+  body.low-ink .art-frame {
+    background: #ffffff !important;
+  }
+  body.low-ink .grp-head { background: #f2f2f2 !important; }
+  body.low-ink .crest { filter: grayscale(100%) contrast(1.25); }
+  body.low-ink .corner-orn path { fill: #f2f2f2; stroke: #222222; }
+  body.low-ink .corner-orn circle { fill: #ffffff; }
+  body.low-ink .art-frame svg { filter: grayscale(100%) contrast(1.25); }
+</style>
+</head>
+<body>
+
+<!-- ==================== FRONT (PAGE 1): ALL 36 FRONTIER ROAD EVENTS (d66) ==================== -->
+<div class="print-page">
+  <div class="sheet">
+    <div class="page-frame"></div>
+    <svg class="corner-orn tl" viewBox="0 0 28 28"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#8b231a" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+    <svg class="corner-orn tr" viewBox="0 0 28 28"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#8b231a" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+    <svg class="corner-orn bl" viewBox="0 0 28 28"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#8b231a" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+    <svg class="corner-orn br" viewBox="0 0 28 28"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#8b231a" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+
+    <div class="header">
+      <div class="hdr-left">
+        <img class="crest" src="assets/frontier-crest.jpg" alt="Frontier Crest">
+        <div>
+          <div class="kicker">Roads of the March · Shared Double-Sided Sheet · Side A</div>
+          <div class="title">FRONTIER ROAD EVENTS (d66)</div>
+        </div>
+      </div>
+      <div class="how-box">
+        <b>TRIGGER:</b> End your move on an <b>empty meadow or mud-only hex</b> when the <b>Fate die</b> shows <b>4, 5, or 6</b> (after optional Tonics). Roll <b>d66</b> (tens 1–6, ones 1–6; Tonics cannot alter the d66 roll itself) and pick <b>A</b> or <b>B</b>. Roll 1d6 (Tonics allowed) for any check; free hex movement skips a second Fate roll.
+      </div>
+    </div>
+
+    <div class="grid-6" id="events-grid"></div>
+  </div>
+</div>
+
+<!-- ==================== BACK (PAGE 2): ALL 36 FRONTIER TOWN QUESTS (d66) ==================== -->
+<div class="print-page">
+  <div class="sheet">
+    <div class="page-frame"></div>
+    <svg class="corner-orn tl" viewBox="0 0 28 28"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#1f4568" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+    <svg class="corner-orn tr" viewBox="0 0 28 28"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#1f4568" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+    <svg class="corner-orn bl" viewBox="0 0 28 28"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#1f4568" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+    <svg class="corner-orn br" viewBox="0 0 28 28"><path d="M2,2 L24,2 C14,2 10,6 10,10 C6,10 2,14 2,24 Z" fill="#eadbc0" stroke="#4a3624" stroke-width="1.2"/><path d="M4,4 L18,4 M4,4 L4,18 M6,6 C10,6 12,8 12,12 C8,12 6,10 6,6 Z" fill="#1f4568" stroke="#4a3624" stroke-width="0.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f7efde"/></svg>
+
+    <div class="header">
+      <div class="hdr-left">
+        <img class="crest" src="assets/frontier-crest.jpg" alt="Frontier Crest">
+        <div>
+          <div class="kicker quest">Roads of the March · Shared Double-Sided Sheet · Side B</div>
+          <div class="title">FRONTIER TOWN QUESTS (d66)</div>
+        </div>
+      </div>
+      <div class="how-box quest">
+        <b>HOW QUESTS WORK:</b> When ending in any <b>Town</b>, roll <b>d66</b> for its posted Quest (max <b>1 active</b>; write its <b>#</b> on Charter, or replace an unfinished one). Only progress made <b>after accepting</b> counts. Once fulfilled, turn it in at any <b>Town</b> (immediately if it ends in a Town) to claim its reward and complete the <b>Charter</b> Deed.
+      </div>
+    </div>
+
+    <div class="grid-6" id="quests-grid"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const LOW_INK = Boolean(window.__LOW_INK__);
+  if (LOW_INK) document.body.classList.add("low-ink");
+  const INK = LOW_INK ? "#111111" : "#2c2015";
+  const SOFT = LOW_INK ? "#444444" : "#68533b";
+  const RED = LOW_INK ? "#111111" : "#8b231a";
+  const GRN = LOW_INK ? "#222222" : "#265233";
+  const BLU = LOW_INK ? "#222222" : "#1f4568";
+  const GLD = LOW_INK ? "#333333" : "#b88928";
+
+  // 36 Hand-Drawn Woodcut SVG Vignettes for Road Events (viewBox 0 0 40 40)
+  const EV_ART = {
+    11: `<path d="M12 28V16C12 10 16 7 20 7C24 7 28 10 28 16V28L20 33Z" fill="#dfd5c3" stroke="${INK}" stroke-width="1.5"/><path d="M12 18H28M20 7V33M15 21H25" stroke="${INK}" stroke-width="1.3"/><path d="M17 7C17 3 23 3 25 6" fill="none" stroke="${RED}" stroke-width="1.8"/>`,
+    12: `<rect x="8" y="13" width="22" height="12" rx="1.5" fill="#e5d0ad" stroke="${INK}" stroke-width="1.4"/><path d="M10 13C12 7 26 7 28 13" fill="#f5ead4" stroke="${INK}" stroke-width="1.3"/><circle cx="14" cy="28" r="5" fill="#d8be96" stroke="${INK}" stroke-width="1.4"/><circle cx="26" cy="28" r="5" fill="#d8be96" stroke="${INK}" stroke-width="1.4"/>`,
+    13: `<path d="M22 6V34M16 11C16 7 22 6 22 10" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/><path d="M12 18H28" stroke="${GLD}" stroke-width="1.4"/><ellipse cx="14" cy="24" rx="4.2" ry="5.8" fill="#d9c39e" stroke="${INK}" stroke-width="1.3"/>`,
+    14: `<path d="M10 30L26 10L30 12L16 31Z" fill="#dce3e6" stroke="${INK}" stroke-width="1.3"/><circle cx="27" cy="27" r="6.5" fill="#f5e6cf" stroke="${RED}" stroke-width="1.5"/><path d="M27 23.5V30.5M23.5 27H30.5" stroke="${RED}" stroke-width="1.7"/>`,
+    15: `<ellipse cx="16" cy="25" rx="7.5" ry="9" transform="rotate(-32 16 25)" fill="#dfba85" stroke="${INK}" stroke-width="1.4"/><path d="M21 18L31 8L33 10L23 20" fill="#c79b5e" stroke="${INK}" stroke-width="1.3"/><circle cx="16" cy="25" r="2.8" fill="#5e3e22"/>`,
+    16: `<path d="M15 14C11 19 10 29 19 30C28 29 27 19 23 14Z" fill="#d8b989" stroke="${INK}" stroke-width="1.4"/><path d="M15 14L13 10H25L23 14" fill="#c49d65" stroke="${INK}" stroke-width="1.3"/><path d="M8 10L32 30" stroke="${RED}" stroke-width="1.8" stroke-linecap="round"/>`,
+
+    21: `<path d="M8 17C14 10 26 10 32 17" fill="none" stroke="${INK}" stroke-width="2.2"/><path d="M8 17L20 26L32 17" fill="none" stroke="${SOFT}" stroke-width="1.2"/><path d="M20 8V33" stroke="${INK}" stroke-width="2.4"/><polygon points="20,5 17,11.5 23,11.5" fill="${RED}"/>`,
+    22: `<path d="M6 25L34 15L35 20L7 30Z" fill="#a8845a" stroke="${INK}" stroke-width="1.4"/><path d="M14 22L10 14M24 19L29 11" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/><circle cx="11" cy="13" r="4.5" fill="#9cb58e" stroke="${INK}" stroke-width="1.1"/>`,
+    23: `<path d="M11 21C8 21 7 16 11 15C12 10 20 9 23 13C27 12 31 15 30 20C30 21 28 21 27 21Z" fill="#b7c6cf" stroke="${INK}" stroke-width="1.4"/><path d="M13 24L10 32M20 24L17 32M27 24L24 32" stroke="${BLU}" stroke-width="1.6" stroke-linecap="round"/>`,
+    24: `<rect x="11" y="13" width="14" height="19" rx="2" fill="#d9ba8b" stroke="${INK}" stroke-width="1.4"/><path d="M25 16H29C31 16 31 27 29 27H25" fill="none" stroke="${INK}" stroke-width="1.7"/><path d="M10 13C11 9 16 8 18 10C21 8 25 10 25 13Z" fill="#fffdf8" stroke="${INK}" stroke-width="1.2"/>`,
+    25: `<path d="M10 27L13 14L17 19H23L27 14L30 27L20 33Z" fill="#c7bdb0" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="16" cy="23" r="1.6" fill="${RED}"/><circle cx="24" cy="23" r="1.6" fill="${RED}"/>`,
+    26: `<path d="M8 31V11H12V31M28 31V11H32V31" fill="#c9ae82" stroke="${INK}" stroke-width="1.3"/><path d="M6 17L34 15V19L6 21Z" fill="${RED}" stroke="${INK}" stroke-width="1.3"/><circle cx="20" cy="26.5" r="4.2" fill="#f3d893" stroke="${INK}" stroke-width="1.2"/>`,
+
+    31: `<path d="M20 8C14 8 12 15 11 25H29C28 15 26 8 20 8Z" fill="#e2c37d" stroke="${INK}" stroke-width="1.5"/><circle cx="20" cy="28" r="3" fill="${INK}"/><path d="M9 25H31" stroke="${INK}" stroke-width="1.7"/>`,
+    32: `<rect x="7" y="15" width="13" height="13" rx="2" fill="#fffdf8" stroke="${INK}" stroke-width="1.4"/><circle cx="13.5" cy="21.5" r="1.8" fill="${RED}"/><rect x="20" y="10" width="13" height="13" rx="2" fill="#fffdf8" stroke="${INK}" stroke-width="1.4"/><circle cx="24" cy="14" r="1.4" fill="${INK}"/><circle cx="29" cy="19" r="1.4" fill="${INK}"/>`,
+    33: `<path d="M9 19C9 29 14 32 20 32C26 32 31 29 31 19Z" fill="#5b544d" stroke="${INK}" stroke-width="1.5"/><path d="M8 19H32M15 14C15 10 18 10 18 7M24 14C24 10 27 10 27 7" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`,
+    34: `<path d="M12 16C9 21 10 30 19 30C28 30 29 21 26 16Z" fill="#e2c184" stroke="${INK}" stroke-width="1.4"/><circle cx="28" cy="27" r="4.8" fill="#f3d888" stroke="${INK}" stroke-width="1.3"/><circle cx="31" cy="21" r="3.6" fill="#f3d888" stroke="${INK}" stroke-width="1.2"/>`,
+    35: `<path d="M8 20H32L29 31H11Z" fill="#c9a476" stroke="${INK}" stroke-width="1.4"/><path d="M14 15C14 12 17 11 16 8M23 15C23 12 26 11 25 8" fill="none" stroke="${BLU}" stroke-width="1.6" stroke-linecap="round"/>`,
+    36: `<path d="M17 8H23M18 8V14L11 26C10 29 12 32 15 32H25C28 32 30 29 29 26L22 14V8" fill="#faece9" stroke="${INK}" stroke-width="1.5"/><path d="M13 24H27L28.5 27.5C28.8 29.5 27.2 31 25 31H15C12.8 31 11.2 29.5 11.5 27.5Z" fill="#c4473b" opacity="0.78"/>`,
+
+    41: `<path d="M20 33L14 23L16 18H24L26 23Z" fill="#f7f4ec" stroke="${INK}" stroke-width="1.4"/><path d="M16 18L11 11L7 8M11 11L13 6M24 18L29 11L33 8M29 11L27 6" fill="none" stroke="${INK}" stroke-width="1.7" stroke-linecap="round"/>`,
+    42: `<path d="M11 28C13 15 20 10 30 9C29 19 24 27 11 28Z" fill="#9bc08b" stroke="${GRN}" stroke-width="1.5"/><path d="M11 28L25 14" stroke="${GRN}" stroke-width="1.4"/><circle cx="15" cy="14" r="2.6" fill="#e5ab3c"/>`,
+    43: `<path d="M10 30L30 24M10 24L30 30" stroke="#7c5632" stroke-width="2.8" stroke-linecap="round"/><path d="M20 8C24 14 27 19 25 25C23 27 17 27 15 25C13 19 16 14 20 8Z" fill="#e3813d" stroke="${RED}" stroke-width="1.3"/>`,
+    44: `<path d="M9 11L13 14H27L31 11L33 17C30 20 30 24 33 27L30 31C26 28 14 28 10 31L7 27C10 24 10 20 7 17Z" fill="#c99c6b" stroke="${INK}" stroke-width="1.4"/>`,
+    45: `<ellipse cx="21" cy="22" rx="10" ry="8" fill="#8f7256" stroke="${INK}" stroke-width="1.5"/><path d="M12 24C8 24 8 18 11 19" fill="none" stroke="#fffdf8" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="20" r="1.6" fill="${RED}"/>`,
+    46: `<path d="M10 20H30C30 28 25 32 20 32C15 32 10 28 10 20Z" fill="#cfc3b0" stroke="${INK}" stroke-width="1.5"/><path d="M22 20L29 9L32 11L25 20" fill="#a88b64" stroke="${INK}" stroke-width="1.4"/>`,
+
+    51: `<circle cx="20" cy="20" r="12" fill="#f7efde" stroke="${INK}" stroke-width="1.4"/><circle cx="20" cy="20" r="7.5" fill="#fffdf8" stroke="${BLU}" stroke-width="1.4"/><circle cx="20" cy="20" r="3.5" fill="${RED}"/><path d="M20 20L32 8" stroke="${INK}" stroke-width="1.6"/>`,
+    52: `<path d="M11 31V22C11 16 14 13 18 11L17 6L23 9C27 9 30 11 31 15L33 21L28 23L24 20C23 23 24 27 28 31Z" fill="#d9be97" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`,
+    53: `<path d="M18 34V6" stroke="${INK}" stroke-width="2.2"/><path d="M18 10C25 10 29 13 28 20C24 19 20 19 18 22Z" fill="#cfd8dc" stroke="${INK}" stroke-width="1.4"/><path d="M18 12L11 15L18 17" fill="#cfd8dc" stroke="${INK}" stroke-width="1.3"/>`,
+    54: `<circle cx="20" cy="18" r="9" fill="none" stroke="${INK}" stroke-width="1.7"/><path d="M14 25L11 33M26 25L29 33M11 18H29" stroke="${GLD}" stroke-width="1.8" stroke-linecap="round"/>`,
+    55: `<circle cx="20" cy="17" r="8.5" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="2.5 2"/><path d="M20 25.5V35M16 29.5H24" stroke="${GLD}" stroke-width="2.2" stroke-linecap="round"/>`,
+    56: `<circle cx="20" cy="20" r="11" fill="none" stroke="#8f663c" stroke-width="2.8"/><circle cx="20" cy="20" r="3" fill="#8f663c"/><path d="M20 9V31M9 20H31" stroke="#8f663c" stroke-width="1.5"/>`,
+
+    61: `<ellipse cx="20" cy="23" rx="8.5" ry="10" fill="#e6d6aa" stroke="${INK}" stroke-width="1.5"/><polygon points="20,16 24,23 20,30 16,23" fill="${BLU}"/>`,
+    62: `<rect x="8" y="11" width="24" height="18" rx="1.5" fill="#f3e3c2" stroke="${INK}" stroke-width="1.4"/><path d="M12 24C16 18 22 22 28 15" fill="none" stroke="${RED}" stroke-width="1.5" stroke-dasharray="2.5 2"/><path d="M26 13L30 17M30 13L26 17" stroke="${RED}" stroke-width="1.6"/>`,
+    63: `<rect x="13" y="27" width="14" height="5" fill="#cfc7ba" stroke="${INK}" stroke-width="1.3"/><path d="M20 8V27M14 14H26" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>`,
+    64: `<path d="M9 22L28 12L32 20L13 30Z" fill="#c7a274" stroke="${INK}" stroke-width="1.4"/><circle cx="25" cy="27" r="5" fill="#a88356" stroke="${INK}" stroke-width="1.4"/>`,
+    65: `<circle cx="20" cy="21" r="9.5" fill="#c7c3bc" stroke="${INK}" stroke-width="1.5"/><circle cx="20" cy="21" r="2.4" fill="${INK}"/><path d="M8 11L25 14" stroke="#6f7b82" stroke-width="2.4" stroke-linecap="round"/>`,
+    66: `<circle cx="20" cy="18" r="9" fill="#9c2c22" stroke="${INK}" stroke-width="1.4"/><path d="M15 26L13 34L17 31L20 34L23 31L27 34L25 26" fill="${RED}" stroke="${INK}" stroke-width="1.1"/>`
+  };
+
+  // 36 Bespoke Woodcut SVG Vignettes for Town Quests (viewBox 0 0 40 40)
+  const Q_ART = {
+    // 11-16 Brigand Bounties
+    11: `<path d="M10 30L30 10M24 10H30V16M30 30L10 10M16 10H10V16" stroke="${RED}" stroke-width="2.2" stroke-linecap="round" fill="none"/>`,
+    12: `<circle cx="20" cy="20" r="10" fill="#e5c87e" stroke="${INK}" stroke-width="1.5"/><circle cx="20" cy="20" r="6" fill="${RED}" stroke="${INK}" stroke-width="1"/><path d="M17 20L20 17L23 20L20 23Z" fill="#fffdf8"/>`,
+    13: `<path d="M6 26C12 22 18 28 24 24C29 21 33 25 35 23" fill="none" stroke="${BLU}" stroke-width="3.2" stroke-linecap="round"/><path d="M12 19L20 8L28 19Z" fill="#d98b78" stroke="${INK}" stroke-width="1.4"/>`,
+    14: `<path d="M6 28L14 14L22 28Z" fill="#d98b78" stroke="${INK}" stroke-width="1.4"/><path d="M18 28L26 14L34 28Z" fill="#c76f5a" stroke="${INK}" stroke-width="1.4"/>`,
+    15: `<path d="M8 24L16 18L22 22L32 16" fill="none" stroke="${BLU}" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="14" r="5" fill="#f3d893" stroke="${INK}" stroke-width="1.3"/>`,
+    16: `<path d="M11 32V12H16V16H24V12H29V32Z" fill="#cfc3b4" stroke="${INK}" stroke-width="1.4"/><path d="M20 16V6L28 9L20 12" fill="${RED}" stroke="${INK}" stroke-width="1.2"/>`,
+    // 21-26 Legendary Beasts
+    21: `<path d="M20 33L14 23L16 18H24L26 23Z" fill="#fffdf8" stroke="${INK}" stroke-width="1.5"/><path d="M16 18L10 10L6 7M10 10L13 5M24 18L30 10L34 7M30 10L27 5" fill="none" stroke="${GLD}" stroke-width="1.8" stroke-linecap="round"/>`,
+    22: `<ellipse cx="21" cy="22" rx="10.5" ry="8" fill="#7d6249" stroke="${INK}" stroke-width="1.5"/><path d="M12 24C7 24 7 17 11 19" fill="none" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="19.5" r="1.6" fill="${RED}"/>`,
+    23: `<path d="M10 27L13 13L17 19H23L27 13L30 27L20 33Z" fill="#9ea6a8" stroke="${INK}" stroke-width="1.4"/><circle cx="16" cy="23" r="1.7" fill="${RED}"/><circle cx="24" cy="23" r="1.7" fill="${RED}"/>`,
+    24: `<path d="M10 31V21C10 15 14 12 18 10L17 6L23 9C27 9 30 11 31 15L33 21L28 23L24 20C23 23 24 27 28 31Z" fill="#c9a578" stroke="${INK}" stroke-width="1.4"/>`,
+    25: `<rect x="8" y="13" width="24" height="15" rx="5" fill="#d9b789" stroke="${INK}" stroke-width="1.5"/><path d="M15 13V28M25 13V28M15 13C15 8 20 8 20 13C20 8 25 8 25 13" fill="none" stroke="${INK}" stroke-width="1.4"/>`,
+    26: `<path d="M9 11L13 14H27L31 11L33 17C30 20 30 24 33 27L30 31C26 28 14 28 10 31L7 27C10 24 10 20 7 17Z" fill="#b88c5c" stroke="${INK}" stroke-width="1.4"/>`,
+    // 31-36 Apothecary & Hearth
+    31: `<path d="M16 9H24M18 9V15L11 27C10 30 12 32 15 32H25C28 32 30 30 29 27L22 15V9" fill="#eef6ec" stroke="${GRN}" stroke-width="1.5"/><path d="M13 24H27L28.5 28C28.5 30 27 31 25 31H15C13 31 11.5 30 11.5 28Z" fill="${GRN}" opacity="0.5"/>`,
+    32: `<path d="M10 28C12 15 19 10 29 9C28 19 23 27 10 28Z" fill="#9bc08b" stroke="${GRN}" stroke-width="1.5"/><path d="M10 28L24 14" stroke="${GRN}" stroke-width="1.4"/><circle cx="29" cy="27" r="4.5" fill="${RED}" stroke="${INK}" stroke-width="1.2"/>`,
+    33: `<path d="M20 8C20 8 11 19 11 24.5C11 29.2 15 33 20 33C25 33 29 29.2 29 24.5C29 19 20 8 20 8Z" fill="#b8d0cc" stroke="${GRN}" stroke-width="1.5"/><path d="M16 25C18 20 21 18 24 18" fill="none" stroke="${GRN}" stroke-width="1.5"/>`,
+    34: `<path d="M9 27C10 17 15 12 22 11C21 19 17 26 9 27Z" fill="#9bc08b" stroke="${GRN}" stroke-width="1.4"/><path d="M19 30C20 20 25 15 32 14C31 22 27 29 19 30Z" fill="#7da86f" stroke="${GRN}" stroke-width="1.4"/>`,
+    35: `<path d="M17 7H23M18 7V13L12 25C11 28 13 31 16 31H24C27 31 29 28 28 25L22 13V7" fill="#faece9" stroke="${RED}" stroke-width="1.5"/><circle cx="29" cy="13" r="4.5" fill="#f3d888" stroke="${INK}" stroke-width="1.2"/>`,
+    36: `<path d="M8 29C10 19 16 14 23 13C22 21 17 28 8 29Z" fill="#9bc08b" stroke="${GRN}" stroke-width="1.4"/><path d="M26 30L22 22L24 17H30L32 22Z" fill="#d9c09b" stroke="${INK}" stroke-width="1.3"/>`,
+    // 41-46 Lost Relics & Heirlooms
+    41: `<rect x="8" y="14" width="24" height="16" rx="2" fill="#d8b577" stroke="${INK}" stroke-width="1.5"/><path d="M8 20H32M20 17V24" stroke="${INK}" stroke-width="1.6"/>`,
+    42: `<path d="M12 10H28L25 20C24 23 16 23 15 20Z" fill="#f0cf75" stroke="${INK}" stroke-width="1.4"/><path d="M20 22V30M14 30H26" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+    43: `<rect x="9" y="12" width="22" height="14" rx="2" fill="#d6b479" stroke="${INK}" stroke-width="1.4"/><path d="M6 29C12 25 18 32 24 28C29 25 33 29 35 28" fill="none" stroke="${BLU}" stroke-width="2.6" stroke-linecap="round"/>`,
+    44: `<rect x="11" y="9" width="18" height="22" rx="1.5" fill="#8b231a" stroke="${INK}" stroke-width="1.4"/><path d="M20 14V26M16 19H24" stroke="#f3d888" stroke-width="2" stroke-linecap="round"/>`,
+    45: `<polygon points="20,7 30,15 26,31 14,31 10,15" fill="#f0cf75" stroke="${INK}" stroke-width="1.5"/><path d="M10 15H30M20 7L15 15L20 31L25 15Z" fill="none" stroke="${INK}" stroke-width="1"/>`,
+    46: `<rect x="7" y="16" width="14" height="12" rx="1.5" fill="#d8b577" stroke="${INK}" stroke-width="1.4"/><rect x="19" y="11" width="14" height="12" rx="1.5" fill="#e8cb8e" stroke="${INK}" stroke-width="1.4"/>`,
+    // 51-56 Royal Writs & Envoys
+    51: `<rect x="10" y="9" width="20" height="22" rx="2" fill="#f7efde" stroke="${INK}" stroke-width="1.4"/><path d="M14 15H26M14 20H24" stroke="${INK}" stroke-width="1.3"/><circle cx="24" cy="26" r="3.8" fill="${RED}" stroke="${INK}" stroke-width="1"/>`,
+    52: `<path d="M8 28L11 13L20 20L29 13L32 28Z" fill="#f0cf75" stroke="${BLU}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="20" cy="10" r="2.2" fill="${BLU}"/>`,
+    53: `<path d="M8 30V15H13V19H17V15H23V19H27V15H32V30Z" fill="#dce5ed" stroke="${BLU}" stroke-width="1.5"/>`,
+    54: `<path d="M10 31V21C10 15 14 12 18 10L17 6L23 9C27 9 30 11 31 15L33 21L28 23L24 20C23 23 24 27 28 31Z" fill="#e5d0ad" stroke="${BLU}" stroke-width="1.4"/>`,
+    55: `<circle cx="15" cy="22" r="7" fill="#f3d888" stroke="${INK}" stroke-width="1.4"/><circle cx="25" cy="18" r="7" fill="#e5be5c" stroke="${INK}" stroke-width="1.4"/>`,
+    56: `<path d="M12 31V15L20 8L28 15V31Z" fill="#ede4ed" stroke="${BLU}" stroke-width="1.4"/><path d="M20 4V11M17 7H23" stroke="${INK}" stroke-width="1.6"/>`,
+    // 61-66 Frontier Patrols & Trials
+    61: `<path d="M6 27C12 20 28 20 34 27" fill="none" stroke="#7c5632" stroke-width="3"/><path d="M8 21C14 14 26 14 32 21" fill="none" stroke="#7c5632" stroke-width="2"/><path d="M12 24V18M20 22V15M28 24V18" stroke="${INK}" stroke-width="1.5"/>`,
+    62: `<circle cx="20" cy="20" r="11" fill="#f7efde" stroke="${INK}" stroke-width="1.4"/><polygon points="20,9 22.5,18 20,20 17.5,18" fill="${RED}"/><polygon points="20,31 22.5,22 20,20 17.5,22" fill="${BLU}"/>`,
+    63: `<path d="M22 7V33M16 12C16 8 22 7 22 11" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/><path d="M11 22L20 15L29 22" fill="none" stroke="${BLU}" stroke-width="1.6"/>`,
+    64: `<path d="M9 14H31V28H9Z" fill="#f3e3c2" stroke="${INK}" stroke-width="1.4"/><path d="M9 14L20 22L31 14" fill="none" stroke="${INK}" stroke-width="1.4"/><circle cx="20" cy="22" r="2.8" fill="${RED}"/>`,
+    65: `<path d="M14 10C14 10 8 18 8 22C8 25.5 10.7 28 14 28C17.3 28 20 25.5 20 22C20 18 14 10 14 10Z" fill="#b8a58c" stroke="${INK}" stroke-width="1.4"/><path d="M26 14C26 14 20 22 20 26C20 29.5 22.7 32 26 32C29.3 32 32 29.5 32 26C32 22 26 14 26 14Z" fill="#a8c9d8" stroke="${BLU}" stroke-width="1.4"/>`,
+    66: `<path d="M11 10L20 7L29 10V20C29 26 24.5 30 20 33C15.5 30 11 26 11 20Z" fill="#dce5ed" stroke="${BLU}" stroke-width="1.5"/><path d="M20 7V33M11 19H29" stroke="${BLU}" stroke-width="1.2"/>`
+  };
+
+  const EVENT_GROUPS = [
+    {
+      title: "Wayfarers & Travelers", rng: "11 – 16",
+      items: [
+        [11, "Errant Knight", "<span class='choice'>A:</span> 1d6+Combat≥5: <b>+3g, 1 Combat</b> circle (fail: 1 Wound). <span class='choice'>B:</span> Share news: mark <b>1 Speech</b> circle."],
+        [12, "Frontier Peddler", "<span class='choice'>A:</span> Sell Herbs (1g), Hides (3g), or Relics (5g) here. <span class='choice'>B:</span> Pay <b>2g</b> for <b>+1 Tonic &amp; +1 Dried</b>."],
+        [13, "Lost Pilgrim", "<span class='choice'>A:</span> Spend 1 Food to guide him: <b>+2 Tonics</b> (or −1 Sin). <span class='choice'>B:</span> Rob his purse: <b>+1 Relic, +1 Sin</b>."],
+        [14, "Barber-Surgeon", "<span class='choice'>A:</span> Pay <b>1g</b>: heal up to <b>2 Wounds &amp; all Mud</b>. <span class='choice'>B:</span> Trade <b>1 Herb</b> for <b>+1 Tonic &amp; +1g</b>."],
+        [15, "Wandering Minstrel", "<span class='choice'>A:</span> Pay <b>2g</b>: mark <b>1 Speech</b> circle &amp; <b>+1 Tonic</b>. <span class='choice'>B:</span> Rest by his fire: heal <b>1 Wound</b>."],
+        [16, "Cutpurse at the Ford", "<span class='choice'>A:</span> 1d6+Craft≥5: <b>+3g, 1 Craft</b> circle (fail: −2g). <span class='choice'>B:</span> Guard your pouch: <b>+1 Tonic</b>."]
+      ]
+    },
+    {
+      title: "Ambushes & Peril", rng: "21 – 26",
+      items: [
+        [21, "Blackthorn Outriders", "<span class='choice'>A:</span> 1d6+Combat≥5: <b>+1 Relic &amp; +1 Tonic</b> (fail: 1 Wound). <span class='choice'>B:</span> Duck into mire (<b>+1 Mud</b>), safe."],
+        [22, "Fallen Oak Barricade", "<span class='choice'>A:</span> Pay <b>2g</b>: pass safely &amp; mark <b>1 Speech</b> circle. <span class='choice'>B:</span> 1d6+Combat≥5: <b>+3g, +1 Tonic</b> (fail: 1 Wound)."],
+        [23, "Sudden Cloudburst", "<span class='choice'>A:</span> March through rain (<b>+1 Mud</b>) for <b>+2 Herbs</b>. <span class='choice'>B:</span> Shelter dry beneath rock for <b>+1 Tonic</b>."],
+        [24, "Tavern Bruiser", "<span class='choice'>A:</span> 1d6+Combat≥4: <b>+3g &amp; 1 Combat</b> circle (fail: 1 Wound). <span class='choice'>B:</span> Buy an ale (<b>−1g</b>) for <b>+1 Tonic</b>."],
+        [25, "Hungry Wolfpack", "<span class='choice'>A:</span> 1d6−Craft≤2: <b>+1 Hide &amp; +2 Fresh</b> (fail: 1 Wound). <span class='choice'>B:</span> Toss <b>1 Food</b> &amp; move <b>1 free hex</b>."],
+        [26, "Bridge Tollman", "<span class='choice'>A:</span> Pay <b>2g</b>: <b>+1 Dried</b> &amp; clear <b>1 Mud</b>. <span class='choice'>B:</span> 1d6+Speech−Mud≥5: <b>+2g</b> (fail: <b>+1 Sin</b>)."]
+      ]
+    },
+    {
+      title: "Taverns & Fortune", rng: "31 – 36",
+      items: [
+        [31, "Father Clement's Table", "<span class='choice'>A:</span> Feast: heal <b>1 Wound, +1 Fresh</b> (<b>+1 Mud</b>). <span class='choice'>B:</span> Give <b>1g</b>: clear <b>1 Sin</b> or mark <b>1 Speech</b>."],
+        [32, "Roadside Hazard", "<span class='choice'>A:</span> Bet 1g, roll 1d6: <b>4–6</b> win <b>+4g</b>; 1–3 lose 1g. <span class='choice'>B:</span> Decline dice &amp; take <b>+1 Dried</b>."],
+        [33, "Steaming Kettle Stew", "<span class='choice'>A:</span> Eat at hearth: <b>+2 Fresh</b> &amp; clear <b>1 Mud</b>. <span class='choice'>B:</span> Pack travel rations: <b>+1 Dried &amp; +1 Tonic</b>."],
+        [34, "Dropped Silver Pouch", "<span class='choice'>A:</span> Pocket the hoard for <b>+4g &amp; +1 Sin</b>. <span class='choice'>B:</span> Return it to a bailiff for <b>+2g &amp; +1 Tonic</b>."],
+        [35, "Warm Springs Hollow", "<span class='choice'>A:</span> Bathe: clear <b>all Mud</b> &amp; heal <b>1 Wound</b>. <span class='choice'>B:</span> Bottle spring water: <b>+1 Tonic &amp; +1 Herb</b>."],
+        [36, "Peddler's Elixir Crate", "<span class='choice'>A:</span> Salvage unbroken vials for <b>+2 Tonics</b>. <span class='choice'>B:</span> Claim the gilded fittings for <b>+1 Relic</b>."]
+      ]
+    },
+    {
+      title: "Deep Woods & Herbs", rng: "41 – 46",
+      items: [
+        [41, "White Hart Sighting", "<span class='choice'>A:</span> 1d6−Craft≤2: <b>+1 Hide, +2 Fresh, +1 Tonic</b> (fail: +1 Fresh). <span class='choice'>B:</span> Watch silently: <b>1 Craft</b> circle."],
+        [42, "Apothecary's Meadow", "<span class='choice'>A:</span> Harvest <b>+3 Herbs</b> from the verge. <span class='choice'>B:</span> Brew on the spot: <b>+1 Tonic &amp; 1 Craft</b> circle."],
+        [43, "Hunter's Campfire", "<span class='choice'>A:</span> Rest by warm embers: heal <b>1 Wound &amp; +1 Dried</b>. <span class='choice'>B:</span> Search brush for <b>+1 Hide &amp; +1g</b>."],
+        [44, "Poacher's Drying Rack", "<span class='choice'>A:</span> Loot rack: <b>+1 Hide, +1 Dried, +1 Sin</b>. <span class='choice'>B:</span> Report snare line: <b>+2g &amp; +1 Tonic</b>."],
+        [45, "Charging Tusked Boar", "<span class='choice'>A:</span> 1d6+Combat≥5: <b>+2 Fresh &amp; +1 Hide</b> (fail: 1 Wound). <span class='choice'>B:</span> Climb an oak (<b>+1 Mud</b>), safe."],
+        [46, "Hermit's Mortar", "<span class='choice'>A:</span> Spend <b>1 Herb</b> to brew <b>+2 Tonics</b> at once. <span class='choice'>B:</span> Trade <b>1 Food</b> for <b>+2 Herbs &amp; +1g</b>."]
+      ]
+    },
+    {
+      title: "Barons & Intrigue", rng: "51 – 56",
+      items: [
+        [51, "Lord Otto's Archery", "<span class='choice'>A:</span> 1d6+Craft≥5: <b>+3g &amp; +1 Tonic</b> (fail: −1g). <span class='choice'>B:</span> Praise his shot: <b>1 Speech</b> circle &amp; <b>+1g</b>."],
+        [52, "Sir Albrecht's Courier", "<span class='choice'>A:</span> Ride pillion up to <b>2 free hexes</b> (no 2nd Fate). <span class='choice'>B:</span> Carry a sealed letter instead for <b>+3g</b>."],
+        [53, "Bailiff's Road Patrol", "<span class='choice'>A:</span> Pay <b>2g</b> to clear <b>1 Sin</b> (if 0 Sin: gain <b>+2g</b>). <span class='choice'>B:</span> Aid their watch: <b>+1 Tonic &amp; 1 Combat</b> circle."],
+        [54, "Runaway Packhorse", "<span class='choice'>A:</span> 1d6+Speech−Mud≥4: move <b>2 free hexes &amp; +1g</b> (fail: +1 Mud). <span class='choice'>B:</span> Loot saddlebag: <b>+1 Relic, +1 Sin</b>."],
+        [55, "Abbeyvale Almoner", "<span class='choice'>A:</span> Receive penance: clear <b>1 Sin</b> &amp; heal <b>1 Wound</b>. <span class='choice'>B:</span> Give <b>1g</b> alms: <b>+2 Tonics</b> &amp; clear <b>1 Mud</b>."],
+        [56, "Broken Wain Wheel", "<span class='choice'>A:</span> 1d6+Craft≥4: <b>+3g &amp; +1 Tonic</b> (fail: +1 Mud). <span class='choice'>B:</span> Help unload casks: <b>+1g &amp; +1 Dried</b>."]
+      ]
+    },
+    {
+      title: "Ruins, Relics & War", rng: "61 – 66",
+      items: [
+        [61, "Old Border Survivor", "<span class='choice'>A:</span> Take hidden coin (<b>+2g</b>) &amp; mark any <b>1 Grow</b> circle. <span class='choice'>B:</span> Accept her family remedy: <b>+2 Tonics</b>."],
+        [62, "Blackthorn Deserter", "<span class='choice'>A:</span> Pay <b>2g</b>: Blackthorn Keep is <b>6+</b> for you &amp; <b>+1 Tonic</b>. <span class='choice'>B:</span> Share <b>1 Food</b> for <b>+1 Relic</b>."],
+        [63, "Wayside Stone Shrine", "<span class='choice'>A:</span> Kneel in penance: clear <b>1 Sin &amp; all Mud</b>. <span class='choice'>B:</span> Offer a vow: <b>+1 Tonic</b> &amp; heal <b>1 Wound</b>."],
+        [64, "Wrecked Raider Cart", "<span class='choice'>A:</span> Salvage <b>+1 Relic</b> cleanly (no Sin). <span class='choice'>B:</span> Gather dry stores: <b>+2 Dried &amp; +2g</b>."],
+        [65, "Itinerant Grindstone", "<span class='choice'>A:</span> Hone edge: <b>1 Combat</b> circle (+1 Tonic if you own Sword). <span class='choice'>B:</span> Sell scrap iron for <b>+3g</b>."],
+        [66, "Baron's Proclamation", "<span class='choice'>A:</span> Claim frontier silver for <b>+3g &amp; +1 Tonic</b>. <span class='choice'>B:</span> Royal training: mark any <b>2 Grow</b> circles."]
+      ]
+    }
+  ];
+
+  const QUEST_GROUPS = [
+    {
+      title: "Brigand Bounties", rng: "11 – 16",
+      items: [
+        [11, "Creekside Highwaymen", "+2g", "Clear any <b>Bandit Camp</b> (Combat or Speech), then report back to any Town."],
+        [12, "The Captain's Signet", "+2g · +1 Tonic", "Clear any <b>5+ or 6+ Bandit Camp</b> (Combat or Speech) to claim the captain's signet."],
+        [13, "Southbank Scourge", "+3g", "Cross a wooden bridge and clear any <b>Bandit Camp south of the River Tarn</b>."],
+        [14, "Twin Encampments", "+2g · +1 Tonic", "Clear any <b>2 Bandit Camps</b> (by Combat or Speech parley) across the valley."],
+        [15, "Truce with the Outlaws", "+3g", "Disperse any <b>Bandit Camp using Speech</b> (parley instead of Combat) to spare local blood."],
+        [16, "Banner of Blackthorn", "+3g · +1 Tonic", "Conquer or sabotage <b>Blackthorn Keep (7+)</b> and topple the raiders' war banner."]
+      ]
+    },
+    {
+      title: "Legendary Beasts", rng: "21 – 26",
+      items: [
+        [21, "The Pale Stag", "+2g · +1 Tonic", "Score a <b>trophy Hunt</b> (Fate − Craft ≤ 2) in any Hunting Woods to track down the Pale Stag."],
+        [22, "Ironback Boar", "+2g", "Clear any <b>Hunting Woods</b> hex, then deliver <b>1 Hide</b> to any Town (normal sale coin too)."],
+        [23, "Fen Wolf Pack", "+3g", "Track wolves through a <b>Mud Marsh</b> (+1 Mud), then clear any <b>Hunting Woods</b> hex."],
+        [24, "Briarfield Pelt Order", "+3g · +1 Tonic", "Score a <b>trophy Hunt</b> (≤ 2) and deliver <b>1 Hide</b> to Briarfield Stables (normal sale coin too)."],
+        [25, "Winter Provisions", "+3g", "Dry <b>2 Fresh → 1 Dried Food</b>, then deliver <b>1 Dried Food</b> (cross off X) to any Town."],
+        [26, "Master Tracker", "+2g · +1 Tonic", "Hunt across two separate grounds by clearing any <b>2 Hunting Woods</b> hexes."]
+      ]
+    },
+    {
+      title: "Apothecary & Hearth", rng: "31 – 36",
+      items: [
+        [31, "Abbey Plague Draught", "+3g · +1 Tonic", "Clear a <b>Herb Glade</b> and deliver <b>2 Herbs</b> (cross off X) to Abbeyvale's infirmary."],
+        [32, "Meadow Tincture", "+2g", "Score a <b>trophy Forage</b> (Fate − Craft ≤ 2) in a Herb Glade and brew <b>1 Tonic</b> (2 Herbs → 1 Tonic)."],
+        [33, "Bog-Moss Cure", "+3g", "Gather moss in a <b>Mud Marsh</b> (+1 Mud) and clear a <b>Herb Glade</b>, then visit any Town."],
+        [34, "Twin Harvest", "+2g · +1 Tonic", "Forage across the valley by clearing any <b>2 Herb Glades</b>."],
+        [35, "Alchemist's Order", "+4g", "Deliver <b>1 Tonic</b> (cross off X) to either <b>Greystone</b> or <b>Oakhaven</b>."],
+        [36, "Woodland Survey", "+2g · +1 Tonic", "Chart the wilds by clearing <b>1 Herb Glade</b> and <b>1 Hunting Woods</b> hex."]
+      ]
+    },
+    {
+      title: "Lost Relics & Heirlooms", rng: "41 – 46",
+      items: [
+        [41, "The Bailiff's Coffer", "+2g · +1 Tonic", "Unlock any <b>Locked Chest cleanly</b> (Fate + Craft ≥ 5) without taking Sin."],
+        [42, "Stolen Abbey Chalice", "+3g", "Recover <b>1 Relic</b> (from a Chest or Camp) and sell or bring it to <b>Abbeyvale</b> (+3g bonus)."],
+        [43, "Sunken Strongbox", "+3g", "Cross a wooden bridge and open any <b>Locked Chest</b> on the opposite bank of the Tarn."],
+        [44, "Gilded Psalter", "+2g · +1 Tonic", "Open any <b>Locked Chest</b>, then end a turn in any Town with <b>0 active Sin</b>."],
+        [45, "Reliquary Recovery", "+3g · +1 Tonic", "Recover plunder by clearing <b>1 Locked Chest</b> and <b>1 Bandit Camp</b>."],
+        [46, "Antiquary's Pair", "+2g · +1 Tonic", "Explore two frontier ruins by opening any <b>2 Locked Chests</b>."]
+      ]
+    },
+    {
+      title: "Royal Writs & Envoys", rng: "51 – 56",
+      items: [
+        [51, "Sealed Charter", "+3g", "Travel to another Town <b>at least 4 hexes away</b> and pass a <b>5+ Speech</b> check (Fate + Speech)."],
+        [52, "Spotless Audience", "+3g · +1 Tonic", "End in <b>Greystone or Aldenford</b> (whichever is farther) with <b>0 Mud &amp; 0 Sin</b> and pass <b>5+ Speech</b>."],
+        [53, "Three-Town Circuit", "+2g · +1 Tonic", "Deliver writs by ending turns in <b>2 other Towns</b> different from where you took this Quest."],
+        [54, "Remount Commission", "+3g", "Ride to <b>Briarfield Stables</b> to inspect mounts, then return to any Market Town."],
+        [55, "Bailiff's Tax Audit", "+2g · +1 Tonic", "Pass a <b>5+ Speech</b> check in any other Town while holding at least <b>5g</b> unspent."],
+        [56, "Abbey Envoy", "+3g", "End in <b>Abbeyvale</b> (or <b>Oakhaven</b> if started at Abbeyvale) with <b>0 Sin</b> and pass <b>5+ Speech</b>."]
+      ]
+    },
+    {
+      title: "Frontier Patrols & Trials", rng: "61 – 66",
+      items: [
+        [61, "Bridge Warden", "+2g · +1 Tonic", "Inspect the valley crossings by crossing at least <b>2 different wooden bridges</b>."],
+        [62, "Highroad Watch", "+3g · +1 Tonic", "Patrol open trails by triggering and resolving <b>2 Frontier Road Events</b> (Empty hex, Fate 4–6)."],
+        [63, "Pilgrim Escort", "+3g", "Travel from this Town to <b>Abbeyvale</b> (or <b>Greystone</b> if here) without suffering a <b>Wound</b>."],
+        [64, "Frontier Courier", "+2g · +1 Tonic", "End turns in <b>2 different Towns</b> while carrying at least <b>1 Dried Food</b> each time."],
+        [65, "Mire Reconnaissance", "+3g · +1 Tonic", "Cross <b>2 Mud Marshes</b>, then wash completely clean (<b>0 Mud</b>) at any Town Bathhouse."],
+        [66, "Warden's Outfitting", "+3g", "Own any <b>2 Gear items</b> and end a turn in a Town different from where you accepted this Quest."]
+      ]
+    }
+  ];
+
+  function renderEvents() {
+    const container = document.getElementById("events-grid");
+    for (const grp of EVENT_GROUPS) {
+      const box = document.createElement("div");
+      box.className = "group";
+      box.innerHTML = `<div class="grp-head"><span>◆ ${grp.title}</span><span class="rng">${grp.rng}</span></div>`;
+      const list = document.createElement("div");
+      list.className = "ev-list";
+      for (const [num, title, desc] of grp.items) {
+        const row = document.createElement("div");
+        row.className = "ev";
+        row.innerHTML = `
+          <div class="ev-art-col">
+            <span class="roll">${num}</span>
+            <div class="art-frame"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">${EV_ART[num]}</svg></div>
+          </div>
+          <div class="ev-body">
+            <div class="ev-title">${title}</div>
+            <div class="ev-desc">${desc}</div>
+          </div>`;
+        list.appendChild(row);
+      }
+      box.appendChild(list);
+      container.appendChild(box);
+    }
+  }
+
+  function renderQuests() {
+    const container = document.getElementById("quests-grid");
+    for (const grp of QUEST_GROUPS) {
+      const box = document.createElement("div");
+      box.className = "group";
+      box.innerHTML = `<div class="grp-head quest"><span>◆ ${grp.title}</span><span class="rng">${grp.rng}</span></div>`;
+      const list = document.createElement("div");
+      list.className = "ev-list";
+      for (const [num, title, reward, desc] of grp.items) {
+        const row = document.createElement("div");
+        row.className = "ev";
+        row.innerHTML = `
+          <div class="ev-art-col">
+            <span class="roll quest">${num}</span>
+            <div class="art-frame"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">${Q_ART[num]}</svg></div>
+          </div>
+          <div class="ev-body">
+            <div class="ev-head-row">
+              <div class="ev-title">${title}</div>
+              <span class="q-rew">${reward}</span>
+            </div>
+            <div class="ev-desc">${desc}</div>
+          </div>`;
+        list.appendChild(row);
+      }
+      box.appendChild(list);
+      container.appendChild(box);
+    }
+  }
+
+  renderEvents();
+  renderQuests();
+  if (LOW_INK) {
+    document.querySelectorAll(".art-frame svg *").forEach(n => {
+      const f = n.getAttribute("fill");
+      if (f && f !== "none" && f !== "#fffdf8" && f !== "#ffffff") n.setAttribute("fill", "#e6e6e6");
+      const s = n.getAttribute("stroke");
+      if (s && s !== "none") n.setAttribute("stroke", "#1a1a1a");
+    });
+  }
+})();
+</script>
+</body>
+</html>
