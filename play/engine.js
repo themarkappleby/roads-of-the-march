@@ -21,12 +21,17 @@
     const startRow = o.growRow !== null ? o.growRow : herbalistRow;
     grow[startRow][0] = true;
 
+    const sq1 = rollD66();
+    let sq2 = rollD66();
+    while (sq2 === sq1) sq2 = rollD66();
+
     return {
       origin: o,
       day: 1,         // 1..5
       slot: 0,        // 0=M, 1=N, 2=E
       turnNum: 1,     // 1..15
-      phase: "roll1", // roll1 | assign | rollFate | resolve | event | freeMove | freeGrow | town | night | gameover
+      phase: "pickStartQuest", // pickStartQuest | roll1 | assign | rollFate | resolve | event | freeMove | freeGrow | town | night | gameover
+      startQuestOptions: [sq1, sq2],
       pos: o.start,
       prevPos: o.start,
       enteredFromOther: false,
@@ -82,7 +87,10 @@
       nightChoice: null,
       hoverKey: null,
       winner: false,
-      log: [`Arrived in ${o.town} as ${o.name} (${o.summary}).`]
+      log: [
+        `Setup: Rolled two starting Town Quests — #${sq1} (${D.QUESTS[sq1].title}) and #${sq2} (${D.QUESTS[sq2].title}). Choose one to begin.`,
+        `Arrived in ${o.town} as ${o.name} (${o.summary}).`
+      ]
     };
   }
 
@@ -332,6 +340,20 @@
   }
 
   // ====== PHASE TRANSITIONS ======
+  function pickStartingQuest(qid) {
+    if (S.phase !== "pickStartQuest" || !S.startQuestOptions.includes(qid)) return;
+    S.quest = {
+      id: qid,
+      originTown: S.origin.town.toLowerCase(),
+      originKey: S.origin.start,
+      progress: 0,
+      meta: {}
+    };
+    addLog(`Setup: Chose starting Quest #${qid} — ${D.QUESTS[qid].title} (accepted in ${S.origin.town}).`);
+    S.phase = "roll1";
+    renderAll();
+  }
+
   function startPhase1Roll() {
     S.dice = [rollD6(), rollD6(), rollD6()];
     S.assign = [0, 1, 2];
@@ -993,7 +1015,27 @@
     const slotNames = ["Morning", "Noon", "Evening"];
     const hdr = `<div class="stage-top"><span><b>Day ${S.day} · ${slotNames[S.slot]}</b> (Turn ${S.turnNum}/15)</span><span>At: <b>${hexLabel(S.pos)}</b></span></div>`;
 
-    if (S.phase === "roll1") {
+    if (S.phase === "pickStartQuest") {
+      box.innerHTML = `${hdr}
+        <div class="stage-body">
+          <p class="hint"><b>Setup — Choose 1 of 2 Starting Quests</b> (accepted in <b>${S.origin.town}</b>; inspect the map below before choosing):</p>
+          <div class="sq-grid">
+            ${S.startQuestOptions.map(qid => {
+              const q = D.QUESTS[qid];
+              return `<div class="sq-card">
+                <div>
+                  <div class="sq-top"><span>${ic("i-scroll", "#1f4568")} #${qid} ${q.title}</span><span class="sq-rew">+${q.g}g${q.t ? ` · +${q.t} Tonic` : ""}</span></div>
+                  <div class="sq-desc" style="margin-top:4px;">${q.desc}</div>
+                </div>
+                <button class="btn primary sm" data-pick-sq="${qid}">Choose Quest #${qid}</button>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+      box.querySelectorAll("[data-pick-sq]").forEach(btn => {
+        btn.onclick = () => pickStartingQuest(Number(btn.dataset.pickSq));
+      });
+    } else if (S.phase === "roll1") {
       box.innerHTML = `${hdr}
         <div class="stage-body center">
           <p class="hint">Phase 1: Roll <b>3d6</b> to assign your <b>Direction (1–6)</b>, <b>Distance (1–3)</b>, and <b>Grow</b> dice before discovering what Fate brings.</p>

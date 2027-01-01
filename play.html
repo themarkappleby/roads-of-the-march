@@ -166,6 +166,15 @@
   .btn-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
   .btn-wrap.center { justify-content: center; }
   .q-offer { background: var(--cobalt-bg); border: 1px solid var(--cobalt); border-radius: 5px; padding: 6px 8px; font-size: 11px; line-height: 1.3; margin-top: 4px; display: flex; flex-direction: column; gap: 5px; }
+  .sq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  @media (max-width: 680px) { .sq-grid { grid-template-columns: 1fr; } }
+  .sq-card {
+    background: var(--cobalt-bg); border: 1.5px solid var(--cobalt); border-radius: 6px;
+    padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; text-align: left;
+  }
+  .sq-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-family: var(--serif); font-size: 13px; font-weight: 800; color: var(--cobalt); }
+  .sq-rew { font-family: var(--sans); font-size: 10.5px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+  .sq-desc { font-size: 11px; color: var(--ink-soft); line-height: 1.35; }
 
   .ev-title-bar { font-family: var(--serif); font-size: 13.5px; font-weight: 800; color: var(--crimson); }
   .ev-choices { display: flex; flex-direction: column; gap: 6px; }
@@ -474,7 +483,7 @@
   <div class="modal-card">
     <img src="src/assets/frontier-crest.jpg" alt="" style="height:48px;display:block;margin:0 auto 4px auto;mix-blend-mode:multiply;">
     <div class="modal-title">ROADS OF THE MARCH</div>
-    <div class="modal-sub">Choose your Starting Origin (Base Start: <b>1g</b>, <b>1 Fresh Food</b>, <b>2 Tonics</b>). Race to complete <b>3 of 5 Deeds</b> with <b>0 Sin</b> within 5 Days.</div>
+    <div class="modal-sub">Choose your Starting Origin (Base Start: <b>1g</b>, <b>1 Fresh Food</b>, <b>2 Tonics</b>), then choose <b>1 of 2 rolled Frontier Quests</b> before Day 1 begins.</div>
     <div class="orig-grid" id="origin-cards"></div>
   </div>
 </div>
