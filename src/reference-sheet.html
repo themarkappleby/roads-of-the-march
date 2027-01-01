@@ -274,20 +274,43 @@
   }
   .q-rew {
     font-family: var(--sans);
-    font-size: 8.2px;
+    font-size: 8.1px;
     font-weight: 800;
     color: var(--gold);
     background: var(--gold-bg);
     border: 0.75px solid rgba(135, 94, 15, 0.35);
     border-radius: 3px;
-    padding: 0 4px;
+    padding: 0.5px 4px;
     line-height: 1.25;
     white-space: nowrap;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5px;
   }
+  .ico {
+    width: 11.5px;
+    height: 11.5px;
+    display: inline-block;
+    vertical-align: -2px;
+    margin: 0 0.5px;
+    flex-shrink: 0;
+  }
+  .q-rew .ico { width: 10.5px; height: 10.5px; vertical-align: middle; margin: 0; }
+  .m-circ {
+    display: inline-block;
+    width: 8.5px;
+    height: 8.5px;
+    border: 1.1px dashed #5a4938;
+    border-radius: 50%;
+    vertical-align: -0.5px;
+    margin: 0 1px;
+    background: #ffffff;
+  }
+  .nw { white-space: nowrap; display: inline; }
   .ev-desc {
-    font-size: 8.8px;
-    line-height: 1.19;
+    font-size: 8.6px;
+    line-height: 1.24;
     color: var(--ink-soft);
   }
   .ev-desc b { color: var(--ink); }
@@ -332,9 +355,40 @@
   body.low-ink .corner-orn path { fill: #f2f2f2; stroke: #222222; }
   body.low-ink .corner-orn circle { fill: #ffffff; }
   body.low-ink .art-frame svg { filter: grayscale(100%) contrast(1.25); }
+  body.low-ink .ico { color: #111111 !important; }
 </style>
 </head>
 <body>
+
+<!-- Unified Medieval SVG Icon Library (Identical to Player Sheet) -->
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-sword" viewBox="0 0 18 18"><path d="M3 15L14.5 3.5M12 3.5H14.5V6M4.5 10L8 13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 18 18"><path d="M3 15L15 3M12 3H15V6M4 11L7 14M15 15L3 3M6 3H3V6M14 11L11 14" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 18 18"><path d="M3.5 4L9 2L14.5 4V9C14.5 12.6 11.8 14.8 9 16C6.2 14.8 3.5 12.6 3.5 9V4Z" stroke="currentColor" stroke-width="1.65" fill="none"/><path d="M9 2.5V15.5M4 8.5H14" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 18 18"><path d="M2.5 13.5L4 5.5L9 9.5L14 5.5L15.5 13.5H2.5Z" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linejoin="round"/><circle cx="9" cy="4.2" r="1.35" fill="currentColor"/></symbol>
+    <symbol id="i-craft" viewBox="0 0 18 18"><path d="M3.4 14.6L10.4 7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.6 4.4L10.2 2.4L15.6 7.8L13.2 10.2Z" stroke="currentColor" stroke-width="1.45" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 18 18"><path d="M3.5 14.5C4.5 6.5 9 3.5 14.5 3.5C14.5 9 11.5 13.5 3.5 14.5ZM3.5 14.5L10.5 7.5" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-food" viewBox="0 0 18 18"><path d="M2.5 11.5C2.5 7.5 5.2 5 9 5C12.8 5 15.5 7.5 15.5 11.5C15.5 13.3 14.3 14.3 12.5 14.3H5.5C3.7 14.3 2.5 13.3 2.5 11.5Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.22"/><path d="M6.2 6.8L7.4 9.5M9 6.2L10.2 9.5M11.8 6.8L12.8 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-dried" viewBox="0 0 18 18"><rect x="2.5" y="5.8" width="13" height="8.4" rx="3.2" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.2"/><path d="M6.8 5.8V14.2M11.2 5.8V14.2M6.8 5.8C6.8 3.6 9 3.6 9 5.8C9 3.6 11.2 3.6 11.2 5.8" stroke="currentColor" stroke-width="1.35" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 18 18"><path d="M4.5 3.2C6 4.4 12 4.4 13.5 3.2L15 5.5C13.6 7.5 13.6 10.5 15 12.5L13.5 14.8C11.8 13.8 6.2 13.8 4.5 14.8L3 12.5C4.4 10.5 4.4 7.5 3 5.5Z" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/><path d="M9 5.5V12.5" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 1.5"/></symbol>
+    <symbol id="i-relic" viewBox="0 0 18 18"><polygon points="9,2.2 14.5,6.5 12.5,14.8 5.5,14.8 3.5,6.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/><path d="M3.5 6.5H14.5M9 2.2L6.8 6.5L9 14.8L11.2 6.5Z" stroke="currentColor" stroke-width="1" fill="none"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 18 18"><path d="M7 2.5H11M8 2.5V6.5L4 13C3.5 14 4.2 15.5 5.5 15.5H12.5C13.8 15.5 14.5 14 14 13L10 6.5V2.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/><path d="M5.5 11.5H12.5" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-mud" viewBox="0 0 18 18"><path d="M9 2.5C9 2.5 4 8.2 4 11.5C4 14.2 6.2 16 9 16C11.8 16 14 14.2 14 11.5C14 8.2 9 2.5 9 2.5Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.24"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 18 18"><path d="M9 15.2C9 15.2 2.8 11 2.8 6.8C2.8 4.6 4.5 3.2 6.4 3.2C7.6 3.2 8.5 3.9 9 4.9C9.5 3.9 10.4 3.2 11.6 3.2C13.5 3.2 15.2 4.6 15.2 6.8C15.2 11 9 15.2 9 15.2Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.22"/></symbol>
+    <symbol id="i-sin" viewBox="0 0 18 18"><circle cx="9" cy="8" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="7.2" cy="7.5" r="1.05" fill="currentColor"/><circle cx="10.8" cy="7.5" r="1.05" fill="currentColor"/><path d="M7 13V15.5M9 13V15.5M11 13V15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.16"/><circle cx="9" cy="9" r="4" stroke="currentColor" stroke-width="0.9" fill="none"/><text x="9" y="11.6" text-anchor="middle" font-family="Georgia, serif" font-size="7.8" font-weight="bold" fill="currentColor">g</text></symbol>
+    <symbol id="i-horse" viewBox="0 0 18 18"><path d="M4.5 15V11.5C4.5 9.2 5.6 7.6 7.3 6.3L6.8 3.2L9.3 4.6C10.8 4.4 12.4 5.2 13.3 6.5L14.6 9.3L12.6 10.3L11 9.1C10.4 10.6 10.7 12.7 12.6 15H4.5Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-tunic" viewBox="0 0 18 18"><path d="M6.2 3.2L3.2 5.5L5 8.2L6.2 7.4V14.5H11.8V7.4L13 8.2L14.8 5.5L11.8 3.2L9 5L6.2 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-hex" viewBox="0 0 18 18"><polygon points="9,2 15.2,5.5 15.2,12.5 9,16 2.8,12.5 2.8,5.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.14"/></symbol>
+    <symbol id="i-castle" viewBox="0 0 18 18"><path d="M3 15V5H6V7.5H8V5H10V7.5H12V5H15V15H3Z" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chest" viewBox="0 0 18 18"><rect x="2.5" y="6" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 9.5H15.5M9 8V11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 6C5 4 7 3.2 9 3.2C11 3.2 13 4 13.5 6" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+    <symbol id="i-deer" viewBox="0 0 18 18"><path d="M9 15.5L6.5 10.5L7.5 8.2H10.5L11.5 10.5L9 15.5Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.2" stroke-linejoin="round"/><path d="M7.5 8.2L5 5.2L3 3.5M5 5.2L5.5 2.5M6.3 6.8L3.2 6.5M10.5 8.2L13 5.2L15 3.5M13 5.2L12.5 2.5M11.7 6.8L14.8 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 18 18"><path d="M5 3.5H13.5C14.6 3.5 15.2 4.3 15.2 5.2C15.2 6.1 14.6 6.8 13.5 6.8H13V13.2C13 14.3 12.2 15 11.2 15H4.2C3.3 15 2.8 14.3 2.8 13.4C2.8 12.5 3.4 11.8 4.4 11.8H5V3.5Z" stroke="currentColor" stroke-width="1.45" fill="currentColor" fill-opacity="0.16" stroke-linejoin="round"/><path d="M7.2 7.2H11M7.2 10H10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></symbol>
+    <symbol id="i-fate" viewBox="0 0 18 18"><rect x="1.8" y="1.8" width="14.4" height="14.4" rx="2.8" stroke="currentColor" stroke-width="1.55" fill="currentColor" fill-opacity="0.14"/><path d="M9 4.2L10.3 7.7L13.8 9L10.3 10.3L9 13.8L7.7 10.3L4.2 9L7.7 7.7Z" fill="currentColor"/></symbol>
+    <symbol id="i-bath" viewBox="0 0 18 18"><path d="M3 10H15L13.5 14.8H4.5L3 10Z" stroke="currentColor" stroke-width="1.45" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/><path d="M6.5 7.5C6.5 5.8 8 5.2 7.5 3.6M11.2 7.5C11.2 5.8 12.7 5.2 12.2 3.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" fill="none"/></symbol>
+  </defs>
+</svg>
 
 <!-- ==================== FRONT (PAGE 1): ALL 36 FRONTIER ROAD EVENTS (d66) ==================== -->
 <div class="print-page">
@@ -354,7 +408,7 @@
         </div>
       </div>
       <div class="how-box">
-        <b>TRIGGER:</b> End your move on an <b>empty meadow or mud-only hex</b> when the <b>Fate die</b> shows <b>4, 5, or 6</b> (after optional Tonics). Roll <b>d66</b> (tens 1–6, ones 1–6; Tonics cannot alter the d66 roll itself) and pick <b>A</b> or <b>B</b>. Roll 1d6 (Tonics allowed) for any check; free hex movement skips a second Fate roll.
+        <b>TRIGGER:</b> End move on an open <svg class="ico" style="color:var(--forest);"><use href="#i-hex"/></svg>, <svg class="ico" style="color:#6e5239;"><use href="#i-mud"/></svg>, or cleared hex: on <svg class="ico" style="color:#3b4147;"><use href="#i-fate"/></svg> <b>4–6</b>, roll <b>d66</b> (<svg class="ico" style="color:var(--crimson);"><use href="#i-flask"/></svg> cannot alter d66) &amp; pick <b>A</b> or <b>B</b>; on <b>1–3</b>, forage <b>+1<svg class="ico" style="color:var(--forest);"><use href="#i-leaf"/></svg></b> or <b>+1<svg class="ico" style="color:var(--gold);"><use href="#i-food"/></svg></b>. Free <svg class="ico" style="color:var(--forest);"><use href="#i-hex"/></svg> skips a 2nd <svg class="ico" style="color:#3b4147;"><use href="#i-fate"/></svg>.
       </div>
     </div>
 
@@ -380,7 +434,7 @@
         </div>
       </div>
       <div class="how-box quest">
-        <b>HOW QUESTS WORK:</b> When ending in any <b>Town</b>, roll <b>d66</b> for its posted Quest (max <b>1 active</b>; write its <b>#</b> on Charter, or replace an unfinished one). Only progress made <b>after accepting</b> counts. Once fulfilled, turn it in at any <b>Town</b> (immediately if it ends in a Town) to claim its reward and complete the <b>Charter</b> Deed.
+        <b>HOW QUESTS WORK:</b> When <b>entering any <svg class="ico" style="color:var(--cobalt);"><use href="#i-castle"/></svg> from another <svg class="ico" style="color:var(--forest);"><use href="#i-hex"/></svg></b> (not staying put), roll <b>d66</b> for its <svg class="ico" style="color:var(--cobalt);"><use href="#i-scroll"/></svg> (max <b>1 active</b>; write <b>#</b> on Charter, or replace). Only progress <b>after accepting</b> counts. Turn in at any <svg class="ico" style="color:var(--cobalt);"><use href="#i-castle"/></svg> (delivery <svg class="ico" style="color:var(--cobalt);"><use href="#i-scroll"/></svg> requires a <b>different <svg class="ico" style="color:var(--cobalt);"><use href="#i-castle"/></svg></b>) for reward &amp; <b>Charter</b>.
       </div>
     </div>
 
@@ -490,71 +544,99 @@
     66: `<path d="M11 10L20 7L29 10V20C29 26 24.5 30 20 33C15.5 30 11 26 11 20Z" fill="#dce5ed" stroke="${BLU}" stroke-width="1.5"/><path d="M20 7V33M11 19H29" stroke="${BLU}" stroke-width="1.2"/>`
   };
 
+  // Uniform Inline Icon Helpers (identical visual grammar to Player Sheet)
+  const ic = (id, col) => `<svg class="ico" style="color:${col};"><use href="#${id}"/></svg>`;
+  const CMB = ic("i-swords", RED);
+  const SPH = ic("i-crown", BLU);
+  const CRF = ic("i-craft", GRN);
+  const SWD = ic("i-sword", RED);
+  const FATE = ic("i-fate", LOW_INK ? "#111111" : "#3b4147");
+  const COIN = ic("i-coin", GLD);
+  const FOOD = ic("i-food", GLD);
+  const DRIED = ic("i-dried", SOFT);
+  const ANYF = `${FOOD}/${DRIED}`;
+  const HIDE = ic("i-hide", SOFT);
+  const HERB = ic("i-leaf", GRN);
+  const RELIC = ic("i-relic", GLD);
+  const TONIC = ic("i-flask", RED);
+  const MUD = ic("i-mud", LOW_INK ? "#111111" : "#6e5239");
+  const WND = ic("i-heart", RED);
+  const SIN = ic("i-sin", RED);
+  const HEX = ic("i-hex", GRN);
+  const TOWN = ic("i-castle", BLU);
+  const KEEP = ic("i-castle", RED);
+  const DEER = ic("i-deer", GRN);
+  const CHEST = ic("i-chest", GLD);
+  const BATH = ic("i-bath", BLU);
+  const HORSE = ic("i-horse", GRN);
+  const GEAR = `${SWD}${ic("i-shield", BLU)}`;
+  const O = `<span class="m-circ"></span>`;
+
   const EVENT_GROUPS = [
     {
       title: "Wayfarers & Travelers", rng: "11 – 16",
       items: [
-        [11, "Errant Knight", "<span class='choice'>A:</span> 1d6+Combat≥5: <b>+3g, 1 Combat</b> circle (fail: 1 Wound). <span class='choice'>B:</span> Share news: mark <b>1 Speech</b> circle."],
-        [12, "Frontier Peddler", "<span class='choice'>A:</span> Sell Herbs (1g), Hides (3g), or Relics (5g) here. <span class='choice'>B:</span> Pay <b>2g</b> for <b>+1 Tonic &amp; +1 Dried</b>."],
-        [13, "Lost Pilgrim", "<span class='choice'>A:</span> Spend 1 Food to guide him: <b>+2 Tonics</b> (or −1 Sin). <span class='choice'>B:</span> Rob his purse: <b>+1 Relic, +1 Sin</b>."],
-        [14, "Barber-Surgeon", "<span class='choice'>A:</span> Pay <b>1g</b>: heal up to <b>2 Wounds &amp; all Mud</b>. <span class='choice'>B:</span> Trade <b>1 Herb</b> for <b>+1 Tonic &amp; +1g</b>."],
-        [15, "Wandering Minstrel", "<span class='choice'>A:</span> Pay <b>2g</b>: mark <b>1 Speech</b> circle &amp; <b>+1 Tonic</b>. <span class='choice'>B:</span> Rest by his fire: heal <b>1 Wound</b>."],
-        [16, "Cutpurse at the Ford", "<span class='choice'>A:</span> 1d6+Craft≥5: <b>+3g, 1 Craft</b> circle (fail: −2g). <span class='choice'>B:</span> Guard your pouch: <b>+1 Tonic</b>."]
+        [11, "Errant Knight", `<span class='choice'>A:</span> 1d6+${CMB}≥5: <b>+3${COIN}, 1${CMB}${O}</b> (fail: +1${WND}). <span class='choice'>B:</span> Share news: mark <b>1${SPH}${O}</b>.`],
+        [12, "Frontier Peddler", `<span class='choice'>A:</span> Sell ${HERB}1${COIN}, ${HIDE}3${COIN}, or ${RELIC}5${COIN} here. <span class='choice'>B:</span> Pay <b>2${COIN}</b> for <b>+1${TONIC} &amp; +1${DRIED}</b>.`],
+        [13, "Lost Pilgrim", `<span class='choice'>A:</span> Spend 1${ANYF} to guide him: <b>+2${TONIC}</b> (or −1${SIN}). <span class='choice'>B:</span> Rob purse: <b>+1${RELIC}, +1${SIN}</b>.`],
+        [14, "Barber-Surgeon", `<span class='choice'>A:</span> Pay <b>1${COIN}</b>: <b>−2${WND} &amp; −All${MUD}</b>. <span class='choice'>B:</span> Trade <b>1${HERB}</b> for <b>+1${TONIC} &amp; +1${COIN}</b>.`],
+        [15, "Wandering Minstrel", `<span class='choice'>A:</span> Pay <b>2${COIN}</b>: mark <b>1${SPH}${O} &amp; +1${TONIC}</b>. <span class='choice'>B:</span> Rest by fire: <b>−1${WND}</b>.`],
+        [16, "Cutpurse at the Ford", `<span class='choice'>A:</span> 1d6+${CRF}≥5: <b>+3${COIN}, 1${CRF}${O}</b> (fail: −2${COIN}). <span class='choice'>B:</span> Guard pouch: <b>+1${TONIC}</b>.`]
       ]
     },
     {
       title: "Ambushes & Peril", rng: "21 – 26",
       items: [
-        [21, "Blackthorn Outriders", "<span class='choice'>A:</span> 1d6+Combat≥5: <b>+1 Relic &amp; +1 Tonic</b> (fail: 1 Wound). <span class='choice'>B:</span> Duck into mire (<b>+1 Mud</b>), safe."],
-        [22, "Fallen Oak Barricade", "<span class='choice'>A:</span> Pay <b>2g</b>: pass safely &amp; mark <b>1 Speech</b> circle. <span class='choice'>B:</span> 1d6+Combat≥5: <b>+3g, +1 Tonic</b> (fail: 1 Wound)."],
-        [23, "Sudden Cloudburst", "<span class='choice'>A:</span> March through rain (<b>+1 Mud</b>) for <b>+2 Herbs</b>. <span class='choice'>B:</span> Shelter dry beneath rock for <b>+1 Tonic</b>."],
-        [24, "Tavern Bruiser", "<span class='choice'>A:</span> 1d6+Combat≥4: <b>+3g &amp; 1 Combat</b> circle (fail: 1 Wound). <span class='choice'>B:</span> Buy an ale (<b>−1g</b>) for <b>+1 Tonic</b>."],
-        [25, "Hungry Wolfpack", "<span class='choice'>A:</span> 1d6−Craft≤2: <b>+1 Hide &amp; +2 Fresh</b> (fail: 1 Wound). <span class='choice'>B:</span> Toss <b>1 Food</b> &amp; move <b>1 free hex</b>."],
-        [26, "Bridge Tollman", "<span class='choice'>A:</span> Pay <b>2g</b>: <b>+1 Dried</b> &amp; clear <b>1 Mud</b>. <span class='choice'>B:</span> 1d6+Speech−Mud≥5: <b>+2g</b> (fail: <b>+1 Sin</b>)."]
+        [21, "Blackthorn Outriders", `<span class='choice'>A:</span> 1d6+${CMB}≥5: <b>+1${RELIC} &amp; +1${TONIC}</b> (fail: +1${WND}). <span class='choice'>B:</span> Duck into mire (<b>+1${MUD}</b>), safe.`],
+        [22, "Fallen Oak Barricade", `<span class='choice'>A:</span> Pay <b>2${COIN}</b>: pass safely &amp; mark <b>1${SPH}${O}</b>. <span class='choice'>B:</span> 1d6+${CMB}≥5: <b>+3${COIN}, +1${TONIC}</b> (fail: +1${WND}).`],
+        [23, "Sudden Cloudburst", `<span class='choice'>A:</span> March in rain (<b>+1${MUD}</b>) for <b>+2${HERB}</b>. <span class='choice'>B:</span> Shelter dry beneath rock: <b>+1${TONIC}</b>.`],
+        [24, "Tavern Bruiser", `<span class='choice'>A:</span> 1d6+${CMB}≥4: <b>+3${COIN} &amp; 1${CMB}${O}</b> (fail: +1${WND}). <span class='choice'>B:</span> Buy ale (<b>−1${COIN}</b>) for <b>+1${TONIC}</b>.`],
+        [25, "Hungry Wolfpack", `<span class='choice'>A:</span> 1d6−${CRF}≤2: <b>+1${HIDE} &amp; +2${FOOD}</b> (fail: +1${WND}). <span class='choice'>B:</span> Toss <b>1${ANYF}</b> &amp; move <b>1 free ${HEX}</b>.`],
+        [26, "Bridge Tollman", `<span class='choice'>A:</span> Pay <b>2${COIN}</b>: <b>+1${DRIED} &amp; −1${MUD}</b>. <span class='choice'>B:</span> 1d6+${SPH}−${MUD}≥5: <b>+2${COIN}</b> (fail: <b>+1${SIN}</b>).`]
       ]
     },
     {
       title: "Taverns & Fortune", rng: "31 – 36",
       items: [
-        [31, "Father Clement's Table", "<span class='choice'>A:</span> Feast: heal <b>1 Wound, +1 Fresh</b> (<b>+1 Mud</b>). <span class='choice'>B:</span> Give <b>1g</b>: clear <b>1 Sin</b> or mark <b>1 Speech</b>."],
-        [32, "Roadside Hazard", "<span class='choice'>A:</span> Bet 1g, roll 1d6: <b>4–6</b> win <b>+4g</b>; 1–3 lose 1g. <span class='choice'>B:</span> Decline dice &amp; take <b>+1 Dried</b>."],
-        [33, "Steaming Kettle Stew", "<span class='choice'>A:</span> Eat at hearth: <b>+2 Fresh</b> &amp; clear <b>1 Mud</b>. <span class='choice'>B:</span> Pack travel rations: <b>+1 Dried &amp; +1 Tonic</b>."],
-        [34, "Dropped Silver Pouch", "<span class='choice'>A:</span> Pocket the hoard for <b>+4g &amp; +1 Sin</b>. <span class='choice'>B:</span> Return it to a bailiff for <b>+2g &amp; +1 Tonic</b>."],
-        [35, "Warm Springs Hollow", "<span class='choice'>A:</span> Bathe: clear <b>all Mud</b> &amp; heal <b>1 Wound</b>. <span class='choice'>B:</span> Bottle spring water: <b>+1 Tonic &amp; +1 Herb</b>."],
-        [36, "Peddler's Elixir Crate", "<span class='choice'>A:</span> Salvage unbroken vials for <b>+2 Tonics</b>. <span class='choice'>B:</span> Claim the gilded fittings for <b>+1 Relic</b>."]
+        [31, "Father Clement's Table", `<span class='choice'>A:</span> Feast: <b>−1${WND}, +1${FOOD}</b> (<b>+1${MUD}</b>). <span class='choice'>B:</span> Give <b>1${COIN}</b>: <b>−1${SIN}</b> or mark <b>1${SPH}${O}</b>.`],
+        [32, "Roadside Hazard", `<span class='choice'>A:</span> Bet <b>1${COIN}</b>, roll 1d6: <b>4–6</b> win <b>+4${COIN}</b>; 1–3 lose 1${COIN}. <span class='choice'>B:</span> Decline dice: <b>+1${DRIED}</b>.`],
+        [33, "Steaming Kettle Stew", `<span class='choice'>A:</span> Eat at hearth: <b>+2${FOOD} &amp; −1${MUD}</b>. <span class='choice'>B:</span> Pack rations: <b>+1${DRIED} &amp; +1${TONIC}</b>.`],
+        [34, "Dropped Silver Pouch", `<span class='choice'>A:</span> Pocket hoard: <b>+4${COIN} &amp; +1${SIN}</b>. <span class='choice'>B:</span> Return to bailiff: <b>+2${COIN} &amp; +1${TONIC}</b>.`],
+        [35, "Warm Springs Hollow", `<span class='choice'>A:</span> Bathe: <b>−All${MUD} &amp; −1${WND}</b>. <span class='choice'>B:</span> Bottle spring water: <b>+1${TONIC} &amp; +1${HERB}</b>.`],
+        [36, "Peddler's Elixir Crate", `<span class='choice'>A:</span> Salvage unbroken vials: <b>+2${TONIC}</b>. <span class='choice'>B:</span> Claim gilded fittings: <b>+1${RELIC}</b>.`]
       ]
     },
     {
       title: "Deep Woods & Herbs", rng: "41 – 46",
       items: [
-        [41, "White Hart Sighting", "<span class='choice'>A:</span> 1d6−Craft≤2: <b>+1 Hide, +2 Fresh, +1 Tonic</b> (fail: +1 Fresh). <span class='choice'>B:</span> Watch silently: <b>1 Craft</b> circle."],
-        [42, "Apothecary's Meadow", "<span class='choice'>A:</span> Harvest <b>+3 Herbs</b> from the verge. <span class='choice'>B:</span> Brew on the spot: <b>+1 Tonic &amp; 1 Craft</b> circle."],
-        [43, "Hunter's Campfire", "<span class='choice'>A:</span> Rest by warm embers: heal <b>1 Wound &amp; +1 Dried</b>. <span class='choice'>B:</span> Search brush for <b>+1 Hide &amp; +1g</b>."],
-        [44, "Poacher's Drying Rack", "<span class='choice'>A:</span> Loot rack: <b>+1 Hide, +1 Dried, +1 Sin</b>. <span class='choice'>B:</span> Report snare line: <b>+2g &amp; +1 Tonic</b>."],
-        [45, "Charging Tusked Boar", "<span class='choice'>A:</span> 1d6+Combat≥5: <b>+2 Fresh &amp; +1 Hide</b> (fail: 1 Wound). <span class='choice'>B:</span> Climb an oak (<b>+1 Mud</b>), safe."],
-        [46, "Hermit's Mortar", "<span class='choice'>A:</span> Spend <b>1 Herb</b> to brew <b>+2 Tonics</b> at once. <span class='choice'>B:</span> Trade <b>1 Food</b> for <b>+2 Herbs &amp; +1g</b>."]
+        [41, "White Hart Sighting", `<span class='choice'>A:</span> 1d6−${CRF}≤2: <b>+1${HIDE}, +2${FOOD}, +1${TONIC}</b> (fail: +1${FOOD}). <span class='choice'>B:</span> Watch silently: <b>1${CRF}${O}</b>.`],
+        [42, "Apothecary's Meadow", `<span class='choice'>A:</span> Harvest <b>+3${HERB}</b> from the verge. <span class='choice'>B:</span> Brew on site: <b>+1${TONIC} &amp; 1${CRF}${O}</b>.`],
+        [43, "Hunter's Campfire", `<span class='choice'>A:</span> Rest by embers: <b>−1${WND} &amp; +1${DRIED}</b>. <span class='choice'>B:</span> Search brush: <b>+1${HIDE} &amp; +1${COIN}</b>.`],
+        [44, "Poacher's Drying Rack", `<span class='choice'>A:</span> Loot rack: <b>+1${HIDE}, +1${DRIED}, +1${SIN}</b>. <span class='choice'>B:</span> Report snare: <b>+2${COIN} &amp; +1${TONIC}</b>.`],
+        [45, "Charging Tusked Boar", `<span class='choice'>A:</span> 1d6+${CMB}≥5: <b>+2${FOOD} &amp; +1${HIDE}</b> (fail: +1${WND}). <span class='choice'>B:</span> Climb an oak (<b>+1${MUD}</b>), safe.`],
+        [46, "Hermit's Mortar", `<span class='choice'>A:</span> Spend <b>1${HERB}</b> to brew <b>+2${TONIC}</b>. <span class='choice'>B:</span> Trade <b>1${ANYF}</b> for <b>+2${HERB} &amp; +1${COIN}</b>.`]
       ]
     },
     {
       title: "Barons & Intrigue", rng: "51 – 56",
       items: [
-        [51, "Lord Otto's Archery", "<span class='choice'>A:</span> 1d6+Craft≥5: <b>+3g &amp; +1 Tonic</b> (fail: −1g). <span class='choice'>B:</span> Praise his shot: <b>1 Speech</b> circle &amp; <b>+1g</b>."],
-        [52, "Sir Albrecht's Courier", "<span class='choice'>A:</span> Ride pillion up to <b>2 free hexes</b> (no 2nd Fate). <span class='choice'>B:</span> Carry a sealed letter instead for <b>+3g</b>."],
-        [53, "Bailiff's Road Patrol", "<span class='choice'>A:</span> Pay <b>2g</b> to clear <b>1 Sin</b> (if 0 Sin: gain <b>+2g</b>). <span class='choice'>B:</span> Aid their watch: <b>+1 Tonic &amp; 1 Combat</b> circle."],
-        [54, "Runaway Packhorse", "<span class='choice'>A:</span> 1d6+Speech−Mud≥4: move <b>2 free hexes &amp; +1g</b> (fail: +1 Mud). <span class='choice'>B:</span> Loot saddlebag: <b>+1 Relic, +1 Sin</b>."],
-        [55, "Abbeyvale Almoner", "<span class='choice'>A:</span> Receive penance: clear <b>1 Sin</b> &amp; heal <b>1 Wound</b>. <span class='choice'>B:</span> Give <b>1g</b> alms: <b>+2 Tonics</b> &amp; clear <b>1 Mud</b>."],
-        [56, "Broken Wain Wheel", "<span class='choice'>A:</span> 1d6+Craft≥4: <b>+3g &amp; +1 Tonic</b> (fail: +1 Mud). <span class='choice'>B:</span> Help unload casks: <b>+1g &amp; +1 Dried</b>."]
+        [51, "Lord Otto's Archery", `<span class='choice'>A:</span> 1d6+${CRF}≥5: <b>+3${COIN} &amp; +1${TONIC}</b> (fail: −1${COIN}). <span class='choice'>B:</span> Praise shot: <b>1${SPH}${O} &amp; +1${COIN}</b>.`],
+        [52, "Sir Albrecht's Courier", `<span class='choice'>A:</span> Ride pillion up to <b>2 free ${HEX}</b> (no 2nd ${FATE}). <span class='choice'>B:</span> Carry letter: <b>+3${COIN}</b>.`],
+        [53, "Bailiff's Road Patrol", `<span class='choice'>A:</span> Pay <b>2${COIN}</b>: <b>−1${SIN}</b> (if 0${SIN}: <b>+2${COIN}</b>). <span class='choice'>B:</span> Aid watch: <b>+1${TONIC} &amp; 1${CMB}${O}</b>.`],
+        [54, "Runaway Packhorse", `<span class='choice'>A:</span> 1d6+${SPH}−${MUD}≥4: <b>2 free ${HEX} &amp; +1${COIN}</b> (fail: +1${MUD}). <span class='choice'>B:</span> Loot bag: <b>+1${RELIC}, +1${SIN}</b>.`],
+        [55, "Abbeyvale Almoner", `<span class='choice'>A:</span> Penance: <b>−1${SIN} &amp; −1${WND}</b>. <span class='choice'>B:</span> Give <b>1${COIN}</b> alms: <b>+2${TONIC} &amp; −1${MUD}</b>.`],
+        [56, "Broken Wain Wheel", `<span class='choice'>A:</span> 1d6+${CRF}≥4: <b>+3${COIN} &amp; +1${TONIC}</b> (fail: +1${MUD}). <span class='choice'>B:</span> Unload casks: <b>+1${COIN} &amp; +1${DRIED}</b>.`]
       ]
     },
     {
       title: "Ruins, Relics & War", rng: "61 – 66",
       items: [
-        [61, "Old Border Survivor", "<span class='choice'>A:</span> Take hidden coin (<b>+2g</b>) &amp; mark any <b>1 Grow</b> circle. <span class='choice'>B:</span> Accept her family remedy: <b>+2 Tonics</b>."],
-        [62, "Blackthorn Deserter", "<span class='choice'>A:</span> Pay <b>2g</b>: Blackthorn Keep is <b>6+</b> for you &amp; <b>+1 Tonic</b>. <span class='choice'>B:</span> Share <b>1 Food</b> for <b>+1 Relic</b>."],
-        [63, "Wayside Stone Shrine", "<span class='choice'>A:</span> Kneel in penance: clear <b>1 Sin &amp; all Mud</b>. <span class='choice'>B:</span> Offer a vow: <b>+1 Tonic</b> &amp; heal <b>1 Wound</b>."],
-        [64, "Wrecked Raider Cart", "<span class='choice'>A:</span> Salvage <b>+1 Relic</b> cleanly (no Sin). <span class='choice'>B:</span> Gather dry stores: <b>+2 Dried &amp; +2g</b>."],
-        [65, "Itinerant Grindstone", "<span class='choice'>A:</span> Hone edge: <b>1 Combat</b> circle (+1 Tonic if you own Sword). <span class='choice'>B:</span> Sell scrap iron for <b>+3g</b>."],
-        [66, "Baron's Proclamation", "<span class='choice'>A:</span> Claim frontier silver for <b>+3g &amp; +1 Tonic</b>. <span class='choice'>B:</span> Royal training: mark any <b>2 Grow</b> circles."]
+        [61, "Old Border Survivor", `<span class='choice'>A:</span> Take coin (<b>+2${COIN}</b>) &amp; mark any <b>1 Grow${O}</b>. <span class='choice'>B:</span> Family remedy: <b>+2${TONIC}</b>.`],
+        [62, "Blackthorn Deserter", `<span class='choice'>A:</span> Pay <b>2${COIN}</b>: ${KEEP} Keep is <b>5+</b> for you &amp; <b>+1${TONIC}</b>. <span class='choice'>B:</span> Share <b>1${ANYF}</b>: <b>+1${RELIC}</b>.`],
+        [63, "Wayside Stone Shrine", `<span class='choice'>A:</span> Kneel in penance: <b>−1${SIN} &amp; −All${MUD}</b>. <span class='choice'>B:</span> Offer vow: <b>+1${TONIC} &amp; −1${WND}</b>.`],
+        [64, "Wrecked Raider Cart", `<span class='choice'>A:</span> Salvage <b>+1${RELIC}</b> cleanly (0${SIN}). <span class='choice'>B:</span> Gather stores: <b>+2${DRIED} &amp; +2${COIN}</b>.`],
+        [65, "Itinerant Grindstone", `<span class='choice'>A:</span> Hone edge: <b>1${CMB}${O}</b> (+1${TONIC} if you own ${SWD}). <span class='choice'>B:</span> Sell scrap iron: <b>+3${COIN}</b>.`],
+        [66, "Baron's Proclamation", `<span class='choice'>A:</span> Claim silver: <b>+3${COIN} &amp; +1${TONIC}</b>. <span class='choice'>B:</span> Royal training: mark any <b>2 Grow${O}</b>.`]
       ]
     }
   ];
@@ -563,70 +645,77 @@
     {
       title: "Brigand Bounties", rng: "11 – 16",
       items: [
-        [11, "Creekside Highwaymen", "+2g", "Clear any <b>Bandit Camp</b> (Combat or Speech), then report back to any Town."],
-        [12, "The Captain's Signet", "+2g · +1 Tonic", "Clear any <b>5+ or 6+ Bandit Camp</b> (Combat or Speech) to claim the captain's signet."],
-        [13, "Southbank Scourge", "+3g", "Cross a wooden bridge and clear any <b>Bandit Camp south of the River Tarn</b>."],
-        [14, "Twin Encampments", "+2g · +1 Tonic", "Clear any <b>2 Bandit Camps</b> (by Combat or Speech parley) across the valley."],
-        [15, "Truce with the Outlaws", "+3g", "Disperse any <b>Bandit Camp using Speech</b> (parley instead of Combat) to spare local blood."],
-        [16, "Banner of Blackthorn", "+3g · +1 Tonic", "Conquer or sabotage <b>Blackthorn Keep (7+)</b> and topple the raiders' war banner."]
+        [11, "Creekside Highwaymen", `+2${COIN}`, `Cutthroats have been shaking down grain carts along the timber trails since dawn. Clear any <b>${CMB} Camp</b> (${CMB} or ${SPH}), then report back to any ${TOWN}.`],
+        [12, "The Captain's Signet", `+2${COIN} · +1${TONIC}`, `A scarred lieutenant wearing a stolen brass ring commands the valley's bolder raiders. Clear any <b>5+ or 6+ ${CMB} Camp</b> (${CMB} or ${SPH}) to recover his signet.`],
+        [13, "Southbank Scourge", `+3${COIN}`, `Raiders skulking across the Tarn have raided southern cottages under cover of mist. Cross a wooden bridge and clear any <b>${CMB} Camp south of the River Tarn</b>.`],
+        [14, "Twin Encampments", `+2${COIN} · +1${TONIC}`, `Two rival outlaw bands are carving up the barony's roads between them. Break their grip by clearing any <b>2 ${CMB} Camps</b> (by ${CMB} or ${SPH} parley).`],
+        [15, "Truce with the Outlaws", `+3${COIN}`, `The local reeve wants starving deserters dispersed without fresh graves in the churchyard. Disperse any <b>${CMB} Camp using ${SPH}</b> (parley instead of ${CMB}).`],
+        [16, "Banner of Blackthorn", `+3${COIN} · +1${TONIC}`, `The crimson pennant over Blackthorn's palisade mocks every honest bailiff in the shire. Conquer or sabotage <b>${KEEP} Blackthorn Keep (6+)</b> and topple its war banner.`]
       ]
     },
     {
       title: "Legendary Beasts", rng: "21 – 26",
       items: [
-        [21, "The Pale Stag", "+2g · +1 Tonic", "Score a <b>trophy Hunt</b> (Fate − Craft ≤ 2) in any Hunting Woods to track down the Pale Stag."],
-        [22, "Ironback Boar", "+2g", "Clear any <b>Hunting Woods</b> hex, then deliver <b>1 Hide</b> to any Town (normal sale coin too)."],
-        [23, "Fen Wolf Pack", "+3g", "Track wolves through a <b>Mud Marsh</b> (+1 Mud), then clear any <b>Hunting Woods</b> hex."],
-        [24, "Briarfield Pelt Order", "+3g · +1 Tonic", "Score a <b>trophy Hunt</b> (≤ 2) and deliver <b>1 Hide</b> to Briarfield Stables (normal sale coin too)."],
-        [25, "Winter Provisions", "+3g", "Dry <b>2 Fresh → 1 Dried Food</b>, then deliver <b>1 Dried Food</b> (cross off X) to any Town."],
-        [26, "Master Tracker", "+2g · +1 Tonic", "Hunt across two separate grounds by clearing any <b>2 Hunting Woods</b> hexes."]
+        [21, "The Pale Stag", `+2${COIN} · +1${TONIC}`, `Woodcutters whisper of a snow-white hart slipping silently between the northern pines. Score a <b>trophy ${DEER}</b> (${FATE}−${CRF}≤2) in any ${DEER} hex to bring it down.`],
+        [22, "Ironback Boar", `+2${COIN}`, `A bristle-backed tusker has been rooting up turnip fields and goring stray hounds. Clear any <b>${DEER}</b> hex, then deliver <b>1${HIDE}</b> to any ${TOWN} (normal sale ${COIN} too).`],
+        [23, "Fen Wolf Pack", `+3${COIN}`, `Gaunt grey wolves have been stalking sheepfolds from the wet reedbeds at dusk. Track them through a <b>${MUD} Marsh</b> (+1${MUD}), then clear any <b>${DEER}</b> hex.`],
+        [24, "Briarfield Pelt Order", `+3${COIN} · +1${TONIC}`, `The master saddler needs thick winter pelts to line cavalry blankets before the frost. Score a <b>trophy ${DEER}</b> (≤2) and deliver <b>1${HIDE}</b> to ${HORSE} Briarfield (sale ${COIN} too).`],
+        [25, "Winter Provisions", `+3${COIN}`, `The town granary is running lean and the garrison needs travel rations that keep. Dry <b>2${FOOD} → 1${DRIED}</b>, then deliver <b>1${DRIED}</b> (cross off X) to any ${TOWN}.`],
+        [26, "Master Tracker", `+2${COIN} · +1${TONIC}`, `Lord Otto seeks a keen-eyed woodsman who knows every game trail in the barony. Prove your craft by clearing any <b>2 ${DEER}</b> hexes across the valley.`]
       ]
     },
     {
       title: "Apothecary & Hearth", rng: "31 – 36",
       items: [
-        [31, "Abbey Plague Draught", "+3g · +1 Tonic", "Clear a <b>Herb Glade</b> and deliver <b>2 Herbs</b> (cross off X) to Abbeyvale's infirmary."],
-        [32, "Meadow Tincture", "+2g", "Score a <b>trophy Forage</b> (Fate − Craft ≤ 2) in a Herb Glade and brew <b>1 Tonic</b> (2 Herbs → 1 Tonic)."],
-        [33, "Bog-Moss Cure", "+3g", "Gather moss in a <b>Mud Marsh</b> (+1 Mud) and clear a <b>Herb Glade</b>, then visit any Town."],
-        [34, "Twin Harvest", "+2g · +1 Tonic", "Forage across the valley by clearing any <b>2 Herb Glades</b>."],
-        [35, "Alchemist's Order", "+4g", "Deliver <b>1 Tonic</b> (cross off X) to either <b>Greystone</b> or <b>Oakhaven</b>."],
-        [36, "Woodland Survey", "+2g · +1 Tonic", "Chart the wilds by clearing <b>1 Herb Glade</b> and <b>1 Hunting Woods</b> hex."]
+        [31, "Abbey Plague Draught", `+3${COIN} · +1${TONIC}`, `Fever has struck a hamlet on the riverbank and the monks' mortar shelves are bare. Clear a <b>${HERB} Glade</b> and deliver <b>2${HERB}</b> (cross off X) to Abbeyvale ${TOWN}.`],
+        [32, "Meadow Tincture", `+2${COIN}`, `The town barber-surgeon requires fresh-cut yarrow steeped before its morning dew dries. Score a <b>trophy ${HERB}</b> (${FATE}−${CRF}≤2) and brew <b>1${TONIC}</b> (2${HERB}→1${TONIC}).`],
+        [33, "Bog-Moss Cure", `+3${COIN}`, `Old midwives swear marsh sphagnum and wild sage draw rot from a sword cut. Cross a <b>${MUD} Marsh</b> (+1${MUD}), clear a <b>${HERB} Glade</b>, then visit any ${TOWN}.`],
+        [34, "Twin Harvest", `+2${COIN} · +1${TONIC}`, `Drought withered the walled kitchen gardens, leaving herbalists scouring the wild meadows. Replenish the valley's stores by clearing any <b>2 ${HERB} Glades</b>.`],
+        [35, "Alchemist's Order", `+4${COIN}`, `A visiting clerk urgently needs a sealed vial of distilled cordial before riding east. Deliver <b>1${TONIC}</b> (cross off X) to <b>Greystone or Oakhaven</b> (a different ${TOWN}).`],
+        [36, "Woodland Survey", `+2${COIN} · +1${TONIC}`, `The forester's ledger is out of date after last season's storms felled half the timber. Chart the wilds by clearing <b>1 ${HERB} Glade</b> and <b>1 ${DEER}</b> hex.`]
       ]
     },
     {
       title: "Lost Relics & Heirlooms", rng: "41 – 46",
       items: [
-        [41, "The Bailiff's Coffer", "+2g · +1 Tonic", "Unlock any <b>Locked Chest cleanly</b> (Fate + Craft ≥ 5) without taking Sin."],
-        [42, "Stolen Abbey Chalice", "+3g", "Recover <b>1 Relic</b> (from a Chest or Camp) and sell or bring it to <b>Abbeyvale</b> (+3g bonus)."],
-        [43, "Sunken Strongbox", "+3g", "Cross a wooden bridge and open any <b>Locked Chest</b> on the opposite bank of the Tarn."],
-        [44, "Gilded Psalter", "+2g · +1 Tonic", "Open any <b>Locked Chest</b>, then end a turn in any Town with <b>0 active Sin</b>."],
-        [45, "Reliquary Recovery", "+3g · +1 Tonic", "Recover plunder by clearing <b>1 Locked Chest</b> and <b>1 Bandit Camp</b>."],
-        [46, "Antiquary's Pair", "+2g · +1 Tonic", "Explore two frontier ruins by opening any <b>2 Locked Chests</b>."]
+        [41, "The Bailiff's Coffer", `+2${COIN} · +1${TONIC}`, `A rusted strongbox was hidden among old stone walls during the border skirmishes. Unlock any <b>${CHEST} cleanly</b> (${FATE}+${CRF}≥5) without taking ${SIN}.`],
+        [42, "Stolen Abbey Chalice", `+3${COIN}`, `Sacristans mourn a gilded chalice pilfered from the cloister during last autumn's raid. Recover <b>1${RELIC}</b> (from ${CHEST} or ${CMB}) and bring it to <b>Abbeyvale</b> (+3${COIN}).`],
+        [43, "Sunken Strongbox", `+3${COIN}`, `Fishermen spotted ironbound planks wedged beneath old ruins across the far riverbank. Cross a wooden bridge and open any <b>${CHEST}</b> on the opposite bank.`],
+        [44, "Gilded Psalter", `+2${COIN} · +1${TONIC}`, `An illuminated prayer book lies lost in the hills, and the dean demands honest hands. Open any <b>${CHEST}</b>, then end a turn in any ${TOWN} with <b>0 active ${SIN}</b>.`],
+        [45, "Reliquary Recovery", `+3${COIN} · +1${TONIC}`, `Raiders split a merchant family's heirlooms between a hidden ruin and their camp. Recover the hoard by clearing <b>1 ${CHEST}</b> and <b>1 ${CMB} Camp</b>.`],
+        [46, "Antiquary's Pair", `+2${COIN} · +1${TONIC}`, `A scholar from the capital pays handsomely for artifacts unearthed from forgotten barrows. Explore two frontier ruins by opening any <b>2 ${CHEST}</b> hexes.`]
       ]
     },
     {
       title: "Royal Writs & Envoys", rng: "51 – 56",
       items: [
-        [51, "Sealed Charter", "+3g", "Travel to another Town <b>at least 4 hexes away</b> and pass a <b>5+ Speech</b> check (Fate + Speech)."],
-        [52, "Spotless Audience", "+3g · +1 Tonic", "End in <b>Greystone or Aldenford</b> (whichever is farther) with <b>0 Mud &amp; 0 Sin</b> and pass <b>5+ Speech</b>."],
-        [53, "Three-Town Circuit", "+2g · +1 Tonic", "Deliver writs by ending turns in <b>2 other Towns</b> different from where you took this Quest."],
-        [54, "Remount Commission", "+3g", "Ride to <b>Briarfield Stables</b> to inspect mounts, then return to any Market Town."],
-        [55, "Bailiff's Tax Audit", "+2g · +1 Tonic", "Pass a <b>5+ Speech</b> check in any other Town while holding at least <b>5g</b> unspent."],
-        [56, "Abbey Envoy", "+3g", "End in <b>Abbeyvale</b> (or <b>Oakhaven</b> if started at Abbeyvale) with <b>0 Sin</b> and pass <b>5+ Speech</b>."]
+        [51, "Sealed Charter", `+3${COIN}`, `A wax-sealed tax writ must be read aloud before a distant town council without delay. Travel to another ${TOWN} <b>at least 4 ${HEX} away</b> and pass <b>${FATE}+${SPH}≥5</b>.`],
+        [52, "Spotless Audience", `+3${COIN} · +1${TONIC}`, `The aldermen refuse to hear any petitioner arriving mud-spattered or stained by scandal. End in <b>Greystone or Aldenford</b> (farther) with <b>0${MUD} &amp; 0${SIN}</b> and pass <b>5+${SPH}</b>.`],
+        [53, "Three-Town Circuit", `+2${COIN} · +1${TONIC}`, `The shire clerk needs royal market decrees posted on every square before week's end. Deliver writs by ending turns in <b>2 other ${TOWN}</b> different from acceptance.`],
+        [54, "Remount Commission", `+3${COIN}`, `The bailiff suspects the stables are holding back sound geldings from the militia levy. Ride to <b>${HORSE} Briarfield</b> to inspect mounts, then report to any ${TOWN}.`],
+        [55, "Bailiff's Tax Audit", `+2${COIN} · +1${TONIC}`, `Town stewards only open their ledger books to envoys backed by visible frontier silver. Pass <b>${FATE}+${SPH}≥5</b> in any other ${TOWN} while holding at least <b>5${COIN}</b>.`],
+        [56, "Abbey Envoy", `+3${COIN}`, `Brother Thomas requests a clean-handed messenger to settle a tithe dispute over wine. End in <b>Abbeyvale</b> (or <b>Oakhaven</b> if here) with <b>0${SIN}</b> and pass <b>5+${SPH}</b>.`]
       ]
     },
     {
       title: "Frontier Patrols & Trials", rng: "61 – 66",
       items: [
-        [61, "Bridge Warden", "+2g · +1 Tonic", "Inspect the valley crossings by crossing at least <b>2 different wooden bridges</b>."],
-        [62, "Highroad Watch", "+3g · +1 Tonic", "Patrol open trails by triggering and resolving <b>2 Frontier Road Events</b> (Empty hex, Fate 4–6)."],
-        [63, "Pilgrim Escort", "+3g", "Travel from this Town to <b>Abbeyvale</b> (or <b>Greystone</b> if here) without suffering a <b>Wound</b>."],
-        [64, "Frontier Courier", "+2g · +1 Tonic", "End turns in <b>2 different Towns</b> while carrying at least <b>1 Dried Food</b> each time."],
-        [65, "Mire Reconnaissance", "+3g · +1 Tonic", "Cross <b>2 Mud Marshes</b>, then wash completely clean (<b>0 Mud</b>) at any Town Bathhouse."],
-        [66, "Warden's Outfitting", "+3g", "Own any <b>2 Gear items</b> and end a turn in a Town different from where you accepted this Quest."]
+        [61, "Bridge Warden", `+2${COIN} · +1${TONIC}`, `Spring floodwaters have loosened pilings along the Tarn's timber crossings. Inspect the valley's planks by crossing at least <b>2 different wooden bridges</b>.`],
+        [62, "Highroad Watch", `+3${COIN} · +1${TONIC}`, `Travelers complain the open country lanes have gone unpatrolled since last month's thaw. Ride the back roads by resolving <b>2 Road Events</b> (empty ${HEX}/${MUD}, ${FATE} 4–6).`],
+        [63, "Pilgrim Escort", `+3${COIN}`, `A frail penitent begs safe passage along the valley road without a scratch or ambush. Travel from this ${TOWN} to <b>Abbeyvale</b> (or <b>Greystone</b> if here) taking <b>0${WND}</b>.`],
+        [64, "Frontier Courier", `+2${COIN} · +1${TONIC}`, `Despatch riders must travel self-reliant with dry salt-meat packed in their saddlebags. End turns in <b>2 different ${TOWN}</b> while carrying at least <b>1${DRIED}</b> each time.`],
+        [65, "Mire Reconnaissance", `+3${COIN} · +1${TONIC}`, `Scouts must chart passable tracks through the boggy lowlands before baggage wagons bog down. Cross <b>2 ${MUD} Marshes</b>, then wash clean (<b>0${MUD}</b>) at any ${TOWN} ${BATH}.`],
+        [66, "Warden's Outfitting", `+3${COIN}`, `The captain of the watch only grants charters to wayfarers equipped for the frontier. Own any <b>2 Gear</b> (${GEAR}) and end a turn in a different ${TOWN}.`]
       ]
     }
   ];
+
+  // Keep every number+icon and icon+circle unit unbroken across line wraps
+  function glueIcons(html) {
+    return html
+      .replace(/((?:[+\-−]?\d+|All|Grow)\s*(?:<svg class="ico"[^>]*><use href="[^"]*"\/><\/svg>(?:\/<svg class="ico"[^>]*><use href="[^"]*"\/><\/svg>)?)(?:<span class="m-circ"><\/span>)?)/g, '<span class="nw">$1</span>')
+      .replace(/(Grow)(<span class="m-circ"><\/span>)/g, '<span class="nw">$1$2</span>');
+  }
 
   function renderEvents() {
     const container = document.getElementById("events-grid");
@@ -646,7 +735,7 @@
           </div>
           <div class="ev-body">
             <div class="ev-title">${title}</div>
-            <div class="ev-desc">${desc}</div>
+            <div class="ev-desc">${glueIcons(desc)}</div>
           </div>`;
         list.appendChild(row);
       }
@@ -676,7 +765,7 @@
               <div class="ev-title">${title}</div>
               <span class="q-rew">${reward}</span>
             </div>
-            <div class="ev-desc">${desc}</div>
+            <div class="ev-desc">${glueIcons(desc)}</div>
           </div>`;
         list.appendChild(row);
       }

@@ -43,7 +43,7 @@
   .print-page {
     width: 816px;
     height: 1056px;
-    padding: 32px 48px 28px 48px;
+    padding: 28px 48px 26px 48px;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -77,9 +77,9 @@
     border: 2px solid var(--border);
     border-radius: 5px;
     background: linear-gradient(180deg, var(--parchment) 0%, #ffffff 100%);
-    padding: 10px 22px 12px 22px;
+    padding: 8px 22px 10px 22px;
     text-align: center;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     position: relative;
   }
   .cover-banner::after {
@@ -152,9 +152,9 @@
     border: 1.2px solid var(--border-light);
     border-left: 4px solid var(--crimson);
     border-radius: 4px;
-    padding: 8px 13px;
-    margin: 8px 0 10px 0;
-    font-size: 12.9px;
+    padding: 6.5px 12px;
+    margin: 6px 0 8px 0;
+    font-size: 12.8px;
   }
   .callout.gold { background: var(--gold-bg); border-left-color: var(--gold); }
   .callout.forest { background: var(--forest-bg); border-left-color: var(--forest); }
@@ -239,14 +239,14 @@
   <p>In <em>Roads of the March</em>, you are a frontier exile arriving in the River Tarn Valley in the year 1412 with a satchel of provisions and two vials of herbal tonic. Rather than adding up victory points at the end of the game, players race to be the first to complete <strong>any 3 of 5 Deeds</strong>—such as conquering Blackthorn Keep, completing a Frontier Town Quest for a Royal Charter, mastering the Grow grid, assembling a full armory of gear, or proving themselves across the wilderness. All players act simultaneously using the same shared dice each turn, and the game ends as soon as a player finishes their third Deed with zero active Sin (or after Day 5 Evening).</p>
 
   <h2>2. Setup, Starting Origins &amp; Marking Notation</h2>
-  <p>Place the shared double-sided <strong>d66 Reference Sheet</strong> (Side A: <strong>Frontier Road Events</strong>; Side B: <strong>Frontier Town Quests</strong>) and <strong>three standard six-sided dice</strong> in the center of the table. Give each player one <strong>Roads of the March</strong> map sheet and a pen or pencil. Every player begins with <strong>1 Groat (1g)</strong>, <strong>1 Fresh Food</strong>, and <strong>2 Tonics</strong> (pre-drawn solid), then chooses (or drafts) one of the four <strong>Origins</strong> along the top bar—setting their starting Town and starting bonus: <strong>Smith</strong> (Aldenford: mark Combat 1, +1 Dried Food), <strong>Clerk</strong> (Greystone: mark Speech 1, +1g), <strong>Forester</strong> (Oakhaven: mark Craft 1, +2g), or <strong>Herbalist</strong> (Abbeyvale: trace any circle 1 in Grow, +3 Herbs).</p>
+  <p>Place the shared double-sided <strong>d66 Reference Sheet</strong> (Side A: <strong>Frontier Road Events</strong>; Side B: <strong>Frontier Town Quests</strong>) and <strong>three standard six-sided dice</strong> in the center of the table. Give each player one <strong>Roads of the March</strong> map sheet and a pen or pencil. Every player begins with <strong>1 Groat (1g)</strong>, <strong>1 Fresh Food</strong>, and <strong>2 Tonics</strong> (pre-drawn solid), then chooses (or drafts) one of the four <strong>Origins</strong> along the top bar—setting their starting Town and starting bonus: <strong>Smith</strong> (Aldenford: mark Combat 1, +1 Dried Food, +2g, +1 Tonic), <strong>Clerk</strong> (Greystone: mark Speech 1, +2g), <strong>Forester</strong> (Oakhaven: mark Craft 1, +1g), or <strong>Herbalist</strong> (Abbeyvale: trace any circle 1 in Grow, +2 Herbs).</p>
 
   <div class="callout gold">
     <div class="callout-title">Dashed, Solid, and Crossed Circles (No Erasing Required)</div>
     <ul style="margin-bottom:0;">
       <li><strong>Gaining or Suffering:</strong> Supplies (Groats, Fresh Food, Dried Food, Hides, Herbs, Relics, Tonics) and Status tracks (Mud, Wounds, Sin) are printed as <strong>dashed circles</strong>. Whenever you gain an item or suffer a condition, trace around the next dashed circle with a <strong>solid outline</strong>.</li>
       <li><strong>Spending, Selling, Spoiling, or Clearing:</strong> Whenever you spend, sell, lose spoiled food, or clear a condition, draw an <strong>X</strong> inside one of your solid circles. Your active total is always the count of solid, uncrossed circles remaining.</li>
-      <li><strong>Active Caps and Permanent Circles:</strong> Generous dashed circles are printed on every track so you will not run out across five days. However, <strong>Mud</strong> and <strong>Sin</strong> are each capped at <strong>4 active</strong> uncrossed solid circles at any time (ignore further gains while 4 are active). Trace dashed circles solid on the Origin, Days, Grow, Gear, and Deeds tracks to mark them chosen, owned, or completed permanently.</li>
+      <li><strong>Active Caps and Permanent Circles:</strong> Generous dashed circles are printed on every track so you will not run out across five days. However, <strong>Mud</strong> and <strong>Sin</strong> are each capped at <strong>4 active</strong> uncrossed solid circles at any time (ignore further Mud while 4 are active; any Sin gained while already at 4 active Sin deals <strong>+1 Wound</strong> instead). Trace dashed circles solid on the Origin, Days, Grow, Gear, and Deeds tracks to mark them chosen, owned, or completed permanently.</li>
     </ul>
   </div>
 
@@ -255,8 +255,8 @@
 
   <p>Every turn unfolds in <strong>two distinct phases</strong> so that players must commit to their destination before learning what Fate brings:</p>
   <ol style="margin-bottom:0;">
-    <li><strong>Phase 1 — Roll Two Dice (MOVE &amp; GROW):</strong> One player rolls <strong>two dice</strong>. Every player simultaneously assigns one die to <strong>MOVE</strong> across the map and the other die to <strong>GROW</strong> by tracing a matching numbered circle solid in their Grow grid. Every player finishes both moving and growing before the third die is rolled.</li>
-    <li><strong>Phase 2 — Roll the Third Die (THE FATE DIE):</strong> Once all players have committed their positions and Grow marks, roll the <strong>third die</strong>. This shared value is the <strong>Fate die</strong>. Every player immediately resolves the hex where their route ended using that Fate die.</li>
+    <li><strong>Phase 1 — Roll Three Dice (DIRECTION, DISTANCE &amp; GROW):</strong> One player rolls <strong>three dice</strong>. Every player simultaneously assigns one die to <strong>Direction (1–6)</strong>, one die to <strong>Distance (1–6)</strong>, and the third die to <strong>Grow (1–6)</strong>. Every player completes both their straight-line move and their Grow mark before Fate is rolled.</li>
+    <li><strong>Phase 2 — Re-Roll One Die (THE FATE DIE):</strong> Once all players have committed their positions and Grow marks, pick up and re-roll <strong>one die</strong>. This shared value is the <strong>Fate die</strong>. Every player immediately resolves the hex where their movement ended using that Fate die.</li>
   </ol>
 
   <div class="page-footer">
@@ -272,14 +272,13 @@
     <span>Movement, Grow Grid &amp; Tonics</span>
   </div>
 
-  <h2>4. Movement (MOVE Die)</h2>
-  <p>The die you assign to <strong>MOVE</strong> in Phase 1 determines the maximum number of hexes you may travel this turn:</p>
+  <h2>4. Straight-Line Movement (DIRECTION &amp; DISTANCE Dice)</h2>
+  <p>In Phase 1, you assign one die to <strong>Direction</strong> and one die to <strong>Distance</strong>, then draw a <strong>straight line</strong> across the hex grid matching the six-sided compass printed in the lower-left corner of the map:</p>
   <ul>
-    <li><strong>1 or 2:</strong> Move up to 1 hex. &nbsp;·&nbsp; <strong>3 or 4:</strong> Move up to 2 hexes. &nbsp;·&nbsp; <strong>5 or 6:</strong> Move up to 3 hexes.</li>
-    <li><strong>Movement Bonuses:</strong> Add +1 maximum hex if you own the <strong>Courser</strong>, and another +1 maximum hex if you have completed <strong>Column 6</strong> of your Grow grid. You may always move fewer hexes than your maximum, or 0 hexes to remain in place.</li>
-    <li><strong>Continuous Trail &amp; River Tarn:</strong> Trace a continuous line across shared hex edges. You may not cross the blue <strong>River Tarn</strong> except over one of the <strong>three wooden bridges</strong> (crossing a bridge costs no extra movement).</li>
-    <li><strong>Muddy Marshes (Droplet):</strong> Each time your path enters a Mud hex (even while passing through or revisiting), immediately trace 1 <strong>Mud</strong> circle solid on your Status track (up to 4 active).</li>
-    <li><strong>Revisiting Hexes:</strong> You may pass back through visited hexes. Any Bandit Camp, Hunting Woods, Herb Glade, Locked Chest, Stronghold, or Town Quest you have already crossed off cannot be triggered again. Towns and Briarfield Stables may always be revisited for their Market and Services.</li>
+    <li><strong>Direction Die (1–6) &amp; Daily Wayfinding:</strong> <strong>1</strong> = Top-Right (NE) · <strong>2</strong> = Right (E) · <strong>3</strong> = Bottom-Right (SE) · <strong>4</strong> = Bottom-Left (SW) · <strong>5</strong> = Left (W) · <strong>6</strong> = Top-Left (NW). <strong>Once per Day</strong>, you may freely shift your Direction die by <strong>+1 or −1</strong> (cross off that Day's circle <strong>1–5</strong> beside <em>±1 Dir/Day</em> on the map header). Tonics can also shift Direction, and all ±1 shifts wrap seamlessly between <strong>1 and 6</strong>.</li>
+    <li><strong>Distance Die (Up To):</strong> Move <strong>up to</strong> 1, 2, or 3 hexes in that straight line—<strong>1 or 4</strong> = up to 1 hex; <strong>2 or 5</strong> = up to 2 hexes; <strong>3 or 6</strong> = up to 3 hexes (or 0 hexes to stay put). If you own the <strong>Courser</strong>, whenever your Distance die is 4, 5, or 6 you may move <strong>up to 4, 5, or 6 hexes</strong> along that straight line.</li>
+    <li><strong>Bridges, Fording the River Tarn &amp; Map Edge:</strong> Crossing one of the <strong>three wooden bridges</strong> along your straight line costs <strong>0 Mud</strong> and lets you continue moving. You may also <strong>ford</strong> any unbridged edge of the River Tarn: step onto the opposite bank, immediately trace <strong>+1 Mud</strong> solid, and <strong>stop your movement</strong> on that hex. Reaching the outer edge of the map also stops your movement early.</li>
+    <li><strong>Muddy Marshes &amp; Revisiting Hexes:</strong> Each time your path enters a Mud hex (even while passing through), trace 1 <strong>Mud</strong> circle solid (up to 4 active). Already crossed-off wilds sites cannot be triggered again (they act as open road hexes); Towns and Briarfield Stables may always be revisited for Trade and Services.</li>
   </ul>
 
   <h2>5. The Grow Grid (GROW Die)</h2>
@@ -292,18 +291,18 @@
     </div>
     <div class="info-card">
       <h3>Column Completions (Permanent Perks)</h3>
-      <p style="margin-bottom:0;">Completing all three circles in a vertical column (Combat, Speech, and Craft of the same number) permanently unlocks its printed bonus and counts toward the <strong>Master</strong> Deed: <strong>Col 1:</strong> +1 Combat; <strong>Col 2:</strong> +1 Speech; <strong>Col 3:</strong> +1 Craft; <strong>Col 4:</strong> gain +2 Tonics immediately; <strong>Col 5:</strong> +1g extra per item sold in Towns; <strong>Col 6:</strong> +1 max hex Move.</p>
+      <p style="margin-bottom:0;">Completing all three circles in a vertical column (Combat, Speech, and Craft of the same number) permanently unlocks its printed bonus and counts toward the <strong>Master</strong> Deed: <strong>Col 1:</strong> +1 Combat; <strong>Col 2:</strong> +1 Speech; <strong>Col 3:</strong> +1 Craft; <strong>Col 4:</strong> gain +2 Tonics immediately; <strong>Col 5:</strong> +1g extra per item sold in Towns; <strong>Col 6:</strong> permanent −1g on purchases costing 2g or more (min 1g; stacks with Haggle).</p>
     </div>
   </div>
 
   <h2>6. Tonics (±1 Dice-Altering Resource) &amp; Gear</h2>
   <div class="callout forest">
     <div class="callout-title">Using, Brewing, Buying, and Finding Tonics</div>
-    <p style="margin-bottom:4px;">At any moment during your turn, you may cross off (<strong>X</strong>) <strong>1 active Tonic</strong> to adjust your <strong>Move</strong>, <strong>Grow</strong>, <strong>Fate</strong>, or <strong>Event skill-check</strong> die by <strong>+1 or −1</strong> (within 1 to 6) for yourself only. Tonics may not alter d66 Event or Quest lookup rolls themselves. You may spend multiple Tonics on the same die.</p>
+    <p style="margin-bottom:4px;">At any moment during your turn, you may cross off (<strong>X</strong>) <strong>1 active Tonic</strong> to adjust your <strong>Direction</strong> (wraps 1 ↔ 6), <strong>Distance</strong>, <strong>Grow</strong>, <strong>Fate</strong>, or <strong>Event skill-check</strong> die by <strong>+1 or −1</strong> for yourself only. Tonics may not alter d66 Event or Quest lookup rolls themselves. You may spend multiple Tonics on the same die.</p>
     <p style="margin-bottom:0;">You start with <strong>2 Tonics</strong> and may acquire more in four ways: <strong>brew</strong> 2 active Herbs into 1 Tonic at any time; <strong>purchase</strong> Tonics in Towns or Briarfield for <strong>2g</strong> each (or <strong>1g</strong> at Abbeyvale's apothecary); complete <strong>Column 4</strong> of your Grow grid (+2 Tonics) or claim a First-to-Claim Deed bounty (+1 Tonic); or find them in <strong>Road Events</strong>.</p>
   </div>
 
-  <p style="margin-bottom:0;"><strong>Gear Effects (4g Each — Sold Only at Its Listed Settlement):</strong> The <strong>Sword</strong> (Aldenford) grants +1 to all Combat checks. <strong>Armor</strong> (Greystone) ignores 1 Wound per Day from Combat or Road Events (not starvation; cross off the matching Day circle 1–5 beside Armor when used). The <strong>Fine Tunic</strong> (Oakhaven) grants +1 to Speech checks while you have 0 active Mud. The <strong>Courser</strong> (Briarfield Stables only) adds +1 maximum hex to every Move. Owning all four items completes the <strong>Armory</strong> Deed.</p>
+  <p style="margin-bottom:0;"><strong>Gear Effects (5g Each — Sold Only at Its Listed Settlement):</strong> The <strong>Sword</strong> (Aldenford) grants +1 to all Combat checks. <strong>Armor</strong> (Greystone) ignores 1 Wound per Day from Combat or Road Events (not starvation; cross off the matching Day circle 1–5 beside Armor when used). The <strong>Fine Tunic</strong> (Oakhaven) grants +1 to Speech checks while you have 0 active Mud. The <strong>Courser</strong> (Briarfield Stables only) lets a <strong>4, 5, or 6</strong> on your Distance die move you <strong>up to 4, 5, or 6 hexes</strong> along your straight-line ray instead of subtracting 3. Owning all four items completes the <strong>Armory</strong> Deed.</p>
 
   <div class="page-footer">
     <span>Roads of the March — The Frontier Barony (1412)</span>
@@ -319,7 +318,7 @@
   </div>
 
   <h2>7. Resolving Your Destination Hex (FATE Die)</h2>
-  <p>In Phase 2, roll the third die (the <strong>Fate die</strong>). Some sites reward <strong>low Fate</strong> values (quiet stalking and careful foraging), while empty hexes (<strong>4–6</strong>), combat, quests, and chests reward <strong>high Fate</strong> values. You may spend Tonics (±1) to nudge the Fate die before resolving your hex.</p>
+  <p>In Phase 2, re-roll one die (the <strong>Fate die</strong>). Some sites reward <strong>low Fate</strong> values (quiet stalking and careful foraging), while empty hexes (<strong>4–6</strong>), combat, quests, and chests reward <strong>high Fate</strong> values. You may spend Tonics (±1) to nudge the Fate die before resolving your hex.</p>
 
   <div class="sub-grid">
     <div class="info-card">
@@ -334,8 +333,8 @@
 
   <div class="sub-grid">
     <div class="info-card">
-      <h3>Empty Hexes &amp; Mud Hexes (Fate 4–6)</h3>
-      <p style="margin-bottom:0;">If you end your movement on any hex with <strong>no site icon</strong> (an open meadow or mud-only hex) and the Fate die shows <strong>4, 5, or 6</strong> (after optional Tonics), roll <strong>d66</strong> on Side A (<strong>Frontier Road Events</strong>) of the shared reference sheet and choose one option. On 1–3, the road is quiet.</p>
+      <h3>Open, Mud &amp; Cleared Hexes (4–6 Event · 1–3 Forage)</h3>
+      <p style="margin-bottom:0;">If you end your movement on an open meadow, Mud-only hex, or already crossed-off site: on Fate <strong>4, 5, or 6</strong> (after optional Tonics), roll <strong>d66</strong> on Side A (<strong>Frontier Road Events</strong>) and choose one option. On Fate <strong>1, 2, or 3</strong>, forage along the verge for your choice of <strong>+1 Herb</strong> or <strong>+1 Fresh Food</strong>.</p>
     </div>
     <div class="info-card">
       <h3>Locked Chests (High Fate 5+)</h3>
@@ -349,16 +348,16 @@
       <p style="margin-bottom:0;">Resolve a Bandit Camp using either <strong>Fate + Combat + Sword</strong> (fight) or <strong>Fate + Speech + Tunic (if 0 Mud) − active Mud − active Sin</strong> (parley). On success, cross off the hex and take its loot (2g on 4+; 1 Relic on 5+; 1 Relic and 2g on 6+). Counts toward <strong>Conqueror</strong>. On failure, leave it uncrossed and suffer 1 Wound.</p>
     </div>
     <div class="info-card">
-      <h3>Blackthorn Keep (Stronghold — 7+)</h3>
-      <p style="margin-bottom:0;">Resolve Blackthorn Keep using either <strong>Fate + Combat + Sword</strong> (direct assault) or <strong>Fate + Craft</strong> (stealth sabotage). If your total is <strong>7 or higher</strong>, cross off Blackthorn Keep (required for the <strong>Conqueror</strong> Deed). Otherwise, leave it uncrossed and suffer 1 Wound.</p>
+      <h3>Blackthorn Keep (Stronghold — 6+)</h3>
+      <p style="margin-bottom:0;">Resolve Blackthorn Keep using either <strong>Fate + Combat + Sword</strong> (direct assault) or <strong>Fate + Craft</strong> (stealth sabotage). If your total is <strong>6 or higher</strong>, cross off Blackthorn Keep and claim <strong>+3g and +1 Tonic</strong> in spoils (required for the <strong>Conqueror</strong> Deed). Otherwise, leave it uncrossed and suffer 1 Wound.</p>
     </div>
   </div>
 
   <h3>Market Towns (Aldenford, Greystone, Oakhaven, Abbeyvale) &amp; Briarfield</h3>
   <p>Whenever you end your turn in a Town, you may perform <strong>both</strong> steps below (and you may visit the Bathhouse before Haggling if you wish to clear Mud first):</p>
   <ol style="margin-bottom:0;">
-    <li><strong>Haggle, Trade &amp; Steal Gear:</strong> Check <strong>Fate + Speech + Tunic (if 0 Mud) − active Mud − active Sin</strong>. If <strong>5 or higher</strong>, all purchases costing 2g or more are <strong>−1g</strong> this visit (Gear <strong>3g</strong>, standard Tonics <strong>1g</strong>, Indulgences <strong>1g</strong>; minimum 1g). Sell goods (Herbs <strong>1g</strong>, Hides <strong>3g</strong>, Relics <strong>5g</strong>; +1g each with Col 5); buy this Town's signature Gear (<strong>4g</strong> base: Sword in Aldenford, Armor in Greystone, Tunic in Oakhaven)—or, if you have <strong>≤ 3 active Sin</strong>, attempt to <strong>steal</strong> it with <strong>Fate + Craft ≥ 5</strong> (success: take the Gear and trace <strong>+1 Sin</strong>; failure: suffer <strong>+1 Wound and +1 Sin</strong>, no Gear); buy Dried Food (1g) or Tonics (<strong>2g</strong>, or <strong>1g</strong> in Abbeyvale); visit the Bathhouse (1g clears all Mud &amp; heals 1 Wound); or buy an Indulgence in <strong>Abbeyvale</strong> (2g base per Sin). At <strong>Briarfield Stables</strong>, Haggle (5+), sell goods, and buy (or steal via Craft 5+) the <strong>Courser</strong> (4g base), Dried Food (1g), or Tonics (2g base).</li>
-    <li><strong>Town Quest Board (d66 — Towns Only):</strong> Roll <strong>d66</strong> on Side B (<strong>Frontier Town Quests</strong>) of the shared sheet to see this Town's posted Quest. You may hold <strong>1 active Quest</strong> at a time (write its <strong>#</strong> on your <strong>Charter</strong> line, or replace an unfinished Quest). Only progress made <em>after</em> accepting counts. Once fulfilled, turn the Quest in at any <strong>Town</strong> (immediately if it ends in a Town) to claim its printed reward and complete the <strong>Charter</strong> Deed (you may take further Quests later for their rewards).</li>
+    <li><strong>Haggle, Trade &amp; Steal Gear:</strong> Check <strong>Fate + Speech + Tunic (if 0 Mud) − active Mud − active Sin</strong>. If <strong>5 or higher</strong>, all purchases costing 2g or more are <strong>−1g</strong> this visit (stacks with Column 6's permanent −1g discount; minimum 1g). Sell goods (Herbs <strong>1g</strong>, Hides <strong>3g</strong>, Relics <strong>5g</strong>; +1g each with Col 5); buy this Town's signature Gear (<strong>5g</strong> base: Sword in Aldenford, Armor in Greystone, Fine Tunic in Oakhaven)—or attempt to <strong>steal</strong> it with <strong>Fate + Craft ≥ 5</strong> (success: take the Gear and trace <strong>+1 Sin</strong>; failure: suffer <strong>+1 Wound and +1 Sin</strong>, no Gear); buy Dried Food (1g) or Tonics (<strong>2g</strong>, or <strong>1g</strong> in Abbeyvale); visit the Bathhouse (1g clears all Mud &amp; heals 1 Wound); or buy Indulgences in <strong>Abbeyvale</strong> (2g base per Sin, <strong>max 2 cleared per visit</strong>). At <strong>Briarfield Stables</strong>, Haggle (5+), sell goods, and buy (or steal via Craft 5+) the <strong>Courser</strong> (5g base), Dried Food (1g), or Tonics (2g base).</li>
+    <li><strong>Town Quest Board (d66 — Entering Towns Only):</strong> Whenever you <strong>enter a Town from another hex</strong> (not by staying put with 0 movement), roll <strong>d66</strong> on Side B (<strong>Frontier Town Quests</strong>) of the shared sheet to see this Town's posted Quest. You may hold <strong>1 active Quest</strong> at a time (write its <strong>#</strong> on your <strong>Charter</strong> line, or replace an unfinished Quest). Only progress made <em>after</em> accepting counts. Once fulfilled, turn the Quest in at any <strong>Town</strong> (delivery Quests must be turned in at a <strong>different Town</strong> from where you accepted them) to claim its printed reward and complete the <strong>Charter</strong> Deed (you may take further Quests later for their rewards).</li>
   </ol>
 
   <div class="page-footer">
@@ -375,7 +374,7 @@
   </div>
 
   <h2>8. Collapsing, Sin &amp; Night Upkeep</h2>
-  <p><strong>Collapsing at 4 Wounds:</strong> If you ever trace your <strong>4th active Wound</strong> circle solid, you collapse and are carried back to your <strong>Starting Town</strong> by Brother Thomas. Lose up to <strong>2g</strong> for his care, heal (X) 2 active Wounds so 2 remain, and relocate to your Starting Town without drawing a trail. <strong>Sin:</strong> Each active Sin subtracts <strong>−1</strong> from Speech checks, and you <strong>cannot claim victory while you have any active Sin</strong> (clear Sin via an Indulgence in Abbeyvale or a Road Event).</p>
+  <p><strong>Collapsing at 4 Wounds:</strong> If you ever trace your <strong>4th active Wound</strong> circle solid, you collapse and are carried back to your <strong>Starting Town</strong> by Brother Thomas. Pay <strong>2g</strong> for his care (if you hold fewer than 2g, lose all remaining Groats and trace <strong>+1 Sin</strong> for unpaid Abbey debt), heal (X) 2 active Wounds so 2 remain, and relocate to your Starting Town without drawing a trail. <strong>Sin:</strong> Each active Sin subtracts <strong>−1</strong> from Speech checks, gaining Sin while already at <strong>4 active Sin</strong> deals <strong>+1 Wound</strong> instead, and you <strong>cannot claim victory while you have any active Sin</strong> (clear up to 2 Sin per visit in Abbeyvale or via Road Events).</p>
 
   <div class="callout">
     <div class="callout-title">Night Upkeep — Perform in Order After Evening on Days 1, 2, 3, and 4</div>
@@ -392,9 +391,9 @@
   <table>
     <thead><tr><th style="width:155px;">Deed</th><th>Requirement to Complete</th></tr></thead>
     <tbody>
-      <tr><td><strong>Conqueror</strong></td><td>Cross off <strong>Blackthorn Keep (7+)</strong> and any <strong>2 Bandit Camps</strong>.</td></tr>
+      <tr><td><strong>Conqueror</strong></td><td>Cross off <strong>Blackthorn Keep (6+)</strong> and any <strong>2 Bandit Camps</strong>.</td></tr>
       <tr><td><strong>Charter</strong></td><td>Accept, fulfill, and turn in <strong>1 Frontier Town Quest</strong> at any Town (Side B, d66 Town Quests).</td></tr>
-      <tr><td><strong>Master</strong></td><td>Complete any <strong>2 full 6-circle Rows</strong> OR any <strong>4 full vertical Columns</strong> in your Grow grid.</td></tr>
+      <tr><td><strong>Master</strong></td><td>Complete any <strong>2 full 6-circle Rows</strong> OR any <strong>5 full vertical Columns</strong> in your Grow grid.</td></tr>
       <tr><td><strong>Armory</strong></td><td>Own all <strong>4 Gear items</strong> (Sword, Armor, Fine Tunic, and Courser).</td></tr>
       <tr><td><strong>Wilds</strong></td><td>Cross off at least <strong>2 Hunting Woods</strong>, <strong>2 Herb Glades</strong>, and <strong>2 Locked Chests</strong>.</td></tr>
     </tbody>
@@ -409,8 +408,8 @@
 
   <div class="example-box">
     <h3>10. Worked Example: Day 1 Morning</h3>
-    <p>Martin chooses the <strong>Smith</strong> origin, starting in <strong>Aldenford</strong> with 1g, 1 Fresh Food, 1 Dried Food, 2 Tonics, and Combat 1 marked. In <strong>Phase 1</strong>, two dice are rolled showing <strong>2</strong> and <strong>5</strong>. Martin assigns <strong>5</strong> to MOVE (up to 3 hexes) and <strong>2</strong> to GROW. He traces circle <strong>2</strong> solid in his <strong>Craft</strong> Grow row, then draws his path west into the open meadow (1 hex), northeast across the wooden bridge into the north-bank meadow (2 hexes), and east into the Hunting Woods hex (3 hexes).</p>
-    <p style="margin-bottom:0;">In <strong>Phase 2</strong>, the <strong>Fate die</strong> is rolled and shows <strong>3</strong>. Hunting Woods needs <strong>≤ 2</strong> for a trophy catch, and Martin's Craft bonus is currently +0. He crosses off (X) <strong>1 Tonic</strong> to lower the Fate die from 3 to <strong>2</strong>. Succeeding on the low Fate check, he crosses off the Hunting Woods hex, traces <strong>2 Fresh Food</strong> and <strong>1 Hide</strong> solid (ready to sell for 3g in Town), and traces 1 Hunt circle solid under his <strong>Wilds</strong> Deed. He traces Day 1 M solid to end the turn.</p>
+    <p>Martin chooses the <strong>Smith</strong> origin, starting in <strong>Aldenford</strong> with 3g, 1 Fresh Food, 1 Dried Food, 3 Tonics, and Combat 1 marked. In <strong>Phase 1</strong>, three dice are rolled showing <strong>4</strong>, <strong>5</strong>, and <strong>2</strong>. Martin assigns <strong>4</strong> to Direction, uses his free once-per-Day <strong>±1 Dir</strong> nudge (crossing off Day 1) to shift 4 → <strong>3</strong> (Bottom-Right / SE), assigns <strong>5</strong> to Distance (5 − 3 = <strong>up to 2 hexes</strong>), and assigns <strong>2</strong> to Grow. He traces circle <strong>2</strong> solid in his <strong>Craft</strong> row, then moves 1 hex southeast from Aldenford onto the Herb Glade.</p>
+    <p style="margin-bottom:0;">In <strong>Phase 2</strong>, one die is picked up and re-rolled as the <strong>Fate die</strong>, showing <strong>3</strong>. Herb Glades need <strong>≤ 2</strong> for a rich harvest, and Martin's Craft bonus is currently +0. He crosses off (X) <strong>1 Tonic</strong> to lower the Fate die from 3 to <strong>2</strong>. Succeeding on the low Fate check, he crosses off the Herb Glade hex, traces <strong>3 Herbs</strong> solid, and traces 1 Herb circle solid under his <strong>Wilds</strong> Deed. He traces Day 1 M solid to end the turn.</p>
   </div>
 
   <div class="page-footer">

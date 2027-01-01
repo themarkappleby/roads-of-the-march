@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roads of the March — Playable Browser Edition</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #221912; --ink-soft: #4c3c2d; --ink-muted: #766451;
+    --border: #4a3624; --border-gold: #a68032; --border-light: #cbb89d;
+    --parchment: #f7efde; --parchment-deep: #ebdcc0;
+    --crimson: #8b231a; --crimson-bg: #faece9;
+    --forest: #245432; --forest-bg: #e7f2e8;
+    --cobalt: #1f4568; --cobalt-bg: #eaf0f6;
+    --gold: #875e0f; --gold-bg: #faf2dc;
+    --iron: #3b4147;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, Georgia, serif;
+    --sans: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  body {
+    background: radial-gradient(ellipse at 50% 20%, #3d2e20 0%, #241911 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 12px;
+    min-height: 100vh;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 1320px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ico { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+  .die-lg { width: 34px; height: 34px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+  /* TOP BAR */
+  .topbar {
+    background: linear-gradient(180deg, #faf1de 0%, #fffdf8 55%, #f3e8d0 100%);
+    border: 2px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+  }
+  .tb-brand { display: flex; align-items: center; gap: 10px; }
+  .tb-brand img { height: 42px; mix-blend-mode: multiply; }
+  .tb-kicker { font-family: var(--serif); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--crimson); }
+  .tb-title { font-family: var(--serif); font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.05; }
+  .days-wrap { display: flex; gap: 6px; align-items: center; }
+  .day-pill { border: 1.2px solid var(--border-light); border-radius: 6px; background: #fcfaf4; padding: 3px 6px; text-align: center; }
+  .day-pill.d5 { border-color: var(--crimson); background: var(--crimson-bg); }
+  .day-name { font-family: var(--serif); font-size: 10px; font-weight: 800; color: var(--ink-soft); margin-bottom: 2px; }
+  .day-pill.d5 .day-name { color: var(--crimson); }
+  .mne-row { display: flex; gap: 3px; }
+  .mne { width: 19px; height: 19px; border: 1.4px dashed #695541; border-radius: 50%; background: #fff; font-size: 9px; font-weight: 800; color: var(--ink-muted); display: inline-flex; align-items: center; justify-content: center; }
+  .mne.done { border: 1.8px solid var(--ink); background: #efe4cc; color: var(--ink); }
+  .mne.cur { border: 2px solid var(--crimson); background: var(--crimson); color: #fff; box-shadow: 0 0 0 2px rgba(139,35,26,0.25); }
+  .stat-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .st-pill { background: #fffdf8; border: 1px solid var(--border-light); border-radius: 16px; padding: 3px 9px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+
+  /* MAIN 2-COLUMN WORKSPACE */
+  .board {
+    display: grid;
+    grid-template-columns: minmax(520px, 1.28fr) minmax(430px, 0.92fr);
+    gap: 12px;
+    align-items: start;
+  }
+  @media (max-width: 1020px) { .board { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #fffdf8;
+    border: 1.8px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .card-hd {
+    background: linear-gradient(180deg, #f3e6cc 0%, #e4d1ae 100%);
+    border-bottom: 1.2px solid var(--border);
+    padding: 6px 12px;
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* LEFT: INTERACTIVE ACTION STAGE + MAP */
+  .left-col { display: flex; flex-direction: column; gap: 10px; }
+  .action-stage {
+    background: linear-gradient(180deg, #fffdf8 0%, #f7efde 100%);
+    border: 1.8px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .stage-top {
+    background: linear-gradient(180deg, #f3e6cc 0%, #e4d1ae 100%);
+    border-bottom: 1.2px solid var(--border);
+    padding: 5px 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+  .stage-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .stage-body.center { align-items: center; text-align: center; }
+  .hint { font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; }
+  .hint-sm { font-size: 10.5px; color: var(--ink-muted); font-style: italic; }
+
+  .dice-assign { display: flex; align-items: stretch; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .die-card {
+    flex: 1; min-width: 148px;
+    border: 1.5px solid var(--border-light); border-radius: 6px; background: #fffdf8;
+    padding: 6px 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px;
+  }
+  .die-card.active-dir { border-color: var(--crimson); background: #fdf6f5; }
+  .die-card.active-mv { border-color: var(--forest); background: #f5fbf6; }
+  .die-card.active-gr { border-color: var(--cobalt); background: #f4f8fc; }
+  .die-card.done { opacity: 0.72; background: #f4f0e8; }
+  .dc-lbl { font-family: var(--serif); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; text-align: center; }
+  .dc-row { display: flex; align-items: center; gap: 5px; }
+  .done-txt { font-size: 10px; font-weight: 700; color: var(--forest); text-align: center; }
+  .swap-col { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .move-confirm-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: #f5fbf6; border: 1.2px solid var(--forest); border-radius: 5px; padding: 6px 10px; font-size: 11px;
+  }
+  .pill-toggle { display: inline-flex; gap: 3px; align-items: center; }
+  .pill-toggle .btn-mini.active { background: var(--forest); color: #fff; border-color: #16371f; }
+
+  .fate-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .fate-die-wrap { display: flex; flex-direction: column; align-items: center; font-size: 9px; font-weight: 800; color: var(--iron); }
+  .fate-die-wrap.sm .die-lg { width: 28px; height: 28px; }
+  .fate-info { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 5px; }
+  .preview { background: #fffdf8; border: 1px solid var(--border-light); border-radius: 5px; padding: 6px 10px; font-size: 11.5px; }
+  .toggle-row { display: flex; gap: 6px; }
+
+  .badge-pass, .badge-fail {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 1px 6px; border-radius: 10px; font-size: 10.5px; font-weight: 800;
+  }
+  .badge-pass { background: var(--forest-bg); color: var(--forest); border: 1px solid var(--forest); }
+  .badge-fail { background: var(--crimson-bg); color: var(--crimson); border: 1px solid var(--crimson); }
+
+  /* TOWN PANEL */
+  .town-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 1px dashed var(--border-light); padding-bottom: 7px; }
+  .hag-pill { background: var(--parchment); border: 1px solid var(--border-light); border-radius: 5px; padding: 4px 9px; font-size: 11px; }
+  .hag-pill.ok { background: var(--forest-bg); border-color: var(--forest); color: var(--forest); }
+  .town-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 680px) { .town-grid { grid-template-columns: 1fr; } }
+  .t-grp { display: flex; flex-direction: column; gap: 5px; }
+  .t-hd { font-family: var(--serif); font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--ink-soft); }
+  .btn-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+  .btn-wrap.center { justify-content: center; }
+  .q-offer { background: var(--cobalt-bg); border: 1px solid var(--cobalt); border-radius: 5px; padding: 6px 8px; font-size: 11px; line-height: 1.3; margin-top: 4px; display: flex; flex-direction: column; gap: 5px; }
+
+  .ev-title-bar { font-family: var(--serif); font-size: 13.5px; font-weight: 800; color: var(--crimson); }
+  .ev-choices { display: flex; flex-direction: column; gap: 6px; }
+  .ev-btn { text-align: left; justify-content: flex-start; padding: 8px 10px !important; line-height: 1.3; }
+  .win-banner { font-family: var(--serif); font-size: 18px; font-weight: 800; color: var(--crimson); }
+
+  /* BUTTONS */
+  .btn {
+    border: 1.3px solid var(--border);
+    border-radius: 5px;
+    background: linear-gradient(180deg, #fffdf8 0%, #efe4cc 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.08s, filter 0.1s;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(0.96); transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn.primary { background: linear-gradient(180deg, #2d6a3e 0%, #1f4c2c 100%); color: #fff; border-color: #16371f; }
+  .btn.fate { background: linear-gradient(180deg, #4b535b 0%, #2e3439 100%); color: #fff; border-color: #1d2124; }
+  .btn.accent { background: linear-gradient(180deg, #b58425 0%, #875e0f 100%); color: #fff; border-color: #5e4108; }
+  .btn.danger { background: linear-gradient(180deg, #a62c22 0%, #7d1d15 100%); color: #fff; border-color: #58120c; }
+  .btn.lg { font-size: 13px; padding: 8px 18px; }
+  .btn.sm { font-size: 10.5px; padding: 4px 8px; }
+  .btn.swap { padding: 6px 10px; font-size: 11px; }
+  .btn-mini {
+    border: 1.1px solid var(--border-light); border-radius: 4px; background: #fff;
+    padding: 3px 6px; font-size: 10px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 2px; color: var(--crimson);
+  }
+  .btn-mini:hover:not(:disabled) { background: var(--crimson-bg); border-color: var(--crimson); }
+  .btn-mini:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* MAP STAGE */
+  .map-stage {
+    background: radial-gradient(ellipse at 50% 44%, #fcf7eb 0%, #f4ead6 75%, #eadbc0 100%);
+    padding: 6px;
+  }
+  .map-stage svg { width: 100%; height: auto; display: block; }
+  .hex-hit { fill: transparent; stroke: transparent; stroke-width: 2; cursor: default; transition: fill 0.12s, stroke 0.12s; }
+  .hex-hit.reachable { fill: rgba(36, 84, 50, 0.13); stroke: rgba(36, 84, 50, 0.72); stroke-width: 2.2; cursor: pointer; }
+  .hex-hit.reachable:hover, .hex-hit.hovered { fill: rgba(36, 84, 50, 0.28); stroke: #1a4526; stroke-width: 3; }
+  .hex-hit.current { stroke: rgba(139, 35, 26, 0.85); stroke-width: 2.4; }
+
+  /* RIGHT COLUMN: INTERACTIVE TRAVELER'S FOLIO TRAY */
+  .right-col { display: flex; flex-direction: column; gap: 10px; }
+  .folio-tray {
+    background: radial-gradient(ellipse at 50% 42%, #f6eedc 0%, #ecddc2 72%, #e0cda9 100%);
+    border: 1.8px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .themed-box { position: relative; width: 100%; display: flex; flex-direction: column; }
+  .art-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 1; }
+  .themed-in { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 4px; }
+
+  .box-pouch { min-height: 238px; }
+  .box-pouch .themed-in { padding: 44px 26px 20px 26px; }
+  .box-cond { background: #fbf3e6; border: 1.5px solid #6b4528; border-radius: 8px; padding: 7px 12px; }
+  .box-scroll { min-height: 162px; }
+  .box-scroll .themed-in { padding: 26px 46px 24px 46px; }
+  .box-armory { min-height: 122px; }
+  .box-armory .themed-in { padding: 14px 22px; }
+  .box-charter { min-height: 146px; }
+  .box-charter .themed-in { padding: 20px 40px 20px 34px; }
+
+  .row-f { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.8px; font-weight: 700; }
+  .lbl { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .pips { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5px; }
+  .coin-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; justify-items: center; }
+  .pip {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 15.5px; height: 15.5px; border: 1.3px dashed #695541; border-radius: 50%;
+    background: rgba(255,255,255,0.95); font-size: 8px; font-weight: 800; color: var(--ink-muted);
+  }
+  .pip.gained { border: 2px solid var(--ink); background: #fff8e4; color: var(--ink); }
+  .pip.spent { border: 1.5px solid #9e8d79; background: #ede6da; color: #8b231a; }
+  .pip.micro { width: 14px; height: 14px; font-size: 7.5px; }
+
+  .conv-bar { display: flex; gap: 6px; margin-top: 2px; }
+  .sec-hd { font-family: var(--serif); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d5c4a8; padding-bottom: 2px; margin-bottom: 2px; }
+
+  /* INTERACTIVE GROW GRID */
+  .grow-grid { display: grid; grid-template-columns: 76px repeat(3, 1fr) 5px repeat(3, 1fr) 32px; align-items: center; gap: 4px 3px; }
+  .d-row-lbl { font-family: var(--serif); font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px; }
+  .d-box {
+    width: 23px; height: 23px; margin: 0 auto; border: 1.5px dashed #5a4938; border-radius: 50%;
+    background: #fff; font-family: var(--serif); font-size: 10.5px; font-weight: 800; color: var(--ink-soft);
+    display: flex; align-items: center; justify-content: center; cursor: default;
+  }
+  .d-box.filled { border: 2.2px solid var(--ink); background: #f2e4c4; color: var(--ink); }
+  .d-box.clickable { border: 2px solid var(--cobalt); background: #e3f0ff; color: var(--cobalt); cursor: pointer; box-shadow: 0 0 0 2.5px rgba(31,69,104,0.28); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .d-split { width: 1.6px; height: 100%; background: var(--border-gold); margin: 0 auto; }
+  .d-row-rew { font-size: 10px; font-weight: 800; color: var(--crimson); text-align: right; }
+  .d-col-hdr { font-size: 8.5px; font-weight: 800; color: var(--ink-soft); }
+  .d-col-rew { border: 1px solid var(--border-gold); border-radius: 3.5px; background: var(--gold-bg); padding: 2px; font-size: 8.5px; font-weight: 800; display: flex; justify-content: center; align-items: center; }
+  .d-col-rew.unlocked { background: #245432; border-color: #16371f; }
+  .d-col-rew.unlocked span { color: #fff !important; }
+
+  .gear-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 10.5px; padding: 1.5px 0; }
+  .gear-row.owned { color: var(--forest); }
+  .gear-left { display: inline-flex; align-items: center; gap: 5px; }
+  .gear-town { font-size: 9.5px; color: var(--cobalt); }
+  .gear-eff { font-size: 9.5px; font-weight: 700; color: var(--ink-soft); background: var(--parchment); padding: 1px 6px; border-radius: 4px; }
+  .chk-circle { width: 16px; height: 16px; border: 1.4px dashed #5a4938; border-radius: 50%; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; }
+  .chk-circle.done { border: 1.8px solid var(--forest); background: var(--forest); color: #fff; }
+
+  .deed-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.2px; padding: 1px 0; }
+  .deed-row.done { color: var(--crimson); }
+  .deed-left { display: inline-flex; align-items: center; gap: 5px; }
+  .deed-star { width: 16px; height: 16px; border: 1.4px dashed var(--crimson); border-radius: 50%; background: #fff; color: var(--crimson); display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; }
+  .deed-star.done { border-style: solid; background: var(--crimson); color: #fff; }
+  .deed-req { font-size: 9.5px; color: var(--ink-soft); text-align: right; }
+
+  .aq-card { background: var(--cobalt-bg); border: 1.4px solid var(--cobalt); border-radius: 6px; padding: 7px 10px; }
+  .aq-hd { font-family: var(--serif); font-size: 11px; font-weight: 800; color: var(--cobalt); margin-bottom: 2px; }
+  .aq-desc { font-size: 10.5px; color: var(--ink-soft); line-height: 1.3; }
+
+  .log-box { max-height: 120px; overflow-y: auto; padding: 6px 10px; font-size: 10.5px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 2.5px; }
+  .log-line { border-bottom: 0.6px dotted var(--border-light); padding-bottom: 2px; }
+  .log-line:first-child { color: var(--ink); font-weight: 700; }
+
+  /* ORIGIN SETUP MODAL */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(20, 14, 9, 0.78);
+    display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-card {
+    background: linear-gradient(180deg, #fffdf8 0%, #f5ebd7 100%);
+    border: 2.5px solid var(--border); border-radius: 9px; max-width: 740px; width: 100%;
+    padding: 18px 22px; box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+  }
+  .modal-title { font-family: var(--serif); font-size: 22px; font-weight: 800; text-align: center; color: var(--ink); }
+  .modal-sub { text-align: center; color: var(--ink-soft); font-size: 12px; margin: 4px 0 14px 0; }
+  .orig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .orig-grid { grid-template-columns: 1fr; } }
+  .orig-card {
+    border: 1.5px solid var(--border-light); border-radius: 7px; background: #fffdf8;
+    padding: 11px 13px; cursor: pointer; transition: border-color 0.12s, transform 0.1s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .orig-card:hover { border-color: var(--crimson); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(74,54,36,0.16); }
+  .oc-top { display: flex; justify-content: space-between; font-family: var(--serif); font-size: 15px; }
+  .oc-top span { color: var(--cobalt); font-weight: 800; font-size: 13px; }
+  .oc-sum { font-weight: 800; font-size: 11.5px; color: var(--crimson); }
+  .oc-fl { font-size: 11px; color: var(--ink-soft); line-height: 1.3; }
+  .herb-pick { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 6px; font-size: 10.5px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- Unified Crisp Medieval SVG Icon Library -->
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="d1" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#221912" stroke-width="1.6"/><circle cx="10" cy="10" r="2.1" fill="#221912"/></symbol>
+    <symbol id="d2" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#221912" stroke-width="1.6"/><circle cx="6.2" cy="6.2" r="1.9" fill="#221912"/><circle cx="13.8" cy="13.8" r="1.9" fill="#221912"/></symbol>
+    <symbol id="d3" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#221912" stroke-width="1.6"/><circle cx="6" cy="6" r="1.8" fill="#221912"/><circle cx="10" cy="10" r="1.8" fill="#221912"/><circle cx="14" cy="14" r="1.8" fill="#221912"/></symbol>
+    <symbol id="d4" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#221912" stroke-width="1.6"/><circle cx="6.2" cy="6.2" r="1.8" fill="#221912"/><circle cx="13.8" cy="6.2" r="1.8" fill="#221912"/><circle cx="6.2" cy="13.8" r="1.8" fill="#221912"/><circle cx="13.8" cy="13.8" r="1.8" fill="#221912"/></symbol>
+    <symbol id="d5" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#221912" stroke-width="1.6"/><circle cx="5.8" cy="5.8" r="1.7" fill="#221912"/><circle cx="14.2" cy="5.8" r="1.7" fill="#221912"/><circle cx="10" cy="10" r="1.7" fill="#221912"/><circle cx="5.8" cy="14.2" r="1.7" fill="#221912"/><circle cx="14.2" cy="14.2" r="1.7" fill="#221912"/></symbol>
+    <symbol id="d6" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#fffdf8" stroke="#221912" stroke-width="1.6"/><circle cx="6" cy="5.5" r="1.6" fill="#221912"/><circle cx="14" cy="5.5" r="1.6" fill="#221912"/><circle cx="6" cy="10" r="1.6" fill="#221912"/><circle cx="14" cy="10" r="1.6" fill="#221912"/><circle cx="6" cy="14.5" r="1.6" fill="#221912"/><circle cx="14" cy="14.5" r="1.6" fill="#221912"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 18 18"><path d="M3 15L14.5 3.5M12 3.5H14.5V6M4.5 10L8 13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 18 18"><path d="M3 15L15 3M12 3H15V6M4 11L7 14M15 15L3 3M6 3H3V6M14 11L11 14" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 18 18"><path d="M3.5 4L9 2L14.5 4V9C14.5 12.6 11.8 14.8 9 16C6.2 14.8 3.5 12.6 3.5 9V4Z" stroke="currentColor" stroke-width="1.65" fill="none"/><path d="M9 2.5V15.5M4 8.5H14" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 18 18"><path d="M2.5 13.5L4 5.5L9 9.5L14 5.5L15.5 13.5H2.5Z" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linejoin="round"/><circle cx="9" cy="4.2" r="1.35" fill="currentColor"/></symbol>
+    <symbol id="i-craft" viewBox="0 0 18 18"><path d="M3.4 14.6L10.4 7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.6 4.4L10.2 2.4L15.6 7.8L13.2 10.2Z" stroke="currentColor" stroke-width="1.45" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 18 18"><path d="M3.5 14.5C4.5 6.5 9 3.5 14.5 3.5C14.5 9 11.5 13.5 3.5 14.5ZM3.5 14.5L10.5 7.5" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-food" viewBox="0 0 18 18"><path d="M2.5 11.5C2.5 7.5 5.2 5 9 5C12.8 5 15.5 7.5 15.5 11.5C15.5 13.3 14.3 14.3 12.5 14.3H5.5C3.7 14.3 2.5 13.3 2.5 11.5Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.22"/><path d="M6.2 6.8L7.4 9.5M9 6.2L10.2 9.5M11.8 6.8L12.8 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-dried" viewBox="0 0 18 18"><rect x="2.5" y="5.8" width="13" height="8.4" rx="3.2" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.2"/><path d="M6.8 5.8V14.2M11.2 5.8V14.2M6.8 5.8C6.8 3.6 9 3.6 9 5.8C9 3.6 11.2 3.6 11.2 5.8" stroke="currentColor" stroke-width="1.35" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 18 18"><path d="M4.5 3.2C6 4.4 12 4.4 13.5 3.2L15 5.5C13.6 7.5 13.6 10.5 15 12.5L13.5 14.8C11.8 13.8 6.2 13.8 4.5 14.8L3 12.5C4.4 10.5 4.4 7.5 3 5.5Z" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/><path d="M9 5.5V12.5" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 1.5"/></symbol>
+    <symbol id="i-relic" viewBox="0 0 18 18"><polygon points="9,2.2 14.5,6.5 12.5,14.8 5.5,14.8 3.5,6.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/><path d="M3.5 6.5H14.5M9 2.2L6.8 6.5L9 14.8L11.2 6.5Z" stroke="currentColor" stroke-width="1" fill="none"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 18 18"><path d="M7 2.5H11M8 2.5V6.5L4 13C3.5 14 4.2 15.5 5.5 15.5H12.5C13.8 15.5 14.5 14 14 13L10 6.5V2.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/><path d="M5.5 11.5H12.5" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-mud" viewBox="0 0 18 18"><path d="M9 2.5C9 2.5 4 8.2 4 11.5C4 14.2 6.2 16 9 16C11.8 16 14 14.2 14 11.5C14 8.2 9 2.5 9 2.5Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.24"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 18 18"><path d="M9 15.2C9 15.2 2.8 11 2.8 6.8C2.8 4.6 4.5 3.2 6.4 3.2C7.6 3.2 8.5 3.9 9 4.9C9.5 3.9 10.4 3.2 11.6 3.2C13.5 3.2 15.2 4.6 15.2 6.8C15.2 11 9 15.2 9 15.2Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.22"/></symbol>
+    <symbol id="i-sin" viewBox="0 0 18 18"><circle cx="9" cy="8" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="7.2" cy="7.5" r="1.05" fill="currentColor"/><circle cx="10.8" cy="7.5" r="1.05" fill="currentColor"/><path d="M7 13V15.5M9 13V15.5M11 13V15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.16"/><circle cx="9" cy="9" r="4" stroke="currentColor" stroke-width="0.9" fill="none"/><text x="9" y="11.6" text-anchor="middle" font-family="Georgia, serif" font-size="7.8" font-weight="bold" fill="currentColor">g</text></symbol>
+    <symbol id="i-horse" viewBox="0 0 18 18"><path d="M4.5 15V11.5C4.5 9.2 5.6 7.6 7.3 6.3L6.8 3.2L9.3 4.6C10.8 4.4 12.4 5.2 13.3 6.5L14.6 9.3L12.6 10.3L11 9.1C10.4 10.6 10.7 12.7 12.6 15H4.5Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-map" viewBox="0 0 18 18"><path d="M2.2 4.6L6.8 2.8L11.2 4.6L15.8 2.8V13.4L11.2 15.2L6.8 13.4L2.2 15.2Z" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/><path d="M6.8 2.8V13.4M11.2 4.6V15.2" stroke="currentColor" stroke-width="1.15"/></symbol>
+    <symbol id="i-tunic" viewBox="0 0 18 18"><path d="M6.2 3.2L3.2 5.5L5 8.2L6.2 7.4V14.5H11.8V7.4L13 8.2L14.8 5.5L11.8 3.2L9 5L6.2 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-hex" viewBox="0 0 18 18"><polygon points="9,2 15.2,5.5 15.2,12.5 9,16 2.8,12.5 2.8,5.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.14"/></symbol>
+    <symbol id="i-castle" viewBox="0 0 18 18"><path d="M3 15V5H6V7.5H8V5H10V7.5H12V5H15V15H3Z" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chest" viewBox="0 0 18 18"><rect x="2.5" y="6" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 9.5H15.5M9 8V11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 6C5 4 7 3.2 9 3.2C11 3.2 13 4 13.5 6" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+    <symbol id="i-deer" viewBox="0 0 18 18"><path d="M9 15.5L6.5 10.5L7.5 8.2H10.5L11.5 10.5L9 15.5Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.2" stroke-linejoin="round"/><path d="M7.5 8.2L5 5.2L3 3.5M5 5.2L5.5 2.5M6.3 6.8L3.2 6.5M10.5 8.2L13 5.2L15 3.5M13 5.2L12.5 2.5M11.7 6.8L14.8 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 18 18"><path d="M5 3.5H13.5C14.6 3.5 15.2 4.3 15.2 5.2C15.2 6.1 14.6 6.8 13.5 6.8H13V13.2C13 14.3 12.2 15 11.2 15H4.2C3.3 15 2.8 14.3 2.8 13.4C2.8 12.5 3.4 11.8 4.4 11.8H5V3.5Z" stroke="currentColor" stroke-width="1.45" fill="currentColor" fill-opacity="0.16" stroke-linejoin="round"/><path d="M7.2 7.2H11M7.2 10H10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></symbol>
+    <symbol id="i-fate" viewBox="0 0 18 18"><rect x="1.8" y="1.8" width="14.4" height="14.4" rx="2.8" stroke="currentColor" stroke-width="1.55" fill="currentColor" fill-opacity="0.14"/><path d="M9 4.2L10.3 7.7L13.8 9L10.3 10.3L9 13.8L7.7 10.3L4.2 9L7.7 7.7Z" fill="currentColor"/></symbol>
+    <symbol id="i-bath" viewBox="0 0 18 18"><path d="M3 10H15L13.5 14.8H4.5L3 10Z" stroke="currentColor" stroke-width="1.45" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/><path d="M6.5 7.5C6.5 5.8 8 5.2 7.5 3.6M11.2 7.5C11.2 5.8 12.7 5.2 12.2 3.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" fill="none"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- TOP HEADER -->
+  <div class="topbar">
+    <div class="tb-brand">
+      <img src="src/assets/frontier-crest.jpg" alt="Crest">
+      <div>
+        <div class="tb-kicker">The Frontier Barony · 1412 · Interactive Playtest</div>
+        <div class="tb-title">ROADS OF THE MARCH</div>
+      </div>
+    </div>
+    <div class="days-wrap" id="days-track"></div>
+    <div class="stat-bar" id="stat-bar"></div>
+    <button class="btn sm" id="btn-new">New Game</button>
+  </div>
+
+  <!-- MAIN TWO-COLUMN BOARD -->
+  <div class="board">
+    <!-- LEFT: TURN ACTION STAGE + INTERACTIVE HEX MAP -->
+    <div class="left-col">
+      <div class="action-stage" id="action-stage"></div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span>◆ River Tarn Valley — Straight-Line Ray (Click Any Glowing Hex)</span>
+          <span style="font-family:var(--sans);font-size:10px;text-transform:none;color:var(--ink-soft);">Ford River: +1 Mud &amp; Stop · Bridges Free · X = Cleared</span>
+        </div>
+        <div class="map-stage">
+          <svg id="march-map" viewBox="0 0 620 486" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: LIVE TRAVELER'S FOLIO SHEET + CHRONICLE LOG -->
+    <div class="right-col">
+      <div class="folio-tray">
+        <!-- 1. TRAVELER'S POUCH -->
+        <div class="themed-box box-pouch">
+          <img class="art-bg" src="src/assets/pouch.png" alt="">
+          <div class="themed-in">
+            <div class="row-f">
+              <span class="lbl" style="font-family:var(--serif);color:var(--gold);"><svg class="ico"><use href="#i-coin"/></svg> GROATS (<span id="val-gold">0</span>g)</span>
+              <span style="font-size:9.5px;color:var(--ink-soft);">Sell: Herb 1g · Hide 3g · Relic 5g</span>
+            </div>
+            <div class="coin-grid" id="pips-gold"></div>
+            <div class="row-f"><span class="lbl"><svg class="ico" style="color:var(--gold);"><use href="#i-food"/></svg> Fresh</span><div class="pips" id="pips-fresh"></div></div>
+            <div class="row-f"><span class="lbl"><svg class="ico" style="color:var(--ink-soft);"><use href="#i-dried"/></svg> Dried</span><div class="pips" id="pips-dried"></div><span class="lbl"><svg class="ico" style="color:var(--ink-soft);"><use href="#i-hide"/></svg> Hides</span><div class="pips" id="pips-hides"></div></div>
+            <div class="row-f"><span class="lbl" style="color:var(--forest);"><svg class="ico"><use href="#i-leaf"/></svg> Herbs</span><div class="pips" id="pips-herbs"></div></div>
+            <div class="row-f"><span class="lbl" style="color:var(--gold);"><svg class="ico"><use href="#i-relic"/></svg> Relics</span><div class="pips" id="pips-relics"></div></div>
+            <div class="row-f"><span class="lbl" style="color:var(--crimson);"><svg class="ico"><use href="#i-flask"/></svg> Tonics</span><div class="pips" id="pips-tonics"></div></div>
+            <div class="conv-bar">
+              <button class="btn sm" id="btn-dry">Dry: 2 Fresh → 1 Dried</button>
+              <button class="btn sm" id="btn-brew">Brew: 2 Herbs → 1 Tonic</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. CONDITION -->
+        <div class="box-cond">
+          <div class="sec-hd"><span>◆ Condition (Max 4 Active)</span><span style="font-family:var(--sans);font-size:9px;text-transform:none;color:var(--crimson);">4♥ Collapse · &gt;4 Sin → +1♥ · 0 Sin to Win</span></div>
+          <div class="row-f"><span class="lbl"><svg class="ico" style="color:#6e5239;"><use href="#i-mud"/></svg> Mud (−1 Speech)</span><div class="pips" id="pips-mud"></div></div>
+          <div class="row-f"><span class="lbl"><svg class="ico" style="color:var(--crimson);"><use href="#i-heart"/></svg> Wounds</span><div class="pips" id="pips-wounds"></div></div>
+          <div class="row-f"><span class="lbl"><svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg> Sin (−1 Speech)</span><div class="pips" id="pips-sin"></div></div>
+        </div>
+
+        <!-- 3. INTERACTIVE GROW LEDGER -->
+        <div class="themed-box box-scroll">
+          <img class="art-bg" src="src/assets/scroll.png" alt="">
+          <div class="themed-in">
+            <div class="sec-hd"><span>◆ Grow Ledger</span><span style="font-family:var(--sans);font-size:9px;text-transform:none;color:var(--ink-soft);">Half Row: +1 · Full Col: Perk</span></div>
+            <div class="grow-grid" id="grow-grid"></div>
+          </div>
+        </div>
+
+        <!-- 4. ARMORY -->
+        <div class="themed-box box-armory">
+          <img class="art-bg" src="src/assets/armory.png" alt="">
+          <div class="themed-in">
+            <div class="sec-hd"><span>◆ Armory · Gear (5g or Steal)</span><span style="font-family:var(--sans);font-size:9px;text-transform:none;color:var(--ink-soft);">Own all 4 for Armory Deed</span></div>
+            <div id="armory-list"></div>
+          </div>
+        </div>
+
+        <!-- 5. ROYAL DEEDS -->
+        <div class="themed-box box-charter">
+          <img class="art-bg" src="src/assets/charter.png" alt="">
+          <div class="themed-in">
+            <div class="sec-hd" style="color:var(--crimson);border-color:#d9b4ab;"><span>★ Royal Deeds · First to 3 of 5</span><span style="font-family:var(--sans);font-size:9px;text-transform:none;color:var(--ink-soft);">0 Sin Required to Win</span></div>
+            <div id="deeds-list"></div>
+          </div>
+        </div>
+
+        <div class="aq-card" id="active-quest-card" style="display:none;"></div>
+      </div>
+
+      <!-- CHRONICLE LOG -->
+      <div class="card">
+        <div class="card-hd"><span>◆ Journey Chronicle</span><span style="font-family:var(--sans);font-size:9.5px;text-transform:none;color:var(--ink-soft);">Newest first</span></div>
+        <div class="log-box" id="log-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORIGIN PICKER MODAL -->
+<div class="modal-backdrop" id="origin-modal">
+  <div class="modal-card">
+    <img src="src/assets/frontier-crest.jpg" alt="" style="height:48px;display:block;margin:0 auto 4px auto;mix-blend-mode:multiply;">
+    <div class="modal-title">ROADS OF THE MARCH</div>
+    <div class="modal-sub">Choose your Starting Origin (Base Start: <b>1g</b>, <b>1 Fresh Food</b>, <b>2 Tonics</b>). Race to complete <b>3 of 5 Deeds</b> with <b>0 Sin</b> within 5 Days.</div>
+    <div class="orig-grid" id="origin-cards"></div>
+  </div>
+</div>
+
+<script src="play/data.js"></script>
+<script src="play/engine.js"></script>
+</body>
+</html>

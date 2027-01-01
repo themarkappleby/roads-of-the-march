@@ -1,11 +1,12 @@
 # Roads of the March — The Frontier Barony (1412)
 ### A Print-and-Play Medieval Map-Drawing Roll & Write
 
-A simultaneous 20–25 minute historical frontier adventure inspired by classic Postmark Print-and-Play games (*Waypoints*, *Voyages*, and *A Wayfarer's Tale*). Chart your route across the River Tarn Valley over up to **5 Days** (15 turns) in a zero-math **race to complete any 3 of 5 Deeds**—using a two-phase **`2d6` Move & Grow → `1d6` Fate** turn system, a numbered 3×6 Grow grid, `±1` herbal Tonics, town haggling, bandit parley, and a single double-sided d66 reference sheet containing 36 Road Events and 36 Town Quests.
+A simultaneous 20–25 minute historical frontier adventure inspired by classic Postmark Print-and-Play games (*Waypoints*, *Voyages*, and *A Wayfarer's Tale*). Chart your route across the River Tarn Valley over up to **5 Days** (15 turns) in a zero-math **race to complete any 3 of 5 Deeds**—using a two-phase **`3d6` Direction, Distance & Grow → `1d6` Fate** straight-line movement system, a numbered 3×6 Grow grid, `±1` herbal Tonics, town haggling, bandit parley, and a single double-sided d66 reference sheet containing 36 Road Events and 36 Town Quests.
 
 - **Players:** 1–99 (Simultaneous)
 - **Playtime:** 20–25 minutes
 - **Components:** 1 Printed Map Sheet + 1 Pen/Pencil per Player, 1 Shared Double-Sided **d66 Events & Quests Reference Sheet**, and **3 Standard Six-Sided Dice (`3d6`)**
+- **Play Online (GitHub Pages):** https://themarkappleby.github.io/roads-of-the-march/ (auto-deployed from `main` via `.github/workflows/pages.yml`)
 
 ## Print-Ready Files (US Letter · 100% Actual Size)
 
