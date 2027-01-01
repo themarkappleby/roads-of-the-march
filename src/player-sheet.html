@@ -573,12 +573,12 @@
   }
   body.low-ink .fk-subhdr { background: #f6f6f6 !important; color: #333333 !important; }
   .fk-subhdr.w-cols, .fk-row.w-cols { grid-template-columns: 60px 76px 1fr; }
-  .fk-subhdr.t-cols, .fk-row.t-cols { grid-template-columns: 52px 76px 1fr; }
+  .fk-subhdr.t-cols, .fk-row.t-cols { grid-template-columns: 49px 64px 1fr; }
   .fk-subhdr.w-cols span:nth-child(2) { text-align: left; padding-left: 5px; }
   .fk-subhdr.t-cols span:nth-child(2) { text-align: center; }
   .fk-row.w-cols .fk-check { justify-content: flex-start; padding-left: 5px; }
   .fk-row.w-cols .fk-out { display: grid; grid-template-columns: 74px 1fr; align-items: center; justify-items: start; gap: 2px; }
-  .fk-row.t-cols .fk-out.split { display: grid; grid-template-columns: 74px 1fr; align-items: center; justify-items: start; gap: 2px; }
+  .fk-row.t-cols .fk-out.split { display: grid; grid-template-columns: 67px 1fr; align-items: center; justify-items: start; gap: 2px; }
   .fk-rows {
     display: flex;
     flex-direction: column;
@@ -937,6 +937,7 @@
         <span class="ni-grp"><svg class="ico" style="color:var(--crimson);"><use href="#i-flask"/></svg>2</span>
         <span class="ni-grp">+Origin</span>
         <span class="ni-grp">+1/2<svg class="ico" style="color:var(--cobalt);"><use href="#i-scroll"/></svg></span>
+        <span class="ni-grp">+<svg class="ico" style="color:var(--cobalt);"><use href="#i-castle"/></svg></span>
       </div>
     </div>
 
@@ -977,7 +978,7 @@
           <div class="step-items" style="gap:3px;">
             <span class="step-chunk"><b>Dir</b> 1–6</span>
             <span style="color:var(--border-light);">|</span>
-            <span class="step-chunk">Up to <span class="die-pair"><svg class="die-svg"><use href="#d1"/></svg><svg class="die-svg"><use href="#d4"/></svg></span>1</span>
+            <span class="step-chunk">1 to <span class="die-pair"><svg class="die-svg"><use href="#d1"/></svg><svg class="die-svg"><use href="#d4"/></svg></span>1</span>
             <span class="step-chunk"><span class="die-pair"><svg class="die-svg"><use href="#d2"/></svg><svg class="die-svg"><use href="#d5"/></svg></span>2</span>
             <span class="step-chunk"><span class="die-pair"><svg class="die-svg"><use href="#d3"/></svg><svg class="die-svg"><use href="#d6"/></svg></span>3<svg class="ico" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
           </div>
@@ -1076,7 +1077,7 @@
           <div class="fk-col">
             <div class="fk-head">
               <span style="color:var(--cobalt);">◆ Towns &amp; Stables</span>
-              <span class="fk-sub"><svg class="ico" style="color:var(--forest);"><use href="#i-horse"/></svg> No Bath / <svg class="ico" style="color:var(--cobalt);"><use href="#i-scroll"/></svg></span>
+              <span class="fk-sub">Pick Visit OR Steal before <svg class="ico" style="color:var(--iron);"><use href="#i-fate"/></svg></span>
             </div>
             <div class="fk-subhdr t-cols">
               <span>Action</span>
@@ -1097,11 +1098,11 @@
               <div class="fk-row t-cols">
                 <span class="fk-left"><svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg><span class="fk-name" style="color:var(--crimson);">Steal</span></span>
                 <span class="fk-check"><svg class="ico" style="color:var(--iron);"><use href="#i-fate"/></svg>+<svg class="ico" style="color:var(--forest);"><use href="#i-craft"/></svg>≥5</span>
-                <span class="fk-out split"><span class="out-seg"><span class="badge-pass">✓</span>Gear+<svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg></span><span class="out-seg"><span class="badge-fail">✕</span>+<svg class="ico" style="color:var(--crimson);"><use href="#i-heart"/></svg><svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg></span></span>
+                <span class="fk-out split"><span class="out-seg"><span class="badge-pass">✓</span>Gear+<svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg></span><span class="out-seg"><span class="badge-fail">✕</span>Gear+2<svg class="ico" style="color:var(--crimson);"><use href="#i-sin"/></svg><svg class="ico" style="color:var(--crimson);"><use href="#i-heart"/></svg>·Ban</span></span>
               </div>
               <div class="fk-row t-cols">
                 <span class="fk-left"><svg class="ico" style="color:var(--cobalt);"><use href="#i-bath"/></svg><span class="fk-name">Bath</span></span>
-                <span class="fk-check">1<svg class="ico" style="color:var(--gold);"><use href="#i-coin"/></svg></span>
+                <span class="fk-check">1<svg class="ico" style="color:var(--gold);"><use href="#i-coin"/></svg> (<svg class="ico" style="color:var(--cobalt);"><use href="#i-castle"/></svg>)</span>
                 <span class="fk-out start">−All<svg class="ico" style="color:#6e5239;"><use href="#i-mud"/></svg> &amp; −1<svg class="ico" style="color:var(--crimson);"><use href="#i-heart"/></svg></span>
               </div>
               <div class="fk-row t-cols">
@@ -1112,7 +1113,7 @@
               <div class="fk-row t-cols">
                 <span class="fk-left"><svg class="ico" style="color:var(--cobalt);"><use href="#i-scroll"/></svg><span class="fk-name" style="color:var(--cobalt);">Quests</span></span>
                 <span class="fk-check">Start / <svg class="ico" style="color:var(--cobalt);"><use href="#i-castle"/></svg></span>
-                <span class="fk-out start">Pick 1/2 · Enter: <b>d66</b> → <svg class="ico" style="color:var(--cobalt);"><use href="#i-castle"/></svg></span>
+                <span class="fk-out start">1/2 Start · Visit: <b>d66</b> → <svg class="ico" style="color:var(--cobalt);"><use href="#i-castle"/></svg></span>
               </div>
             </div>
           </div>
@@ -1278,7 +1279,7 @@
           </div>
           <div class="gear-row">
             <div class="gear-left"><span class="chk-circle"></span><svg class="ico" style="color:var(--gold);"><use href="#i-horse"/></svg><span>Courser <span class="gear-town" style="color:var(--forest);">(Briarfield)</span></span></div>
-            <span class="gear-eff">Up to 4–6<svg class="ico" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
+            <span class="gear-eff">1 to 4–6<svg class="ico" style="color:var(--forest);"><use href="#i-hex"/></svg></span>
             <span class="cost-pill">5g</span>
           </div>
         </div>

@@ -111,12 +111,11 @@ window.ROTM_DATA = (function () {
     return { ok: true, key: nk, forded };
   }
 
-  // Returns all valid stopping hexes (0..maxSteps) along a straight-line ray.
+  // Returns all valid stopping hexes (1..maxSteps — never 0!) along a straight-line ray.
+  // Rays may pass through banned settlements, but cannot stop on them.
   // Bridges continue smoothly for 0 Mud; unbridged River Tarn crossings ford (+1 Mud) & stop immediately.
-  function traceStraightRay(startKey, dir, maxSteps) {
-    const options = {
-      [startKey]: { path: [startKey], steps: 0, mud: 0, forded: false }
-    };
+  function traceStraightRay(startKey, dir, maxSteps, bannedSet = null) {
+    const options = {};
     const fullPath = [startKey];
     let cur = startKey;
     let mud = 0;
@@ -128,14 +127,17 @@ window.ROTM_DATA = (function () {
       fullPath.push(cur);
       if (res.forded) mud += 1;
       if (SPECIALS[cur] && SPECIALS[cur].type === "mud") mud += 1;
-      options[cur] = { path: fullPath.slice(), steps: i, mud, forded: res.forded };
+      const isBanned = bannedSet && bannedSet.has(cur);
+      if (!isBanned) {
+        options[cur] = { path: fullPath.slice(), steps: i, mud, forded: res.forded };
+      }
       if (res.forded) { stoppedBy = "ford"; break; }
     }
     return { options, fullPath, stoppedBy };
   }
 
-  // BFS reachable hexes within maxSteps (used for Event free-hex moves)
-  function getReachable(startKey, maxSteps) {
+  // BFS reachable hexes within maxSteps (used for Event free-hex moves; cannot end on banned settlements)
+  function getReachable(startKey, maxSteps, bannedSet = null) {
     const best = { [startKey]: { steps: 0, mud: 0, path: [startKey] } };
     const q = [{ key: startKey, steps: 0, mud: 0, path: [startKey] }];
     while (q.length) {
@@ -152,6 +154,11 @@ window.ROTM_DATA = (function () {
           best[nb] = entry;
           q.push({ key: nb, steps: ns, mud: nm, path: entry.path });
         }
+      }
+    }
+    if (bannedSet) {
+      for (const bKey of bannedSet) {
+        if (bKey !== startKey) delete best[bKey];
       }
     }
     return best;
@@ -188,7 +195,7 @@ window.ROTM_DATA = (function () {
     sword:   { id: "sword",   name: "Sword",      town: "Aldenford",  townKey: "4,7", icon: "i-sword",  color: "#8b231a", effect: "+1 Combat" },
     armor:   { id: "armor",   name: "Armor",      town: "Greystone",  townKey: "4,1", icon: "i-shield", color: "#1f4568", effect: "Ignore 1 Wound/Day" },
     tunic:   { id: "tunic",   name: "Fine Tunic", town: "Oakhaven",   townKey: "7,1", icon: "i-tunic",  color: "#1f4568", effect: "+1 Speech (0 Mud)" },
-    courser: { id: "courser", name: "Courser",    town: "Briarfield", townKey: "7,5", icon: "i-horse",  color: "#875e0f", effect: "Up to 4–6 Hex" }
+    courser: { id: "courser", name: "Courser",    town: "Briarfield", townKey: "7,5", icon: "i-horse",  color: "#875e0f", effect: "1 to 4–6 Hex" }
   };
 
   // All 36 Frontier Road Events (Side A)

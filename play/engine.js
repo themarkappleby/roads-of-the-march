@@ -55,6 +55,7 @@
       gear: new Set(),
       armorUsedDays: new Set(),
       dirNudgeUsedDays: new Set(),
+      banned: new Set(),
       cleared: new Set(),
 
       // Progress counters
@@ -78,7 +79,9 @@
       growDone: false,
       fateDie: null,
       resolveMethod: "primary", // primary vs alt (e.g., Combat vs Speech on Camp; Combat vs Craft on Keep)
-      townState: null, // { settlement, indulgencesCleared, questRolled, rolledQuestId, haggleApplied }
+      isSetupTown: false,
+      townIntent: null, // "visit" | "steal"
+      townState: null, // { settlement, isTown, isSetup, indulgencesCleared, questRolled, rolledQuestId }
       eventState: null, // { id, choice, checkRoll, resolved }
       freeMoveRemaining: 0,
       freeGrowRemaining: 0,
@@ -123,7 +126,23 @@
     return S.gear.has("courser") ? v : (v - 3);
   }
   function getPlannedRay() {
-    return D.traceStraightRay(S.pos, getEffectiveDir(), getMaxRayDist());
+    return D.traceStraightRay(S.pos, getEffectiveDir(), getMaxRayDist(), S.banned);
+  }
+  function anyValidMoveExists() {
+    if (S.tonics > 0) return true;
+    const perms = [[0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1]];
+    const shifts = canUseDailyDir() ? [-1, 0, 1] : [0];
+    for (const [di, dsi] of perms) {
+      const baseDir = S.dice[di];
+      const distRaw = S.dice[dsi];
+      const maxD = distRaw <= 3 ? distRaw : (S.gear.has("courser") ? distRaw : (distRaw - 3));
+      for (const sh of shifts) {
+        const effDir = D.wrapDir(baseDir + sh);
+        const ray = D.traceStraightRay(S.pos, effDir, maxD, S.banned);
+        if (Object.keys(ray.options).length > 0) return true;
+      }
+    }
+    return false;
   }
   function getKeepReq() { return S.keepDiscount ? 5 : 6; }
 
@@ -175,16 +194,18 @@
         S.quest.meta.wounded = true;
       }
       if (S.wounds >= 4) {
+        const safeKey = S.banned.has(S.origin.start) ? "1,4" : S.origin.start;
+        const safeTown = S.banned.has(S.origin.start) ? "Abbeyvale (banned from " + S.origin.town + ")" : S.origin.town;
         if (S.gold >= 2) {
           spend("gold", 2);
-          addLog(`Collapsed at 4 Wounds! Paid 2g to Brother Thomas, healed 2 Wounds, carried to ${S.origin.town}.`);
+          addLog(`Collapsed at 4 Wounds. Paid 2g to Brother Thomas, healed 2 Wounds, carried to ${safeTown}.`);
         } else {
           const lost = spend("gold", S.gold);
-          addLog(`Collapsed at 4 Wounds! Lost ${lost}g & gained +1 Sin (Abbey debt), healed 2 Wounds, carried to ${S.origin.town}.`);
+          addLog(`Collapsed at 4 Wounds. Lost ${lost}g & gained +1 Sin (Abbey debt), healed 2 Wounds, carried to ${safeTown}.`);
           if (S.sin < 4) S.sin += 1;
         }
         S.wounds -= 2; S.woundsCleared += 2;
-        S.pos = S.origin.start;
+        S.pos = safeKey;
         S.trails.push([S.pos]);
       }
     }
@@ -350,8 +371,85 @@
       meta: {}
     };
     addLog(`Setup: Chose starting Quest #${qid} — ${D.QUESTS[qid].title} (accepted in ${S.origin.town}).`);
-    S.phase = "roll1";
+    beginSettlementEncounter(true);
     renderAll();
+  }
+
+  function beginSettlementEncounter(isSetup) {
+    S.isSetupTown = isSetup;
+    S.townIntent = null;
+    S.fateDie = null;
+    S.phase = "townChoice";
+  }
+
+  function chooseTownIntent(intent) {
+    if (S.phase !== "townChoice") return;
+    const sp = D.SPECIALS[S.pos];
+    if (!sp || (sp.type !== "town" && sp.type !== "stables")) return;
+    if (intent === "steal" && (!sp.gear || S.gear.has(sp.gear))) return;
+
+    S.townIntent = intent;
+    S.fateDie = rollD6();
+    const prefix = S.isSetupTown ? "Setup (" + sp.title + ")" : "Phase 2 (" + sp.title + ")";
+
+    if (intent === "visit") {
+      addLog(`${prefix}: Visiting normally — Fate die rolled [${S.fateDie}].`);
+      if (!S.isSetupTown) {
+        recordQuestEvent("enter_settlement", { settlement: sp.townKind, isTown: sp.type === "town" });
+      }
+      S.townState = {
+        settlement: sp.townKind,
+        isTown: sp.type === "town",
+        isSetup: S.isSetupTown,
+        indulgencesCleared: 0,
+        questRolled: false,
+        rolledQuestId: null
+      };
+      S.phase = "town";
+    } else {
+      const gName = D.GEAR_INFO[sp.gear].name;
+      addLog(`${prefix}: Attempting to steal ${gName} — Fate die rolled [${S.fateDie}].`);
+      S.phase = "stealResolve";
+    }
+    renderAll();
+  }
+
+  function confirmSteal() {
+    if (S.phase !== "stealResolve") return;
+    const sp = D.SPECIALS[S.pos];
+    const g = sp.gear;
+    const gName = D.GEAR_INFO[g].name;
+    const pass = (S.fateDie + getCraft()) >= 5;
+
+    if (pass) {
+      S.gear.add(g);
+      addSin(1);
+      addLog(`✓ Stole ${gName} in ${sp.title} (+1 Sin).`);
+    } else {
+      S.banned.add(S.pos);
+      addLog(`✕ Caught stealing ${gName} in ${sp.title}: still seized ${gName}, suffered +2 Sin, +1 Wound & PERMANENTLY BANNED from ${sp.title}.`);
+      addSin(2);
+      addWound(1, true);
+      S.gear.add(g);
+    }
+    if (!S.isSetupTown && S.gear.size >= 2 && S.quest && D.QUESTS[S.quest.id].kind === "gear_2_town" && sp.type === "town" && sp.townKind !== S.quest.originTown) {
+      S.quest.progress = 1;
+    }
+    finishSettlementEncounter();
+  }
+
+  function finishSettlementEncounter() {
+    S.townState = null;
+    S.townIntent = null;
+    if (S.isSetupTown) {
+      S.isSetupTown = false;
+      updateDeeds();
+      S.phase = "roll1";
+      addLog("Setup complete — Day 1 Morning begins. Roll 3d6 (minimum move 1 hex).");
+      renderAll();
+    } else {
+      endTurn();
+    }
   }
 
   function startPhase1Roll() {
@@ -399,7 +497,7 @@
       if (v < 1 || v > 6) return;
       spend("tonics", 1); setGrowDie(v);
       addLog(`Spent 1 Tonic: Grow die → ${v}.`);
-    } else if (which === "fate" && (S.phase === "resolve" || S.phase === "town")) {
+    } else if (which === "fate" && (S.phase === "resolve" || S.phase === "town" || S.phase === "stealResolve")) {
       const v = S.fateDie + delta;
       if (v < 1 || v > 6) return;
       spend("tonics", 1); S.fateDie = v;
@@ -478,9 +576,20 @@
     renderAll();
   }
 
+  function forceBlockedStay() {
+    if (S.phase !== "assign" || S.moveDone || anyValidMoveExists()) return;
+    S.dailyDirShift = 0;
+    S.prevPos = S.pos;
+    S.enteredFromOther = false;
+    S.moveDone = true;
+    addLog(`All directions blocked by map edge / banned settlement with 0 shifts remaining — forced to hold position.`);
+    checkPhase1Done();
+    renderAll();
+  }
+
   function onHexClick(key) {
     if (S.phase === "freeMove") {
-      const reach = D.getReachable(S.pos, S.freeMoveRemaining);
+      const reach = D.getReachable(S.pos, S.freeMoveRemaining, S.banned);
       if (!reach[key]) return;
       executeMovePath(reach[key].path, true);
       S.freeMoveRemaining = 0;
@@ -497,10 +606,6 @@
     if (S.phase === "freeMove") {
       S.freeMoveRemaining = 0;
       finishTurnOrEvent();
-      return;
-    }
-    if (S.phase === "assign" && !S.moveDone) {
-      commitRayMove(S.pos);
     }
   }
 
@@ -545,7 +650,12 @@
 
   function checkPhase1Done() {
     if (S.moveDone && S.growDone) {
-      S.phase = "rollFate";
+      const sp = D.SPECIALS[S.pos];
+      if (sp && (sp.type === "town" || sp.type === "stables") && !S.banned.has(S.pos)) {
+        beginSettlementEncounter(false);
+      } else {
+        S.phase = "rollFate";
+      }
     }
   }
 
@@ -553,14 +663,7 @@
     S.fateDie = rollD6();
     S.resolveMethod = "primary";
     addLog(`Phase 2 — Fate die rolled: [${S.fateDie}].`);
-    const sp = D.SPECIALS[S.pos];
-    if (sp && (sp.type === "town" || sp.type === "stables")) {
-      recordQuestEvent("enter_settlement", { settlement: sp.townKind, isTown: sp.type === "town" });
-      S.townState = { settlement: sp.townKind, isTown: sp.type === "town", indulgencesCleared: 0, questRolled: false, rolledQuestId: null, stoleAttempted: false };
-      S.phase = "town";
-    } else {
-      S.phase = "resolve";
-    }
+    S.phase = "resolve";
     renderAll();
   }
 
@@ -795,24 +898,12 @@
       const cost = Math.max(1, 5 - disc);
       if (!g || S.gear.has(g) || S.gold < cost) return;
       spend("gold", cost); S.gear.add(g);
-      addLog(`Purchased ${D.GEAR_INFO[g].name} (${cost}g)!`);
-      if (S.gear.size >= 2 && S.quest && D.QUESTS[S.quest.id].kind === "gear_2_town" && ts.isTown && ts.settlement !== S.quest.originTown) {
+      addLog(`Purchased ${D.GEAR_INFO[g].name} (${cost}g).`);
+      if (!ts.isSetup && S.gear.size >= 2 && S.quest && D.QUESTS[S.quest.id].kind === "gear_2_town" && ts.isTown && ts.settlement !== S.quest.originTown) {
         S.quest.progress = 1;
       }
-    } else if (act === "stealGear") {
-      const g = D.SPECIALS[S.pos].gear;
-      if (!g || S.gear.has(g) || ts.stoleAttempted) return;
-      ts.stoleAttempted = true;
-      const pass = (S.fateDie + getCraft()) >= 5;
-      if (pass) {
-        S.gear.add(g); addSin(1);
-        addLog(`✓ Stole ${D.GEAR_INFO[g].name}! (+1 Sin).`);
-      } else {
-        addLog(`✕ Caught stealing ${D.GEAR_INFO[g].name}: +1 Wound & +1 Sin!`);
-        addWound(1, true); addSin(1);
-      }
     } else if (act === "rollQuest") {
-      if (!ts.isTown || !S.enteredFromOther || ts.questRolled) return;
+      if (!ts.isTown || ts.isSetup || ts.questRolled) return;
       ts.questRolled = true;
       ts.rolledQuestId = rollD66();
       addLog(`Town Quest Board posted #${ts.rolledQuestId}: ${D.QUESTS[ts.rolledQuestId].title}.`);
@@ -835,8 +926,7 @@
       addLog(`★ Turned in Quest #${S.quest.id} (${def.title})! +${def.g}g${def.t ? ` & +${def.t} Tonic` : ""}.`);
       S.quest = null;
     } else if (act === "done") {
-      S.townState = null;
-      endTurn();
+      finishSettlementEncounter();
       return;
     }
     updateDeeds();
@@ -899,7 +989,7 @@
 
   function nightSleep(useInn) {
     const sp = D.SPECIALS[S.pos];
-    const inTown = sp && sp.type === "town";
+    const inTown = sp && sp.type === "town" && !S.banned.has(S.pos);
     if (inTown && useInn && S.gold >= 1 && S.wounds > 0) {
       spend("gold", 1); healWound(1);
       addLog("Night at Town Inn (1g): healed 1 Wound.");
@@ -964,18 +1054,25 @@
       el("polyline", { points: pts, fill: "none", stroke: "#2b2118", "stroke-width": 3.2, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0.72 }, mapRefs.trailLayer);
     }
 
-    // 2. Cleared X marks
+    // 2. Cleared X marks & BANNED settlement stamps
     mapRefs.clearedLayer.innerHTML = "";
     for (const k of S.cleared) {
       const { x, y } = D.hexCenterByKey(k);
       el("path", { d: `M${x - 13},${y - 13} L${x + 13},${y + 13} M${x + 13},${y - 13} L${x - 13},${y + 13}`, stroke: "#8b231a", "stroke-width": 2.8, "stroke-linecap": "round", opacity: 0.78 }, mapRefs.clearedLayer);
+    }
+    for (const k of S.banned) {
+      const { x, y } = D.hexCenterByKey(k);
+      el("path", { d: `M${x - 20},${y - 18} L${x + 20},${y + 18} M${x + 20},${y - 18} L${x - 20},${y + 18}`, stroke: "#8b231a", "stroke-width": 3.2, "stroke-linecap": "round", opacity: 0.85 }, mapRefs.clearedLayer);
+      el("rect", { x: x - 24, y: y - 22, width: 48, height: 12, rx: 3, fill: "#8b231a", stroke: "#fffdf8", "stroke-width": 1.1 }, mapRefs.clearedLayer);
+      const bt = el("text", { x, y: y - 13.3, "text-anchor": "middle", "font-family": "Avenir Next, sans-serif", "font-weight": "800", "font-size": 7.6, fill: "#ffffff", "letter-spacing": "0.5" }, mapRefs.clearedLayer);
+      bt.textContent = "BANNED";
     }
 
     // 3. Reachable highlight + straight-line ray preview
     let reach = null;
     let ray = null;
     if (S.phase === "assign" && !S.moveDone) ray = getPlannedRay();
-    else if (S.phase === "freeMove") reach = D.getReachable(S.pos, S.freeMoveRemaining);
+    else if (S.phase === "freeMove") reach = D.getReachable(S.pos, S.freeMoveRemaining, S.banned);
 
     for (const [k, poly] of Object.entries(mapRefs.hitPolys)) {
       poly.classList.remove("reachable", "current", "hovered");
@@ -1074,13 +1171,13 @@
             </div>
 
             <div class="die-card ${S.moveDone ? "done" : "active-mv"}">
-              <div class="dc-lbl">1 · DISTANCE ${S.moveDone ? "✓" : `(Up to ${maxD} hex)`}</div>
+              <div class="dc-lbl">1 · DISTANCE ${S.moveDone ? "✓" : `(1 to ${maxD} hex)`}</div>
               <div class="dc-row">
                 <button class="btn-mini" id="dst-m" ${S.moveDone || S.tonics < 1 || distRaw <= 1 ? "disabled" : ""}>−1${ic("i-flask", "#8b231a")}</button>
                 ${dieSvg(distRaw)}
                 <button class="btn-mini" id="dst-p" ${S.moveDone || S.tonics < 1 || distRaw >= 6 ? "disabled" : ""}>+1${ic("i-flask", "#8b231a")}</button>
               </div>
-              <span class="done-txt" style="color:var(--ink-soft);">${S.moveDone ? "Moved" : (distRaw >= 4 ? (S.gear.has("courser") ? `Courser: up to ${distRaw}` : `${distRaw} − 3 = up to ${distRaw - 3}`) : `Up to ${distRaw} hex`)}</span>
+              <span class="done-txt" style="color:var(--ink-soft);">${S.moveDone ? "Moved" : (distRaw >= 4 ? (S.gear.has("courser") ? `Courser: 1 to ${distRaw}` : `${distRaw} − 3 = ${distRaw - 3 === 1 ? "1 hex" : `1 to ${distRaw - 3}`}`) : (distRaw === 1 ? "1 hex (min 1)" : `1 to ${distRaw} hex`))}</span>
             </div>
 
             <div class="swap-col">
@@ -1097,16 +1194,20 @@
               ${!S.growDone && colFull ? `<button class="btn sm accent" id="btn-full-t">Col #${gr} Full → +1 Tonic</button>` : `<span class="done-txt">${S.growDone ? "Marked" : "Pick row on right →"}</span>`}
             </div>
           </div>
-          ${!S.moveDone ? `
+          ${!S.moveDone ? (rayStops.length > 0 ? `
             <div class="move-confirm-bar">
-              <span style="font-weight:700;color:var(--forest);">Stop along Dir ${effDir} (${D.DIR_NAMES[effDir]}):</span>
+              <span style="font-weight:700;color:var(--forest);">Move along Dir ${effDir} (${D.DIR_NAMES[effDir]}) — min 1 hex:</span>
               <div class="btn-wrap">
                 ${rayStops.map(([k, o]) => {
-                  const tag = o.steps === 0 ? "Stay (0)" : `${o.steps}: ${hexLabel(k)}${o.forded ? " · Ford" : ""}${o.mud ? ` (+${o.mud} Mud)` : ""}`;
-                  return `<button class="btn sm ${o.steps > 0 ? "primary" : ""}" data-ray-dest="${k}">${tag}</button>`;
+                  const tag = `${o.steps}: ${hexLabel(k)}${o.forded ? " · Ford" : ""}${o.mud ? ` (+${o.mud} Mud)` : ""}`;
+                  return `<button class="btn sm primary" data-ray-dest="${k}">${tag}</button>`;
                 }).join("")}
               </div>
-            </div>` : `<div class="hint">Move locked. ${!S.growDone ? `Click a glowing <b>${gr}</b> circle in your Grow Ledger →` : ""}</div>`}
+            </div>` : `
+            <div class="move-confirm-bar" style="border-color:var(--crimson);background:var(--crimson-bg);">
+              <span style="font-weight:700;color:var(--crimson);">Dir ${effDir} (${D.DIR_NAMES[effDir]}) has no valid landing hex (min 1 hex; cannot stop off-map or on a Banned settlement) — swap dice or shift Direction.</span>
+              ${!anyValidMoveExists() ? `<button class="btn sm danger" id="btn-force-stay">All Directions Blocked — Hold Position</button>` : ""}
+            </div>`) : `<div class="hint">Move locked. ${!S.growDone ? `Click a glowing <b>${gr}</b> circle in your Grow Ledger →` : ""}</div>`}
         </div>`;
       $("dir-m").onclick = () => nudgeDie("dir", -1);
       $("dir-p").onclick = () => nudgeDie("dir", 1);
@@ -1123,7 +1224,72 @@
       box.querySelectorAll("[data-ray-dest]").forEach(btn => {
         btn.onclick = () => commitRayMove(btn.dataset.rayDest);
       });
+      if ($("btn-force-stay")) $("btn-force-stay").onclick = forceBlockedStay;
       if ($("btn-full-t")) $("btn-full-t").onclick = claimFullGrowNumberTonic;
+    } else if (S.phase === "townChoice") {
+      const sp = D.SPECIALS[S.pos];
+      const gId = sp.gear;
+      const gObj = gId ? D.GEAR_INFO[gId] : null;
+      const canSteal = Boolean(gObj && !S.gear.has(gId));
+      const choiceHdr = S.isSetupTown
+        ? `<div class="stage-top"><span><b>Setup · Starting Town Encounter</b></span><span>At: <b>${sp.title}</b></span></div>`
+        : hdr;
+      box.innerHTML = `${choiceHdr}
+        <div class="stage-body">
+          <p class="hint"><b>${S.isSetupTown ? `Encountering Starting Town (${sp.title})` : `Arrived at ${sp.title}`}</b> — Choose your approach <b>before</b> rolling the Fate die:</p>
+          <div class="sq-grid">
+            <div class="sq-card">
+              <div>
+                <div class="sq-top"><span>${ic("i-crown", "#1f4568")} Visit Normally</span><span class="sq-rew">Fate + Speech ≥ 5 → −1g</span></div>
+                <div class="sq-desc" style="margin-top:4px;">Roll the Fate die to Haggle (Speech ${getSpeech() >= 0 ? "+" : ""}${getSpeech()}), buy or sell goods${sp.type === "town" ? `, visit the Bathhouse${sp.townKind === "abbeyvale" ? " / Abbey" : ""}${!S.isSetupTown ? ", and check the Town Quest Board" : " (Starting Quest already chosen)"}` : ""}.</div>
+              </div>
+              <button class="btn primary sm" id="tc-visit">Visit Normally &amp; Roll Fate (${ic("i-fate", "#fff")})</button>
+            </div>
+            <div class="sq-card" style="border-color:${canSteal ? "var(--crimson)" : "var(--border-light)"};background:${canSteal ? "var(--crimson-bg)" : "#f5f1e8"};">
+              <div>
+                <div class="sq-top" style="color:var(--crimson);"><span>${ic("i-sin", "#8b231a")} Attempt to Steal ${gObj ? gObj.name : "Gear"}</span><span class="sq-rew" style="color:var(--crimson);">Fate + Craft ≥ 5</span></div>
+                <div class="sq-desc" style="margin-top:4px;">
+                  ${canSteal
+                    ? `Exclusive encounter (no trading, bathhouse, or quests). Your Craft is <b>+${getCraft()}</b>.<br><b>✓ Pass (5+):</b> Gain <b>${gObj.name}</b> + <b>1 Sin</b>.<br><b>✕ Fail (≤4):</b> Still gain <b>${gObj.name}</b>, suffer <b>+2 Sin &amp; +1 Wound</b>, and get <b>permanently Banned</b> from ${sp.title}.`
+                    : (gObj ? `You already own <b>${gObj.name}</b>.` : `<b>${sp.title}</b> sells no signature Gear to steal.`)}
+                </div>
+              </div>
+              <button class="btn danger sm" id="tc-steal" ${!canSteal ? "disabled" : ""}>Attempt to Steal &amp; Roll Fate (${ic("i-fate", "#fff")})</button>
+            </div>
+          </div>
+        </div>`;
+      $("tc-visit").onclick = () => chooseTownIntent("visit");
+      if ($("tc-steal")) $("tc-steal").onclick = () => chooseTownIntent("steal");
+    } else if (S.phase === "stealResolve") {
+      const sp = D.SPECIALS[S.pos];
+      const gObj = D.GEAR_INFO[sp.gear];
+      const total = S.fateDie + getCraft();
+      const ok = total >= 5;
+      const stHdr = S.isSetupTown
+        ? `<div class="stage-top"><span><b>Setup · Stealing in ${sp.title}</b></span><span>Target: <b>${gObj.name}</b></span></div>`
+        : hdr;
+      box.innerHTML = `${stHdr}
+        <div class="stage-body">
+          <div class="fate-row">
+            <div class="dc-row">
+              <button class="btn-mini" id="ft-m" ${S.tonics < 1 || S.fateDie <= 1 ? "disabled" : ""}>−1${ic("i-flask", "#8b231a")}</button>
+              <div class="fate-die-wrap">${dieSvg(S.fateDie)}<span>FATE</span></div>
+              <button class="btn-mini" id="ft-p" ${S.tonics < 1 || S.fateDie >= 6 ? "disabled" : ""}>+1${ic("i-flask", "#8b231a")}</button>
+            </div>
+            <div class="fate-info">
+              <div class="preview">
+                Steal <b>${gObj.name}</b>: Fate(${S.fateDie}) + Craft(${getCraft()}) = <b>${total}</b> (need ≥ 5) →
+                ${ok
+                  ? `<span class="badge-pass">✓ CLEAN HEIST</span> Gain <b>${gObj.name}</b> + <b>1 Sin</b>`
+                  : `<span class="badge-fail">✕ CAUGHT</span> Still gain <b>${gObj.name}</b>, suffer <b>+2 Sin, +1 Wound &amp; BANNED from ${sp.title}</b>`}
+              </div>
+            </div>
+            <button class="btn ${ok ? "primary" : "danger"}" id="btn-st-go">Confirm Steal</button>
+          </div>
+        </div>`;
+      $("ft-m").onclick = () => nudgeDie("fate", -1);
+      $("ft-p").onclick = () => nudgeDie("fate", 1);
+      $("btn-st-go").onclick = confirmSteal;
     } else if (S.phase === "rollFate") {
       box.innerHTML = `${hdr}
         <div class="stage-body center">
@@ -1199,10 +1365,12 @@
       const gearCost = Math.max(1, 5 - disc);
       const tonicCost = ts.settlement === "abbeyvale" ? 1 : Math.max(1, 2 - disc);
       const indCost = Math.max(1, 2 - disc);
-      const stealOk = (S.fateDie + getCraft()) >= 5;
       const turnIn = canTurnInQuestAt(ts.settlement, ts.isTown, hag);
+      const townHdr = ts.isSetup
+        ? `<div class="stage-top"><span><b>Setup · Visiting ${D.SPECIALS[S.pos].title}</b></span><span>Before Day 1 Morning</span></div>`
+        : hdr;
 
-      box.innerHTML = `${hdr}
+      box.innerHTML = `${townHdr}
         <div class="stage-body town-box">
           <div class="town-top">
             <div class="dc-row">
@@ -1213,7 +1381,7 @@
             <div class="hag-pill ${hag || hasCol(5) ? "ok" : ""}">
               Haggle (${S.fateDie} + Speech ${getSpeech()} = ${S.fateDie + getSpeech()}): ${hag ? "<b>✓ −1g</b>" : "<b>✕ Full Price</b>"}${hasCol(5) ? " · <b>Col 6: −1g</b>" : ""}
             </div>
-            <button class="btn primary" id="t-done">Finish Visit →</button>
+            <button class="btn primary" id="t-done">${ts.isSetup ? "Start Day 1 →" : "Finish Visit →"}</button>
           </div>
           <div class="town-grid">
             <div class="t-grp">
@@ -1233,11 +1401,10 @@
               <div class="btn-wrap">
                 ${gearObj && !S.gear.has(gearId) ? `
                   <button class="btn sm accent" id="b-gear" ${S.gold < gearCost ? "disabled" : ""}>Buy ${gearObj.name} (${gearCost}g)</button>
-                  <button class="btn sm danger" id="st-gear" ${ts.stoleAttempted ? "disabled" : ""}>Steal ${gearObj.name} (${stealOk ? "✓ +1 Sin" : "✕ +1♥ +1 Sin"})</button>
                 ` : (gearObj ? `<span class="done-txt">✓ Own ${gearObj.name}</span>` : "")}
                 ${S.quest && turnIn.ok ? `<button class="btn sm primary" id="q-turn">★ Turn In Quest #${S.quest.id}</button>` : ""}
-                ${ts.isTown && S.enteredFromOther && !ts.questRolled ? `<button class="btn sm" id="q-roll">Roll Town Quest (d66)</button>` : ""}
-                ${ts.isTown && !S.enteredFromOther ? `<span class="hint-sm">(Enter from another hex to roll Quest Board)</span>` : ""}
+                ${ts.isTown && !ts.isSetup && !ts.questRolled ? `<button class="btn sm" id="q-roll">Roll Town Quest (d66)</button>` : ""}
+                ${ts.isTown && ts.isSetup ? `<span class="hint-sm">(Starting Quest already chosen — no extra Quest roll at Setup)</span>` : ""}
               </div>
               ${ts.rolledQuestId ? `<div class="q-offer"><b>#${ts.rolledQuestId} ${D.QUESTS[ts.rolledQuestId].title}</b> (+${D.QUESTS[ts.rolledQuestId].g}g${D.QUESTS[ts.rolledQuestId].t ? ` +${D.QUESTS[ts.rolledQuestId].t} Tonic` : ""}): ${D.QUESTS[ts.rolledQuestId].desc} <button class="btn sm primary" id="q-acc">${S.quest ? "Replace Active Quest" : "Accept Quest"}</button></div>` : ""}
             </div>
@@ -1254,7 +1421,6 @@
       if ($("t-bath")) $("t-bath").onclick = () => townAction("bath");
       if ($("t-ind")) $("t-ind").onclick = () => townAction("indulgence");
       if ($("b-gear")) $("b-gear").onclick = () => townAction("buyGear");
-      if ($("st-gear")) $("st-gear").onclick = () => townAction("stealGear");
       if ($("q-roll")) $("q-roll").onclick = () => townAction("rollQuest");
       if ($("q-acc")) $("q-acc").onclick = () => townAction("acceptQuest");
       if ($("q-turn")) $("q-turn").onclick = () => townAction("turnInQuest");
@@ -1424,12 +1590,13 @@
     // Armory Gear
     $("armory-list").innerHTML = Object.values(D.GEAR_INFO).map(g => {
       const owned = S.gear.has(g.id);
+      const isBan = S.banned.has(g.townKey);
       let extra = "";
       if (g.id === "armor") {
         extra = `<span class="pip-row">${[1,2,3,4,5].map(d => `<span class="pip micro ${S.armorUsedDays.has(d) ? "spent" : (owned ? "gained" : "")}">${S.armorUsedDays.has(d) ? "X" : d}</span>`).join("")}</span>`;
       }
       return `<div class="gear-row ${owned ? "owned" : ""}">
-        <span class="gear-left"><span class="chk-circle ${owned ? "done" : ""}">${owned ? "✓" : ""}</span>${ic(g.icon, g.color)} <b>${g.name}</b> <span class="gear-town">(${g.town})</span></span>
+        <span class="gear-left"><span class="chk-circle ${owned ? "done" : ""}">${owned ? "✓" : ""}</span>${ic(g.icon, g.color)} <b>${g.name}</b> <span class="gear-town">(${g.town}${isBan ? " · <b style='color:var(--crimson);'>BANNED</b>" : ""})</span></span>
         ${extra}
         <span class="gear-eff">${g.effect}</span>
       </div>`;
